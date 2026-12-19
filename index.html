@@ -395,7 +395,7 @@ h2.sec::before{content:'';width:10px;height:26px;border-radius:6px;flex-shrink:0
 .r-act .rk-chip{background:#ff6a3d;color:#fff}
 .r-uch .rk-chip{background:#7ec8e8;color:#0d4259}
 
-/* v3.17.1: сводка сверху скрыта по просьбе куратора */
+/* v3.17.1: сводка скрыта */
 .act-stats{display:none!important}
 
 /* ===== Новый год ===== */
@@ -491,7 +491,7 @@ body{padding-bottom:56px}
   <button class="tab" data-page="howto">📋 Инструкции</button>
   <button class="tab" data-page="chat">💬 Чат с Совёнком</button>
   <button class="tab" data-page="contacts">📞 Контакты</button><button class="tab" data-page="ideas">💡 Идеи</button><button class="tab" data-page="links">🔗 Полезные ссылки</button>
-  <button class="tab adm-tab" data-page="adm" hidden>🔐 Куратор</button>
+  <button class="tab adm-tab" data-page="adm" hidden>⚙</button>
 </div>
 
 <!-- ============ АФИША ============ -->
@@ -829,8 +829,8 @@ body{padding-bottom:56px}
   </div>
 </div>
 <div class="page" id="page-adm">
-  <h2 class="sec">Панель куратора</h2>
-  <p class="secdesc">Здесь куратор добавляет и убирает задачи. Каждая задача — по единому шаблону: дата, место, кому, часы, таймер. PIN хранится только на устройстве куратора.</p>
+  <h2 class="sec">⚙ Служебная</h2>
+  <p class="secdesc">Служебная страница управления задачами и учётом. Доступ после проверки кода.</p>
   <button class="btn btn-main" id="addeventBtn" hidden onclick="openEvForm()">➕ Добавить задачу</button>
   <div style="margin-top:10px">
     <button class="btn btn-ghost" id="bkBtn" hidden onclick="adminBackup()" style="font-size:14px">⬇ Резервная копия</button>
@@ -1210,7 +1210,7 @@ function admPin(){
   renderAdm();renderEvents();
 }
 function renderAdm(){
-  var at=document.querySelector('.adm-tab');if(at)at.textContent=isAdmin()?'🔓 Куратор':'🔐 Куратор';
+  var at=document.querySelector('.adm-tab');if(at)at.textContent=isAdmin()?'🔓':'⚙';
   var box=document.getElementById('admpinarea');
   var btn=document.getElementById('addeventBtn');
   var bk=document.getElementById('bkBtn'),bl=document.getElementById('bkLbl');
@@ -1221,10 +1221,10 @@ function renderAdm(){
     if(btn)btn.hidden=true;
     var t=document.createElement('div');t.className='listcard';
     var h=document.createElement('h3');h.style.cssText='color:var(--dark);font-size:16px;margin-bottom:6px';
-    h.textContent='Введите PIN куратора';
+    h.textContent='Введите код доступа';
     t.appendChild(h);
     var p=document.createElement('div');p.style.cssText='font-size:13px;color:#8a8071;margin-bottom:10px';
-    p.textContent='PIN выдаёт куратор движения. Введите его — и получите доступ к добавлению задач.';
+    p.textContent='Код выдаётся лично. Введите его — откроется управление задачами.';
     t.appendChild(p);
     var inp=document.createElement('input');inp.id='pin1';inp.type='password';inp.style.cssText='width:100%;border:2px solid #e8dfd3;border-radius:12px;padding:10px 12px;font-size:15px;letter-spacing:3px';inp.placeholder='••••';
     t.appendChild(inp);
@@ -1264,7 +1264,7 @@ row.appendChild(ex);var rv=document.createElement('button');rv.className='btn bt
 }
 var evEditIdx=null;
 function openEvForm(){
-  if(!isAdmin()){sndErr();toast('Добавлять задачи может только куратор 🔐');return;}
+  if(!isAdmin()){sndErr();toast('Доступ ограничен 🔐');return;}
   evEditIdx=null;var nEl=document.getElementById('e-name');if(nEl)nEl.removeAttribute('readonly');
   document.getElementById('evoverlay').classList.add('on');
 }
@@ -1340,7 +1340,7 @@ function buildManualUI(host){
   b.addEventListener('click',admGiveHours);wrap.appendChild(b);
   var ms=getManual();
   if(ms.length){
-    var lbl=document.createElement('div');lbl.style.cssText='font-size:13px;color:#8a8071;margin-top:8px';lbl.textContent='Начислено вручную: '+ms.length+' (видно только куратору)';
+    var lbl=document.createElement('div');lbl.style.cssText='font-size:13px;color:#8a8071;margin-top:8px';lbl.textContent='Начислено вручную: '+ms.length;
     wrap.appendChild(lbl);
     ms.slice().reverse().forEach(function(m,ri){
       var idx=ms.length-1-ri;
@@ -1877,8 +1877,8 @@ try{
     if(taps>=5){
       taps=0;
       var t=document.querySelector('.adm-tab');
-      if(t&&t.hidden){t.hidden=false;try{sndOk();toast('Панель куратора найдена 🔐')}catch(e){}}
-      else if(t){t.hidden=true;try{sndClick();toast('Вкладка куратора скрыта')}catch(e){}}
+      if(t&&t.hidden){t.hidden=false;try{sndOk();toast('Готово')}catch(e){}}
+      else if(t){t.hidden=true;try{sndClick();toast('OK')}catch(e){}}
     }
   });
 })();
