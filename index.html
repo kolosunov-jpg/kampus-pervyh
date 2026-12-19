@@ -445,7 +445,12 @@ body{padding-bottom:56px}
 .p-mode .ngcount{background:rgba(255,90,60,.32);border-color:rgba(255,220,120,.6);color:#fff}
 .snow2{display:none}
 .p-mode .snow2{display:block}
+
+/* ключ доступа */
+.h-keybtn{position:absolute;top:16px;right:16px;z-index:9;font-size:14px;opacity:.38;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:4px 9px;color:#fff;cursor:pointer;transition:opacity .3s}
+.h-keybtn:hover{opacity:1}
 </style>
+
 
 </head>
 <body>
@@ -480,6 +485,7 @@ body{padding-bottom:56px}
 <button class="btn btn-ghost" id="partyBtn" title="Праздничный режим">🎁</button>
 <div class="snow snow2" aria-hidden="true"><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i></div>
 <div class="h-wave"><svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,42 C240,72 480,2 720,32 C960,62 1200,12 1440,44 L1440,70 L0,70 Z" fill="#fff7ef"/></svg></div>
+<button class="h-keybtn" id="admKey" title="🗝">🗝</button>
 </header>
 
 <div class="tabs">
@@ -1864,21 +1870,25 @@ try{
   if(pt)pt.addEventListener('click',petEaster);
 }catch(e){}
 
-/* ===== секретный вход куратора: 5 тапов по логотипу ===== */
+/* ===== вход по ключу в шапке: тап по 🗝 → код ===== */
 (function(){
-  var logo=document.getElementById('logoTap');
-  if(!logo)return;
-  logo.style.cursor='pointer';
-  var taps=0,timer=null;
-  logo.addEventListener('click',function(){
-    taps++;
-    if(timer)clearTimeout(timer);
-    timer=setTimeout(function(){taps=0},2000);
-    if(taps>=5){
-      taps=0;
+  var key=document.getElementById('admKey');
+  if(!key)return;
+  key.addEventListener('click',function(){
+    try{sndClick()}catch(e){}
+    if(isAdmin()){
+      var t=document.querySelector('.adm-tab');if(t){t.hidden=false;t.click();toast('Служебная открыта')}
+      return;
+    }
+    var v=prompt('Введите код доступа','');
+    if(v===null)return;
+    if(adminPinOk(v)){
+      try{localStorage.setItem('pervye_admin','1')}catch(e){}
       var t=document.querySelector('.adm-tab');
-      if(t&&t.hidden){t.hidden=false;try{sndOk();toast('Готово')}catch(e){}}
-      else if(t){t.hidden=true;try{sndClick();toast('OK')}catch(e){}}
+      if(t){t.hidden=false;t.click()}
+      try{sndOk();toast('Доступ открыт')}catch(e){}
+    }else{
+      try{sndErr();toast('Неверный код')}catch(e){}
     }
   });
 })();
