@@ -153,7 +153,7 @@ footer{margin-top:30px;text-align:center;font-size:12.5px;color:#a09584;line-hei
 /* pet animations */
 #pet .pet-body{animation:bob 3.2s ease-in-out infinite;transform-origin:center bottom}
 @keyframes bob{50%{transform:translateY(-6px)}}
-#pet .eye{animation:blink-eyes 4.5s infinite}
+#pet .eye{animation:none}
 @keyframes blink-eyes{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
 #pet .arm{animation:wave 2.6s ease-in-out infinite;transform-origin:center 78%}
 @keyframes wave{0%,55%,100%{transform:rotate(0)}65%{transform:rotate(-28deg)}75%{transform:rotate(6deg)}85%{transform:rotate(-20deg)}}
@@ -687,27 +687,59 @@ body{padding-bottom:56px}
       </div>
       <svg id="pet" viewBox="0 0 200 200">
         <g class="pet-body">
-          <path d="M62 44 L52 12 L88 34 Z" fill="#8a5a2b"/>
-          <path d="M138 44 L148 12 L112 34 Z" fill="#8a5a2b"/>
-          <circle cx="100" cy="62" r="46" fill="#b9793f"/>
-          <path d="M58 58 A44 44 0 0 0 100 100 A44 44 0 0 0 142 58 Z" fill="#f3e3c3"/>
-          <circle cx="80" cy="60" r="17" fill="#fff"/>
-          <circle cx="120" cy="60" r="17" fill="#fff"/>
-          <g class="eye"><circle cx="82" cy="62" r="7" fill="#2c2c35"/></g>
-          <g class="eye"><circle cx="118" cy="62" r="7" fill="#2c2c35"/></g>
-          <circle cx="84.5" cy="59" r="2.2" fill="#fff"/>
-          <circle cx="120.5" cy="59" r="2.2" fill="#fff"/>
-          <path d="M100 72 L109 82 L91 82 Z" fill="#ffb44a"/>
-          <ellipse cx="100" cy="130" rx="54" ry="58" fill="#b9793f"/>
-          <path d="M56 112 Q100 96 144 112 L144 166 Q100 184 56 166 Z" fill="#f0503c"/>
-          <path d="M100 118 L100 148" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
-          <path d="M90 126 L90 148" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
-          <path d="M110 126 L110 148" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
-          <text x="100" y="164" font-size="10" fill="#fff" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold">ПЕРВЫЕ</text>
-          <ellipse cx="48" cy="132" rx="13" ry="27" fill="#96612f" transform="rotate(-16 48 132)"/>
-          <g class="arm"><ellipse cx="152" cy="132" rx="13" ry="27" fill="#96612f" transform="rotate(16 152 132)"/></g>
-          <ellipse cx="82" cy="186" rx="14" ry="8" fill="#ffb44a"/>
-          <ellipse cx="118" cy="186" rx="14" ry="8" fill="#ffb44a"/>
+          <!-- ушки -->
+          <path d="M64 40 C 56 22 52 14 54 10 C 60 14 74 22 86 32 Z" fill="#96612f"/>
+          <path d="M68 36 C 62 26 60 20 61 17 C 66 20 74 25 81 31 Z" fill="#5c3d1e"/>
+          <path d="M136 40 C 144 22 148 14 146 10 C 140 14 126 22 114 32 Z" fill="#96612f"/>
+          <path d="M132 36 C 138 26 140 20 139 17 C 134 20 126 25 119 31 Z" fill="#5c3d1e"/>
+          <!-- тело -->
+          <ellipse cx="100" cy="132" rx="56" ry="60" fill="#c98a4b"/>
+          <ellipse cx="100" cy="136" rx="56" ry="56" fill="#b97b3d" opacity=".45"/>
+          <!-- голова -->
+          <circle cx="100" cy="64" r="48" fill="#c98a4b"/>
+          <path d="M52 64 A48 48 0 0 0 148 64 L148 74 A48 48 0 0 1 52 74 Z" fill="#a96a33" opacity=".5"/>
+          <!-- лицевой диск: два круга -->
+          <circle cx="78" cy="62" r="30" fill="#f7e7c6"/>
+          <circle cx="122" cy="62" r="30" fill="#f7e7c6"/>
+          <!-- брови -->
+          <path d="M62 44 Q78 36 94 44" stroke="#8a5a2b" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M106 44 Q122 36 138 44" stroke="#8a5a2b" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <!-- глаза: кольцо + радужка + зрачок + блики -->
+          <circle cx="78" cy="62" r="19" fill="#fff"/>
+          <circle cx="122" cy="62" r="19" fill="#fff"/>
+          <g class="eye"><circle cx="80" cy="63" r="11" fill="#ffb44a"/><circle cx="80" cy="63" r="6.5" fill="#2c2c35"/><circle cx="83" cy="59.5" r="2.6" fill="#fff"/><circle cx="77" cy="66.5" r="1.2" fill="#fff" opacity=".8"/></g>
+          <g class="eye"><circle cx="120" cy="63" r="11" fill="#ffb44a"/><circle cx="120" cy="63" r="6.5" fill="#2c2c35"/><circle cx="123" cy="59.5" r="2.6" fill="#fff"/><circle cx="117" cy="66.5" r="1.2" fill="#fff" opacity=".8"/></g>
+          <!-- щёчки -->
+          <circle cx="63" cy="78" r="6" fill="#ffb4a0" opacity=".55"/>
+          <circle cx="137" cy="78" r="6" fill="#ffb4a0" opacity=".55"/>
+          <!-- клюв -->
+          <path d="M100 76 L108 86 L92 86 Z" fill="#ff9d3d"/>
+          <path d="M100 76 L108 86 L100 88 Z" fill="#f57f17"/>
+          <!-- футболка Первых -->
+          <path d="M54 118 Q100 102 146 118 L146 168 Q100 188 54 168 Z" fill="#f0503c"/>
+          <path d="M54 118 Q66 112 78 109 L96 132 L104 132 L122 109 Q134 112 146 118 L146 168 Q100 188 54 168 Z" fill="#f0503c"/>
+          <path d="M78 109 L100 136 L122 109" fill="none" stroke="#c92f18" stroke-width="4" stroke-linejoin="round"/>
+          <!-- эмблема: оранжевый круг + белая П -->
+          <circle cx="100" cy="152" r="13" fill="#ff8a3d"/>
+          <path d="M95 159 L95 146 M105 159 L105 146 M95 146 Q100 141 105 146" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="100" y="177" font-size="7.5" fill="#fff" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" letter-spacing="1">ПЕРВЫЕ</text>
+          <!-- крапинки на груди -->
+          <circle cx="70" cy="124" r="2.2" fill="#8a5a2b" opacity=".5"/>
+          <circle cx="79" cy="132" r="2.2" fill="#8a5a2b" opacity=".5"/>
+          <circle cx="64" cy="141" r="2.2" fill="#8a5a2b" opacity=".5"/>
+          <circle cx="130" cy="124" r="2.2" fill="#8a5a2b" opacity=".5"/>
+          <circle cx="121" cy="132" r="2.2" fill="#8a5a2b" opacity=".5"/>
+          <circle cx="136" cy="141" r="2.2" fill="#8a5a2b" opacity=".5"/>
+          <!-- перья внизу -->
+          <path d="M78 186 Q82 178 86 186 M92 188 Q96 180 100 188 M108 188 Q112 180 116 188" stroke="#8a5a2b" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/>
+          <!-- крылья -->
+          <ellipse cx="44" cy="136" rx="15" ry="30" fill="#96612f" transform="rotate(-14 44 136)"/>
+          <path d="M36 120 Q40 136 36 152" stroke="#7a4c22" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>
+          <g class="arm"><ellipse cx="156" cy="136" rx="15" ry="30" fill="#96612f" transform="rotate(14 156 136)"/><path d="M164 120 Q160 136 164 152" stroke="#7a4c22" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/></g>
+          <!-- лапки -->
+          <ellipse cx="80" cy="190" rx="15" ry="8" fill="#ffb44a"/>
+          <ellipse cx="120" cy="190" rx="15" ry="8" fill="#ffb44a"/>
+          <path d="M74 190 L80 193 M80 190 L86 193 M114 190 L120 193 M120 190 L126 193" stroke="#e08a1a" stroke-width="1.6"/>
         </g>
       </svg>
     </div>
