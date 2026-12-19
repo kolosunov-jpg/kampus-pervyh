@@ -1061,7 +1061,7 @@ function renderAdm(){
     t2.innerHTML='<h3 style="color:var(--green);font-size:16px;margin-bottom:6px">🔓 Админ-режим активен</h3><div style="font-size:13px;color:#8a8071">Добавляйте задачи кнопкой выше — они появятся в афише и календаре. Записи и списки сохраняются.</div>';
     var row=document.createElement('div');row.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:10px';
     var ex=document.createElement('button');ex.className='btn btn-ghost';ex.textContent='Выйти из админ-режима 🔒';ex.addEventListener('click',admLogout);
-row.appendChild(ex);row.appendChild(rp);t2.appendChild(row);box.appendChild(t2);
+row.appendChild(ex);t2.appendChild(row);box.appendChild(t2);
     var mhcard=document.createElement('div');mhcard.className='listcard';mhcard.id='mhpanel';
     mhcard.innerHTML='<h3 style="color:var(--dark);font-size:15px;margin-bottom:4px">⏱ Часы без задачи</h3><div style="font-size:13px;color:#8a8071;margin-bottom:10px">Начисли часы вручную — за активность, которой не было в афише. Они сразу появятся в шкале и «Месяце». Убрать — крестиком рядом.</div>';
     buildManualUI(mhcard);box.appendChild(mhcard);
