@@ -972,7 +972,7 @@ function exportCSV(){
   var arr=getSignups();
   if(!arr.length){sndErr();toast('Пока нет записей для экспорта');return;}
   var cf=getConf();
-  var rows=[['Задача','Имя','Класс','Дата','Часы задачи','Подтверждено']].concat(arr.map(function(s){var cc=cf[confKey(s.ev,s.name)];return[s.ev,s.name,s.cls,s.date,hoursForEv(s.ev)||'',cc?('✔ +'+cc.hours+' ч'):'—']}));
+  var rows=[['Задача','Имя','Класс','Дата','Часы задачи','Подтверждено']].concat(arr.map(function(s){var cc=cf[confKey(s.ev,s.name)];return[s.ev,s.name,s.cls,s.date,hoursForEv(s.ev)||'',cc?('✔ +'+cc.hours+' ч'):'—']})).concat(getManual().map(function(m,mi){return['⏱ Вручную',m.name,'—',m.mm+'/2026',m.note||'',('+'+m.hours+' ч')]}));
   var csv='\ufeff'+rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(';')}).join('\r\n');
   var blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
   var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='spiski_pervyh.csv';a.click();
@@ -1000,6 +1000,32 @@ function allEvents(){return EVENT_DATA.concat(REG_EVENTS,getAdminEvents())}
 function getRegDates(){var r=[];REG_EVENTS.forEach(function(e){if(e.iso)r.push({d:e.iso,cat:e.cat,ev:e.name,note:e.tag||''})});return r}
 function getAdminDates(){var r=[];getAdminEvents().forEach(function(e){if(e.iso)r.push({d:e.iso,cat:e.cat,ev:e.name,note:e.tag||''})});return r}
 function delAdminEvent(nm){if(!confirm('Удалить задачу «'+nm+'»?'))return;saveAdminEvents(getAdminEvents().filter(function(e){return e.name!==nm}));rebuildByDay();renderCal();renderEvents();renderAdm();sndClick();toast('Задача удалена 🗑');}
+function admEditEvent(nm){
+  if(!isAdmin()){sndErr();return;}
+  var arr=getAdminEvents(),idx=-1;arr.forEach(function(e,i){if(e.name===nm)idx=i});
+  if(idx<0)return;var e=arr[idx];evEditIdx=idx;
+  document.getElementById('evoverlay').classList.add('on');
+  document.getElementById('e-emoji').value=e.emoji||'';
+  var nEl=document.getElementById('e-name');nEl.value=e.name;nEl.setAttribute('readonly','readonly');
+  document.getElementById('e-cat').value=e.cat||'school';
+  document.getElementById('e-tag').value=e.tag||'';
+  document.getElementById('e-dates').value=(e.dates&&e.dates!=='Дата уточняется')?e.dates:'';
+  document.getElementById('e-place').value=(e.place&&e.place!=='Уточняется')?e.place:'';
+  document.getElementById('e-who').value=(e.who&&e.who!=='Все желающие')?e.who:'';
+  document.getElementById('e-take').value=(e.take&&e.take!=='—')?e.take:'';
+  document.getElementById('e-resp').value=(e.resp&&e.resp!=='Куратор первичного отделения')?e.resp:'';
+  var hd=document.getElementById('e-hd'),hs=document.getElementById('e-hs');
+  if(hd)hd.checked=(e.hours==='dobro'||e.hours==='both');
+  if(hs)hs.checked=(e.hours==='school'||e.hours==='both');
+  document.getElementById('e-hcount').value=(e.hcount!=null)?e.hcount:'';
+  document.getElementById('e-desc').value=e.desc||'';
+  document.getElementById('e-link').value=(e.links&&e.links[0])?e.links[0].u:'';
+  document.getElementById('e-linkt').value=(e.links&&e.links[0])?e.links[0].t:'';
+  document.getElementById('e-note').value=(e.tmrNote&&e.tmrNote!=='🗓 Время уточняется — смотрите в MAX-чате и ВК школы')?e.tmrNote:'';
+  document.getElementById('e-deadlines').value=(e.deadlines||[]).join(', ');
+  var iso=document.getElementById('e-iso');if(iso)iso.value=e.iso||'';
+  sndOpen();
+}
 function admLogout(){localStorage.removeItem('pervye_admin');renderAdm();renderEvents();sndClick();toast('Админ-режим выключен 🔒');}
 function admPin(){
   var v=document.getElementById('pin1').value.trim();
@@ -1036,6 +1062,9 @@ function renderAdm(){
     var row=document.createElement('div');row.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:10px';
     var ex=document.createElement('button');ex.className='btn btn-ghost';ex.textContent='Выйти из админ-режима 🔒';ex.addEventListener('click',admLogout);
 row.appendChild(ex);row.appendChild(rp);t2.appendChild(row);box.appendChild(t2);
+    var mhcard=document.createElement('div');mhcard.className='listcard';mhcard.id='mhpanel';
+    mhcard.innerHTML='<h3 style="color:var(--dark);font-size:15px;margin-bottom:4px">⏱ Часы без задачи</h3><div style="font-size:13px;color:#8a8071;margin-bottom:10px">Начисли часы вручную — за активность, которой не было в афише. Они сразу появятся в шкале и «Месяце». Убрать — крестиком рядом.</div>';
+    buildManualUI(mhcard);box.appendChild(mhcard);
     var stEl=document.createElement('div');stEl.style.cssText='font-size:13px;color:#8a8071;margin-top:10px';
     var allr=getSignups();var cN=allr.filter(function(s){return getConf()[confKey(s.ev,s.name)]}).length;
     stEl.textContent=allr.length?('Записей: '+allr.length+' · подтверждено: '+cN+' · ждут подтверждения: '+(allr.length-cN)+' — кнопки «✔ Подтвердить» на вкладке «Списки»'):'Записей пока нет — они появятся, когда ребята запишутся.';
@@ -1047,15 +1076,20 @@ row.appendChild(ex);row.appendChild(rp);t2.appendChild(row);box.appendChild(t2);
       evs.forEach(function(e){
         var r2=document.createElement('div');r2.className='admevrow';
         r2.innerHTML='<span>'+e.emoji+'</span><b>'+esc(e.name)+'</b><span class="ae-meta">'+(e.tag||'')+' · '+(e.dates||'')+(e.hours?' · ⏱ '+(e.hours==='dobro'?'добровольческие':'школьные'):'')+'</span>';
-        var del=document.createElement('button');del.className='btn btn-ghost';del.style.cssText='margin-left:auto;padding:6px 14px;font-size:16px;flex-shrink:0';del.textContent='🗑';
+        var ed=document.createElement('button');ed.className='btn btn-ghost';ed.style.cssText='margin-left:auto;padding:6px 14px;font-size:16px;flex-shrink:0';ed.textContent='✎';
+        ed.addEventListener('click',function(){admEditEvent(e.name)});
+        r2.appendChild(ed);
+        var del=document.createElement('button');del.className='btn btn-ghost';del.style.cssText='padding:6px 14px;font-size:16px;flex-shrink:0';del.textContent='🗑';
         del.addEventListener('click',function(){delAdminEvent(e.name)});
         r2.appendChild(del);list.appendChild(r2);
       });
     }
   }
 }
+var evEditIdx=null;
 function openEvForm(){
   if(!isAdmin()){sndErr();toast('Добавлять задачи может только куратор 🔐');return;}
+  evEditIdx=null;var nEl=document.getElementById('e-name');if(nEl)nEl.removeAttribute('readonly');
   document.getElementById('evoverlay').classList.add('on');
 }
 function saveEvForm(){
@@ -1084,13 +1118,65 @@ function saveEvForm(){
     mine:true,
     links:link?[{u:link,t:document.getElementById('e-linkt').value.trim()||'Записаться онлайн'}]:[]
   };
-  var arr=getAdminEvents();arr.push(obj);saveAdminEvents(arr);
+  var arr=getAdminEvents();
+  if(evEditIdx!=null&&arr[evEditIdx]){obj.name=arr[evEditIdx].name;arr[evEditIdx]=obj;}else{arr.push(obj);}
+  saveAdminEvents(arr);evEditIdx=null;
   document.getElementById('evoverlay').classList.remove('on');
   rebuildByDay();renderCal();renderEvents();
   if(document.getElementById('page-adm').classList.contains('on'))renderAdm();
   sndOk();toast('Задача добавлена ✅');
 }
 
+
+function getManual(){try{return JSON.parse(localStorage.getItem('pervye_manual')||'[]')}catch(e){return[]}}
+function saveManual(a){try{localStorage.setItem('pervye_manual',JSON.stringify(a))}catch(e){}}
+function admGiveHours(){
+  var nm=document.getElementById('mh-name')?document.getElementById('mh-name').value:'';
+  var h=parseFloat((document.getElementById('mh-hours')?document.getElementById('mh-hours').value:'').replace(',','.'))||0;
+  if(!nm){sndErr();toast('Сначала выбери человека');return;}
+  if(h<=0){sndErr();toast('Укажи часы — например 2');return;}
+  var kind=document.getElementById('mh-kind').value;
+  var mm=parseInt(document.getElementById('mh-month').value,10)||12;
+  var note=(document.getElementById('mh-note')?document.getElementById('mh-note').value:'').trim();
+  var arr=getManual();arr.push({name:nm,hours:h,kind:kind,mm:mm,note:note||'Часы вне афиши',by:'Куратор'});
+  saveManual(arr);var mh=document.getElementById('mhpanel');if(mh)buildManualUI(mh);
+  refreshActs();sndOk();toast('Начислено '+h+' ч: '+displayNm(nm));
+}
+function admDelManual(i){if(!confirm('Убрать это начисление?'))return;var arr=getManual();arr.splice(i,1);saveManual(arr);var mh=document.getElementById('mhpanel');if(mh)buildManualUI(mh);refreshActs();sndClick();toast('Начисление удалено');}
+function buildManualUI(host){
+  var wrap=document.createElement('div');wrap.style.cssText='display:grid;gap:8px';
+  var names=REG_RANKS.filter(function(r){return getRemoved().indexOf(r.name)<0}).map(function(r){return r.name}).sort(function(a,b){return a.localeCompare(b,'ru')});
+  var sel=document.createElement('select');sel.id='mh-name';sel.style.cssText='width:100%;border:2px solid #e8dfd3;border-radius:12px;padding:9px 12px;font-size:14px';
+  sel.innerHTML='<option value="">— выбери человека —</option>'+names.map(function(n){return '<option>'+esc(n)+'</option>'}).join('');
+  wrap.appendChild(sel);
+  var row=document.createElement('div');row.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
+  var hIn=document.createElement('input');hIn.id='mh-hours';hIn.type='number';hIn.min='0.5';hIn.step='0.5';hIn.placeholder='часы, напр. 2';hIn.style.cssText='width:120px;border:2px solid #e8dfd3;border-radius:12px;padding:9px 12px;font-size:14px';
+  row.appendChild(hIn);
+  var kSel=document.createElement('select');kSel.id='mh-kind';kSel.style.cssText='flex:1;min-width:140px;border:2px solid #e8dfd3;border-radius:12px;padding:9px 10px;font-size:14px';
+  kSel.innerHTML='<option value="both">оба типа часов</option><option value="dobro">добровольческие</option><option value="school">школьные</option>';
+  row.appendChild(kSel);
+  var mSel=document.createElement('select');mSel.id='mh-month';mSel.style.cssText='flex:1;min-width:140px;border:2px solid #e8dfd3;border-radius:12px;padding:9px 10px;font-size:14px';
+  mSel.innerHTML=[[9,'сентябрь 2026'],[10,'октябрь 2026'],[11,'ноябрь 2026'],[12,'декабрь 2026']].map(function(p){return '<option value="'+p[0]+'"'+(p[0]===12?' selected':'')+'>'+p[1]+'</option>'}).join('');
+  row.appendChild(mSel);wrap.appendChild(row);
+  var nIn=document.createElement('input');nIn.id='mh-note';nIn.placeholder='за что (необязательно)';nIn.style.cssText='width:100%;border:2px solid #e8dfd3;border-radius:12px;padding:9px 12px;font-size:14px';
+  wrap.appendChild(nIn);
+  var b=document.createElement('button');b.className='btn btn-main';b.style.cssText='margin-top:2px';b.textContent='⏱ Начислить часы';
+  b.addEventListener('click',admGiveHours);wrap.appendChild(b);
+  var ms=getManual();
+  if(ms.length){
+    var lbl=document.createElement('div');lbl.style.cssText='font-size:13px;color:#8a8071;margin-top:8px';lbl.textContent='Начислено вручную: '+ms.length+' (видно только куратору)';
+    wrap.appendChild(lbl);
+    ms.slice().reverse().forEach(function(m,ri){
+      var idx=ms.length-1-ri;
+      var rr=document.createElement('div');rr.style.cssText='display:flex;gap:8px;align-items:center;font-size:13px;border-top:1px solid #eee4d8;padding-top:6px;margin-top:6px;flex-wrap:wrap';
+      rr.innerHTML='<b style="flex:1;min-width:120px">'+esc(displayNm(m.name))+'</b><span style="flex:2;min-width:160px">+'+m.hours+' ч · '+({9:'сент',10:'окт',11:'нояб',12:'дек'}[m.mm]||m.mm)+' · '+esc(m.note)+'</span>';
+      var db=document.createElement('button');db.className='btn btn-ghost';db.style.cssText='padding:4px 10px;font-size:12px;flex-shrink:0';db.textContent='✕';
+      db.addEventListener('click',function(){admDelManual(idx)});
+      rr.appendChild(db);wrap.appendChild(rr);
+    });
+  }
+  host.appendChild(wrap);
+}
 function getConf(){try{return JSON.parse(localStorage.getItem('pervye_confirmed')||'{}')}catch(e){return{}}}
 function saveConf(c){try{localStorage.setItem('pervye_confirmed',JSON.stringify(c))}catch(e){}}
 function getRemoved(){try{return JSON.parse(localStorage.getItem('pervye_removed')||'[]')}catch(e){return[]}}
@@ -1201,6 +1287,13 @@ function renderActivity(mode,mth,boxId){
       if(r.de){u.ed=u.ed||{};for(var dk in r.de)u.ed[dk]=(u.ed[dk]||0)+r.de[dk];}
       by[r.name]=u;}
     else{var u2=by[r.name]||{h:0,d:0,sc:0};u2.h+=r.h;u2.d+=r.d||0;u2.sc+=r.sc||0;by[r.name]=u2;}
+  });
+  getManual().forEach(function(m){
+    if(getRemoved().indexOf(m.name)>=0)return;
+    if(mode==='month'){if(m.mm!==mth)return;}
+    var u3=by[m.name]||{h:0,d:0,sc:0};u3.h+=m.hours;
+    if(m.kind==='dobro')u3.d+=m.hours;else if(m.kind==='school')u3.sc+=m.hours;else{u3.d+=m.hours;u3.sc+=m.hours;}
+    by[m.name]=u3;
   });
   var names=Object.keys(by).sort(function(a,b){return by[b].h-by[a].h});
   var total=0;names.forEach(function(n){total+=by[n].h});
@@ -1502,5 +1595,15 @@ var _openEvForm=openEvForm;openEvForm=function(){sndOpen();return _openEvForm.ap
   }
 })();
 </script>
+
+<script type="text/javascript">
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+m[i].l=1*new Date();
+for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
+ym(115217187,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:false});
+</script>
+
 </body>
 </html>
