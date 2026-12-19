@@ -767,6 +767,12 @@ function openSignup(ev){
 function closeModal(){document.getElementById('overlay').classList.remove('on');}
 document.getElementById('overlay').addEventListener('click',function(e){if(e.target===this)closeModal();});
 
+function displayNm(n){
+  if(!n)return'';
+  var p=String(n).trim().split(/\s+/);
+  for(var i=1;i<p.length;i++)p[i]=(p[i].charAt(0)||'')+'.';
+  return p.join(' ');
+}
 function getSignups(){try{return JSON.parse(localStorage.getItem('pervye_signups')||'[]')}catch(e){return[]}}
 function saveSignups(a){localStorage.setItem('pervye_signups',JSON.stringify(a));renderSignups();}
 
@@ -935,7 +941,7 @@ function renderLists(){
     if(hrs){var hc=document.createElement('div');hc.className='lc-hours';hc.textContent='⏱ Часы: '+hrs;card.appendChild(hc);}
     list.forEach(function(s){
       var r=document.createElement('div');r.className='lc-row';
-      var n=document.createElement('span');n.textContent=s.name;
+      var n=document.createElement('span');n.textContent=displayNm(s.name);
       var c=document.createElement('span');c.textContent=s.cls;
       var d=document.createElement('span');d.className='lc-date';d.textContent=s.date;
       r.appendChild(n);r.appendChild(c);r.appendChild(d);
@@ -1214,25 +1220,23 @@ function renderActivity(mode,mth,boxId){
   }
   var hd=document.createElement('h3');hd.style.cssText='color:var(--dark);font-size:16px;margin:18px 0 2px';hd.textContent='🏆 Шкала активности'+(mode==='all'?'':' · '+({9:'сентябрь',10:'октябрь',11:'ноябрь',12:'декабрь'}[mth]||mth)+' 2026');
   box.appendChild(hd);
-  var sd=document.createElement('div');sd.className='secdesc';sd.textContent='Часы засчитываются после подтверждения куратором. Статусы РОСТ: Участник — 3 ч, Активист — 30 ч, Наставник — 100 ч.';
-  box.appendChild(sd);
+  if(mode!=='month'){var sd=document.createElement('div');sd.className='secdesc';sd.textContent='Часы засчитываются после подтверждения куратором. Статусы РОСТ: Участник — 3 ч, Активист — 30 ч, Наставник — 100 ч.';
+  box.appendChild(sd);}
   names.forEach(function(nm,i){
-    var u=by[nm],si=(mode==='month'?statusInfoM(u.h):statusInfo(u.h));
+    var u=by[nm],si=statusInfo(u.h);
     var medal=(i===0?'🥇':i===1?'🥈':i===2?'🥉':'');
-    var stKey=(mode==='month'?(u.h>=25?'n':u.h>=15?'a':u.h>=1?'u':'0'):(u.h>=100?'n':u.h>=30?'a':u.h>=3?'u':'0'));
+    var stKey=(u.h>=100?'n':u.h>=30?'a':u.h>=3?'u':'0');
     var row=document.createElement('div');row.className='rank-row '+(stKey==='n'?'r-on':stKey==='a'?'r-act':stKey==='u'?'r-uch':'r-none');
     var top=document.createElement('div');top.className='rk-top';
-    var nb=document.createElement('b');nb.textContent=medal?medal+' '+nm:nm;
-    var ch=document.createElement('span');ch.className='rk-chip';ch.textContent=si.chip;
+    var nb=document.createElement('b');nb.textContent=medal?medal+' '+displayNm(nm):displayNm(nm);
+    if(mode!=='month'){var ch=document.createElement('span');ch.className='rk-chip';ch.textContent=si.chip;
+    top.appendChild(ch);}
     var hrs=document.createElement('span');hrs.className='rk-hours';hrs.textContent=u.h+' ч';
-    top.appendChild(nb);top.appendChild(ch);top.appendChild(hrs);
-    var bar=document.createElement('div');bar.className='rk-bar';
-    var fill=document.createElement('div');fill.className='rk-fill';fill.style.width=Math.min(100,si.pct)+'%';
-    bar.appendChild(fill);
+    top.appendChild(nb);top.appendChild(hrs);
     var sub=document.createElement('div');sub.className='rk-sub';
     var parts=[];if(u.d)parts.push('волонтёрские: '+u.d+' ч');if(u.sc)parts.push('школьные: '+u.sc+' ч');
     if(mode==='month'&&u.ed)for(var ek in u.ed)parts.push(ek+': '+u.ed[ek]+' ч');
-    if(si.next)parts.push('до следующего статуса '+(si.next-u.h)+' ч');
+    if(mode!=='month'&&si.next)parts.push('до следующего статуса '+(si.next-u.h)+' ч');
     sub.textContent=parts.join(' · ');
     row.appendChild(top);row.appendChild(bar);row.appendChild(sub);
     if(isAdmin()){
