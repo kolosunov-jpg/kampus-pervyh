@@ -40,6 +40,12 @@ header::before{content:'';position:absolute;right:80px;bottom:-90px;width:180px;
   cursor:pointer;box-shadow:0 2px 8px rgba(60,40,20,.08);transition:.18s}
 .tab:hover{transform:translateY(-2px)}
 .tab.on{background:var(--dark);color:#fff}
+.morewrap{position:relative;display:inline-block}
+.moremenu{display:none;position:absolute;top:calc(100% + 6px);left:0;background:#fff;border:1px solid #e8dfd3;border-radius:14px;box-shadow:0 10px 28px rgba(60,40,20,.18);z-index:120;min-width:210px;padding:6px;animation:fade .18s}
+.moremenu .tab{display:block;width:100%;text-align:left;border-radius:10px;padding:10px 12px;box-shadow:none;background:#fff}
+.moremenu .tab:hover{background:#f6efe3;transform:none}
+.morewrap.open .moremenu{display:block}
+.morewrap.open #moreBtn{background:var(--dark);color:#fff}
 .tab .cnt{display:inline-block;background:var(--gold);color:#5b3a00;border-radius:8px;font-size:11px;padding:1px 7px;margin-left:5px}
 .page{display:none;animation:fade .3s}
 .page.on{display:block}
@@ -583,13 +589,20 @@ input,textarea{user-select:text;-webkit-user-select:text}
 
 <div class="tabs">
   <button class="tab on" data-page="events">🗓 Мероприятия</button>
-  <button class="tab" data-page="cal">📅 Календарь</button>
   <button class="tab" data-page="activity">🏆 Активность</button>
-  
-  <button class="tab" data-page="lists">📋 Списки</button>
-  <button class="tab" data-page="howto">📋 Инструкции</button>
-  <button class="tab" data-page="chat">💬 Чат с Совёнком</button>
-  <button class="tab" data-page="contacts">📞 Контакты</button><button class="tab" data-page="ideas">💡 Идеи</button><button class="tab" data-page="ranks">🏛 Табель о рангах</button><button class="tab" data-page="links">🔗 Полезные ссылки</button>
+  <button class="tab" data-page="ranks">🏛 Ранги</button>
+  <button class="tab" data-page="chat">💬 Чат</button>
+  <div class="morewrap" id="morewrap">
+    <button class="tab" id="moreBtn">☰ Ещё ▾</button>
+    <div class="moremenu" id="moremenu">
+      <button class="tab" data-page="cal">📅 Календарь</button>
+      <button class="tab" data-page="lists">📋 Списки</button>
+      <button class="tab" data-page="howto">📋 Инструкции</button>
+      <button class="tab" data-page="contacts">📞 Контакты</button>
+      <button class="tab" data-page="ideas">💡 Идеи</button>
+      <button class="tab" data-page="links">🔗 Полезные ссылки</button>
+    </div>
+  </div>
   <button class="tab adm-tab" data-page="adm" hidden>⚙</button>
 </div>
 
@@ -874,6 +887,7 @@ input,textarea{user-select:text;-webkit-user-select:text}
 <div class="page" id="page-ranks">
   <h2 class="sec">🏛 Табель о рангах</h2>
   <p class="secdesc">У нас как при Петре I: три ступени роста. Начинаешь в отделе — вырастаешь в направление — становишься частью администрации. Клик по карточке — открывает задачи.</p>
+  <div id="ranks-static">
   <div class="listcard">
     <div class="lc-head"><b>👑 Ранг 1 · Администрация</b><span class="dirchip" style="background:rgba(255,194,62,.2);color:#8a5b00">совет · наставники</span></div>
     <div class="rankrow"><div class="ranknm">🗝 Секретарь — Златина Э.</div><span class="dirchip" style="background:rgba(255,194,62,.2);color:#8a5b00">Наставник</span></div>
@@ -910,6 +924,8 @@ input,textarea{user-select:text;-webkit-user-select:text}
     <div class="rankrow"><div class="ranknm">👥 Кадры — Асланова А.</div><span class="dirchip" style="background:rgba(58,167,109,.15);color:#2e7d54">Наставник · Активист · Участник</span></div>
     <details class="rankdet"><summary>Что делает</summary><p class="ranktasks">Собирает участников под задачи, ведёт учёт состава, помогает с ролями и ответственными, рассказывает о новых возможностях.</p></details>
   </div>
+  </div>
+  <div id="rankbox" style="margin-top:12px"></div>
   <p class="secdesc" style="margin-top:6px">Хочешь в отдел или направление — запишись на задачу в «Мероприятиях» или предложи свою идею, и наставник тебя возьмёт под крыло.</p>
 </div>
 <div class="page" id="page-links">
@@ -1011,6 +1027,7 @@ input,textarea{user-select:text;-webkit-user-select:text}
     <p class="secdesc" style="margin-top:8px">Чтобы поздравление видели все на сайте, пришли скопированный список Алисе — она вшьёт его в файл при следующей сборке. Пока список не вшит, дни рождения видны только на твоём устройстве.</p>
   </div>
 <div id="admpinarea" style="margin-top:14px"></div>
+  <div id="rankedit" style="margin-top:14px"></div>
   <div id="admevlist"></div>
 </div>
 
@@ -1084,6 +1101,8 @@ function sndErr(){snd(220,.16,'sawtooth',.06);snd(165,.22,'sawtooth',.06,.14)}
 /* ================= tabs ================= */
 document.querySelectorAll('.tab').forEach(function(t){
   t.addEventListener('click',function(){
+    if(t.id==='moreBtn'){document.getElementById('morewrap').classList.toggle('open');return;}
+    if(!document.getElementById('page-'+(t.dataset.page||'')))return;
     sndClick();
     document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
     document.querySelectorAll('.page').forEach(function(x){x.classList.remove('on')});
@@ -1095,8 +1114,10 @@ document.querySelectorAll('.tab').forEach(function(t){
     if(t.dataset.page==='lists')renderLists();
     if(t.dataset.page==='adm')renderAdm();
     if(t.dataset.page==='chat' && !chatStarted){chatStarted=true;setTimeout(function(){botSay(pick(greetVariants));},500);}
+    if(t.closest&&t.closest('#moremenu')){document.getElementById('morewrap').classList.remove('open');var mb=document.getElementById('moreBtn');if(mb)mb.classList.add('on');t.classList.remove('on');}
   });
 });
+document.addEventListener('click',function(ev){var mw=document.getElementById('morewrap');if(mw&&ev.target!==document.getElementById('moreBtn')&&!mw.contains(ev.target))mw.classList.remove('open')});
 
 /* ================= accordion ================= */
 document.querySelectorAll('.acc-head').forEach(function(h){
@@ -1216,6 +1237,94 @@ function renderMyDir(){
   box.innerHTML=html;
 }
 function toggleMyDir(k){var cur=getMyDirs();var i=cur.indexOf(k);i<0?cur.push(k):cur.splice(i,1);saveMyDirs(cur);renderMyDir();renderEvents();try{sndClick()}catch(e){}}
+
+var RK_KEY='pervye_ranks_custom';
+var RANKS_DEFAULT=[
+{title:'👑 Ранг 1 · Администрация',chip:'совет · наставники',rows:[
+ {nm:'🗝 Секретарь — Златина Э.',chip:'Наставник',task:'Ведёт расписание встреч и мероприятий, документооборот, координирует связь куратора, наставников и участников, готовит повестки и протоколы собраний, следит за сроками поручений.'},
+ {nm:'🎓 Советники — Солнцева Н., Бражкина В., Черкашина П.',chip:'Выпускники',task:'Консультируют активистов и наставников по сложным вопросам, участвуют в стратегических обсуждениях, поддерживают преемственность — передают опыт новым участникам, курируют проекты.'},
+ {nm:'🪶 Ассистент секретаря — Зель В.',chip:'Наставник · Активист',task:'Помогает секретарю: рассылки, сбор данных, списки и посещаемость, напоминания о дедлайнах, материалы к собраниям.'},
+ {nm:'🌟 Наставники — Теньсина С., Хмарин П., Пушкарева М., Златина Э.',chip:'Наставник',task:'Ведут молодых участников за собой: передача опыта, помощь в задачах, поддержка и советы.'}]},
+{title:'🎖 Ранг 2 · Направления',chip:'наставники · активисты',rows:[
+ {nm:'🎖 Патриотизм',chip:'Наставник · Активист',task:'Встречи и акции патриотической тематики, выставки, работа с музеями и партнёрами, сценарии, отчёты и фотоматериалы.'},
+ {nm:'📹 Медиа',chip:'Наставник · Активист',task:'Тексты, фото и короткие видео для каналов движения, контент-план с СММ, мини-обучение активистов, рубрики и истории участников.'},
+ {nm:'🎭 Культура',chip:'Наставник · Активист',task:'Театры, выставки, мастер-классы, культурные программы и маршруты, обратная связь участников.'},
+ {nm:'❤️ Добровольчество',chip:'Наставник · Активист',task:'Волонтёрские проекты и акции, распределение задач, учёт часов, работа с НКО, благодарности и сертификаты.'},
+ {nm:'📚 Образование',chip:'Наставник · Активист',task:'Лекции, практикумы и воркшопы, поиск экспертов и площадок, подбор курсов и конкурсов, база знаний.'},
+ {nm:'🧭 Путешествие',chip:'Наставник · Активист',task:'Городские и выездные маршруты, согласование поездок и безопасности, фотоотчёты и отзывы о маршрутах.'}]},
+{title:'🛠 Ранг 3 · Отделы',chip:'старт для каждого',rows:[
+ {nm:'📱 СММ — Ершова К., Акберова С.',chip:'Наставник · Активист · Участник',task:'Посты, сторис и клипы, монтаж коротких видео, ответы на комментарии, анализ статистики.'},
+ {nm:'🛠 Технический — Джумагалиев Д.',chip:'Наставник · Активист · Участник',task:'Звук и свет на мероприятиях, подготовка оборудования, реквизит, быстрые технические решения на площадке.'},
+ {nm:'🧹 Порядок — Мадрахимова Я.',chip:'Наставник · Активист · Участник',task:'Дисциплина и внешний вид, безопасность на мероприятиях, графики дежурств, помощь в конфликтных ситуациях.'},
+ {nm:'👥 Кадры — Асланова А.',chip:'Наставник · Активист · Участник',task:'Собирает участников под задачи, ведёт учёт состава, помогает с ролями и ответственными, рассказывает о новых возможностях.'}]}
+];
+var RK_STYLES=[
+ {head:'background:rgba(255,194,62,.2);color:#8a5b00',row:'background:rgba(255,194,62,.2);color:#8a5b00'},
+ {head:'background:rgba(90,140,230,.15);color:#2f5fa8',row:'background:rgba(240,80,60,.12);color:#b33a28'},
+ {head:'background:rgba(58,167,109,.15);color:#2e7d54',row:'background:rgba(58,167,109,.15);color:#2e7d54'}
+];
+function getRanksCustom(){try{var a=JSON.parse(localStorage.getItem(RK_KEY));return a&&a.length?a:null}catch(e){return null}}
+function saveRanksCustom(a){localStorage.setItem(RK_KEY,JSON.stringify(a))}
+function ranksData(){return getRanksCustom()||JSON.parse(JSON.stringify(RANKS_DEFAULT))}
+function ranksIsCustom(){return !!getRanksCustom()}
+function renderRanks(){
+  var box=document.getElementById('rankbox');if(!box)return;
+  var page=box.parentNode;
+  var stat=document.getElementById('ranks-static');
+  if(stat)stat.hidden=ranksIsCustom();
+  if(!ranksIsCustom()){box.innerHTML='';return;}
+  var data=getRanksCustom();
+  box.innerHTML='';
+  data.forEach(function(rg,ri){
+    var st=RK_STYLES[Math.min(ri,2)];
+    var card=document.createElement('div');card.className='listcard';
+    card.innerHTML='<div class="lc-head"><b>'+esc(rg.title)+'</b><span class="dirchip" style="'+st.head+'">'+esc(rg.chip)+'</span></div>';
+    (rg.rows||[]).forEach(function(row){
+      card.innerHTML+='<div class="rankrow"><div class="ranknm">'+esc(row.nm)+'</div><span class="dirchip" style="'+st.row+'">'+esc(row.chip)+'</span></div>'+(row.task?'<details class="rankdet"><summary>Что делает</summary><p class="ranktasks">'+esc(row.task)+'</p></details>':'');
+    });
+    box.appendChild(card);
+  });
+}
+function renderRankEditor(){
+  var box=document.getElementById('rankedit');if(!box)return;
+  if(!isAdmin()){box.innerHTML='';box.hidden=true;return;}
+  box.hidden=false;
+  box.innerHTML='';
+  var card=document.createElement('div');card.className='listcard';
+  card.innerHTML='<h3 style="color:var(--dark);font-size:16px;margin-bottom:4px">🏛 Редактор Табеля о рангах</h3><div style="font-size:13px;color:#8a8071">Меняйте названия, людей и задачи. «Сохранить» — действует на вашем устройстве сразу. Чтобы Табель увидели все — нажмите «Скопировать» и пришлите текст Алисе: она вшьёт его в файл.</div>';
+  var data=ranksData();
+  data.forEach(function(rg,ri){
+    var bl=document.createElement('div');bl.style.cssText='margin-top:12px;padding:10px;border:1.5px dashed #e0d5c5;border-radius:12px';
+    var ti=document.createElement('input');ti.value=rg.title;ti.style.cssText='width:100%;border:2px solid #e8dfd3;border-radius:10px;padding:8px 10px;font-size:14px;font-weight:700';ti.addEventListener('input',function(){rg.title=ti.value});
+    bl.appendChild(ti);
+    var ci=document.createElement('input');ci.value=rg.chip||'';ci.placeholder='Подпись карточки (справа сверху)';ci.style.cssText='width:100%;border:2px solid #e8dfd3;border-radius:10px;padding:7px 10px;font-size:12px;margin-top:6px';ci.addEventListener('input',function(){rg.chip=ci.value});
+    bl.appendChild(ci);
+    (rg.rows||[]).forEach(function(row,ri2){
+      var rw=document.createElement('div');rw.style.cssText='margin-top:10px;padding:8px;background:#faf6ef;border-radius:10px';
+      var hdr=document.createElement('div');hdr.style.cssText='display:flex;gap:6px;align-items:center';
+      var nm=document.createElement('input');nm.value=row.nm;nm.placeholder='Например: 📱 СММ — Иванов А.';nm.style.cssText='flex:1;border:2px solid #e8dfd3;border-radius:8px;padding:7px 9px;font-size:13px';nm.addEventListener('input',function(){row.nm=nm.value});
+      var ch=document.createElement('input');ch.value=row.chip||'';ch.placeholder='Метка';ch.style.cssText='width:130px;border:2px solid #e8dfd3;border-radius:8px;padding:7px 9px;font-size:12px';ch.addEventListener('input',function(){row.chip=ch.value});
+      var del=document.createElement('button');del.className='btn btn-ghost';del.style.cssText='padding:4px 8px;font-size:12px';del.textContent='🗑';del.addEventListener('click',function(){if(confirm('Удалить строку «'+row.nm+'»?')){rg.rows.splice(ri2,1);saveRanksCustom(data);renderRanks();renderRankEditor();}});
+      hdr.appendChild(nm);hdr.appendChild(ch);hdr.appendChild(del);rw.appendChild(hdr);
+      var ta=document.createElement('textarea');ta.value=row.task||'';ta.placeholder='Что делает (можно пусто)';ta.rows=2;ta.style.cssText='width:100%;border:2px solid #e8dfd3;border-radius:8px;padding:6px 9px;font-size:12px;margin-top:6px;resize:vertical';ta.addEventListener('input',function(){row.task=ta.value});
+      rw.appendChild(ta);bl.appendChild(rw);
+    });
+    var addRow=document.createElement('button');addRow.className='btn btn-ghost';addRow.style.cssText='margin-top:8px;font-size:12px;padding:5px 10px';addRow.textContent='➕ Человек или должность';addRow.addEventListener('click',function(){rg.rows.push({nm:'',chip:'',task:''});saveRanksCustom(data);renderRankEditor();});
+    bl.appendChild(addRow);
+    var delR=document.createElement('button');delR.className='btn btn-ghost';delR.style.cssText='margin-top:8px;font-size:12px;padding:5px 10px';delR.textContent='🗑 Удалить весь ранг';delR.addEventListener('click',function(){if(confirm('Удалить ранг «'+rg.title+'»?')){data.splice(ri,1);saveRanksCustom(data);renderRanks();renderRankEditor();}});
+    bl.appendChild(delR);
+    card.appendChild(bl);
+  });
+  var addR=document.createElement('button');addR.className='btn btn-ghost';addR.style.cssText='margin-top:12px;font-size:13px;padding:6px 12px';addR.textContent='➕ Новый ранг';addR.addEventListener('click',function(){data.push({title:'🏅 Новый ранг',chip:'',rows:[]});saveRanksCustom(data);renderRanks();renderRankEditor();});
+  card.appendChild(addR);
+  var btns=document.createElement('div');btns.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:14px';
+  var sv=document.createElement('button');sv.className='btn btn-main';sv.style.cssText='font-size:13px;padding:8px 14px';sv.textContent='💾 Сохранить';sv.addEventListener('click',function(){saveRanksCustom(data);renderRanks();sndOk();toast('Табель сохранён — виден на этом устройстве');});
+  var cp=document.createElement('button');cp.className='btn btn-ghost';cp.style.cssText='font-size:13px;padding:8px 14px';cp.textContent='📋 Скопировать для Алисы';cp.addEventListener('click',function(){saveRanksCustom(data);var s=JSON.stringify(data);try{navigator.clipboard.writeText(s).then(function(){sndOk();toast('Скопировано — пришлите текст Алисе')},function(){prompt('Скопируйте текст вручную (Ctrl+C / долгий тап):',s)})}catch(e){prompt('Скопируйте текст вручную (Ctrl+C / долгий тап):',s)}});
+  var rs=document.createElement('button');rs.className='btn btn-ghost';rs.style.cssText='font-size:13px;padding:8px 14px';rs.textContent='↺ Вернуть вшитую версию';rs.addEventListener('click',function(){if(!confirm('Вернуть вшитую версию Табеля? Ваши изменения на этом устройстве будут стёрты.'))return;localStorage.removeItem(RK_KEY);renderRanks();renderRankEditor();sndOk();toast('Возвращена вшитая версия');});
+  btns.appendChild(sv);btns.appendChild(cp);btns.appendChild(rs);
+  card.appendChild(btns);
+  box.appendChild(card);
+}
 function filterDir(k,btn){dirFilter=k;try{sndClick()}catch(e){}
   var box=document.querySelectorAll('#dirfilters .fchip');box.forEach(function(b){b.classList.remove('on')});if(btn)btn.classList.add('on');
   renderEvents();
@@ -1416,6 +1525,7 @@ function renderAdm(){
   var bk=document.getElementById('bkBtn'),bl=document.getElementById('bkLbl');
   if(bk)bk.hidden=!isAdmin();if(bl)bl.hidden=!isAdmin();
   var list=document.getElementById('admevlist');
+  renderRankEditor();
   if(!box)return;box.innerHTML='';if(list)list.innerHTML='';
   if(!isAdmin()){
     if(btn)btn.hidden=true;
@@ -1987,6 +2097,7 @@ var _openEvForm=openEvForm;openEvForm=function(){sndOpen();return _openEvForm.ap
 (function(){
   renderEvents();
   renderMyDir();
+  renderRanks();
   var had=loadHistory();
   if(!had){
     addMsg(pick(greetVariants),'bot');
