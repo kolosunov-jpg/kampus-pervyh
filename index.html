@@ -2027,8 +2027,6 @@ function renderBd(){
   }
   renderBdAdmin();
 }
-
-}
 function renderBdAdmin(){
   var box=document.getElementById('bdList');if(!box)return;
   var l=getBdLocal(),html='';
@@ -2262,12 +2260,13 @@ function renderNoms(){
   var html='<b>🏅 Номинации недели</b>';
   var best=null;
   REG_RANKS.forEach(function(r){
-    var wk=(r.de||[]).reduce(function(a,b){return a+b},0);
+    var de=r.de;if(typeof de==='string')de=de.split(',').filter(Boolean).map(Number);if(!Array.isArray(de))de=[];
+    var wk=de.reduce(function(a,b){return a+Number(b)||0},0);
     if(!best||wk>best.wk)best={n:r.n,wk:wk};
   });
   if(best&&best.wk>0)html+='<div class="nom"><div class="ic">🏆</div><div><b>Рекордсмен недели — '+best.n+'</b><span> '+best.wk+' ч за декабрь</span></div></div>';
   var most=null;
-  REG_RANKS.forEach(function(r){var n=(r.de||[]).length;if(!most||n>most.n)most={n:r.n,n:n}});
+  REG_RANKS.forEach(function(r){var de=r.de;if(typeof de==='string')de=de.split(',').filter(Boolean);if(!Array.isArray(de))de=[];var n=de.length;if(!most||n>most.n)most={n:r.n,n:n}});
   if(most&&most.n>0)html+='<div class="nom"><div class="ic">⚙️</div><div><b>Самый активный в делах — '+most.n+'</b><span> '+most.n+' мероприятий в декабре</span></div></div>';
   html+='<div class="nom"><div class="ic">🌟</div><div><b>Совёнок говорит</b><span> Всего в декабре уже '+REG_RANKS.reduce(function(a,r){return a+(r.sc||0)},0)+' часов! Продолжаем 🔥</span></div></div>';
   w.innerHTML=html;
