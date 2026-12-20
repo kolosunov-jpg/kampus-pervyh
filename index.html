@@ -448,7 +448,7 @@ body{padding-bottom:56px}
 .p-mode .snow2{display:block}
 
 /* ключ доступа */
-.h-keybtn{position:absolute;top:16px;right:16px;z-index:9;font-size:14px;opacity:.38;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:4px 9px;color:#fff;cursor:pointer;transition:opacity .3s}
+.h-keybtn{position:absolute;top:16px;right:16px;z-index:20;font-size:15px;opacity:.75;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:4px 9px;color:#fff;cursor:pointer;transition:opacity .3s}
 .h-keybtn:hover{opacity:1}
 
 /* запрет случайного выделения при многократных тапах */
@@ -467,10 +467,10 @@ input,textarea{user-select:text;-webkit-user-select:text}
 .dirfilters .fchip{font-size:12px}
 
 /* уведомления */
-.h-bellbtn{position:absolute;top:16px;right:56px;z-index:9;font-size:14px;opacity:.55;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:4px 9px;color:#fff;cursor:pointer;transition:opacity .3s}
-.h-bellbtn:hover{opacity:1}
+.h-bellbtn{position:fixed;bottom:16px;left:16px;z-index:110;font-size:16px;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.22);border:1px solid rgba(0,0,0,.08);border-radius:12px;padding:8px 12px;color:#333;cursor:pointer;transition:transform .2s}
+.h-bellbtn:hover{transform:scale(1.08)}
 .nbadge{position:absolute;top:-6px;right:-6px;background:#ffd24a;color:#5c3d00;font-size:10px;font-weight:800;min-width:17px;height:17px;line-height:17px;border-radius:9px;text-align:center;border:1.5px solid rgba(255,255,255,.85)}
-.notifpop{position:fixed;top:64px;right:14px;z-index:120;width:min(340px,92vw);max-height:70vh;overflow:auto;background:#fff;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.28);padding:14px;display:none}
+.notifpop{position:fixed;bottom:64px;left:16px;z-index:120;width:min(340px,92vw);max-height:70vh;overflow:auto;background:#fff;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.28);padding:14px;display:none}
 .notifpop.on{display:block}
 .notifpop h4{font-size:15px;margin-bottom:8px}
 .nitem{display:flex;gap:9px;align-items:flex-start;background:rgba(240,80,60,.07);border:1px solid rgba(240,80,60,.18);border-radius:12px;padding:9px 11px;margin-bottom:7px;font-size:13.5px}
@@ -489,7 +489,7 @@ input,textarea{user-select:text;-webkit-user-select:text}
 /* колесо фортуны */
 .wheelwrap{max-width:640px;margin:10px auto 0;text-align:center;background:rgba(255,255,255,.65);border:1px solid rgba(255,194,62,.4);border-radius:16px;padding:14px}
 .wheelbox{position:relative;display:inline-block;margin:6px auto}
-.wheel{width:220px;height:220px;border-radius:50%;transition:transform 3.2s cubic-bezier(.17,.67,.12,.99);box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.wheel{width:150px;height:150px;border-radius:50%;transition:transform 3.2s cubic-bezier(.17,.67,.12,.99);box-shadow:0 4px 18px rgba(0,0,0,.18)}
 .wheel-arrow{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:24px;z-index:2;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
 .wheel-result{font-weight:700;margin-top:10px;min-height:20px}
 /* летопись */
@@ -560,7 +560,7 @@ input,textarea{user-select:text;-webkit-user-select:text}
 <div class="snow snow2" aria-hidden="true"><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i></div>
 <div class="h-wave"><svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,42 C240,72 480,2 720,32 C960,62 1200,12 1440,44 L1440,70 L0,70 Z" fill="#fff7ef"/></svg></div>
 <button class="h-bellbtn" id="notifBtn" title="Уведомления">🔔<span class="nbadge" id="notifBadge" hidden>0</span></button>
-<button class="h-keybtn" id="admKey" title="🗝">🗝</button>
+<button class="h-keybtn" id="admKey" onclick="admKeyClick()" title="🗝">🗝</button>
 </header>
 <div class="notifpop" id="notifpop"><h4>🔔 Уведомления</h4><div id="notiflist"></div><button class="btn btn-ghost" style="width:100%;margin-top:4px;font-size:14px" onclick="closeNotif()">Понятно, закрыть</button></div>
 
@@ -1978,7 +1978,8 @@ function petEaster(){
   try{sndClick()}catch(e){}
 }
 try{
-  ngDays();buildTicker();setSky();renderBd();renderNotif();renderStreak();renderQotd();renderGoal();renderLedger();renderPet();renderNoms();
+  ngDays();buildTicker();setSky();
+  [renderBd,renderNotif,renderStreak,renderQotd,renderGoal,renderLedger,renderPet,renderNoms,renderCal,renderEvents].forEach(function(f){try{f()}catch(e){}});
   var pb=document.getElementById('partyBtn');
   if(pb)pb.addEventListener('click',function(){document.body.classList.toggle('p-mode');try{sndClick();toast(document.body.classList.contains('p-mode')?'Праздничный режим включён 🎄':'Праздничный режим выключен')}catch(e){}});
   var pt=document.getElementById('pet');
@@ -1986,27 +1987,23 @@ try{
 }catch(e){}
 
 /* ===== вход по ключу в шапке: тап по 🗝 → код ===== */
-(function(){
-  var key=document.getElementById('admKey');
-  if(!key)return;
-  key.addEventListener('click',function(){
-    try{sndClick()}catch(e){}
-    if(isAdmin()){
-      var t=document.querySelector('.adm-tab');if(t){t.hidden=false;t.click();toast('Служебная открыта')}
-      return;
-    }
-    var v=prompt('Введите код доступа','');
-    if(v===null)return;
-    if(adminPinOk(v)){
-      try{localStorage.setItem('pervye_admin','1')}catch(e){}
-      var t=document.querySelector('.adm-tab');
-      if(t){t.hidden=false;t.click()}
-      try{sndOk();toast('Доступ открыт')}catch(e){}
-    }else{
-      try{sndErr();toast('Неверный код')}catch(e){}
-    }
-  });
-})();
+function admKeyClick(){
+  try{sndClick()}catch(e){}
+  if(isAdmin()){
+    var t=document.querySelector('.adm-tab');if(t){t.hidden=false;t.click();toast('Служебная открыта')}
+    return;
+  }
+  var v=prompt('Введите код доступа','');
+  if(v===null)return;
+  if(adminPinOk(v)){
+    try{localStorage.setItem('pervye_admin','1')}catch(e){}
+    var t=document.querySelector('.adm-tab');
+    if(t){t.hidden=false;t.click()}
+    try{sndOk();toast('Доступ открыт')}catch(e){}
+  }else{
+    try{sndErr();toast('Неверный код')}catch(e){}
+  }
+}
 /* если админ уже известен — вкладка видна сразу */
 try{if(isAdmin()){var t=document.querySelector('.adm-tab');if(t)t.hidden=false;}}catch(e){}
 
@@ -2202,7 +2199,7 @@ function wheelInit(){
     var x1=100+96*Math.cos(a1),y1=100+96*Math.sin(a1),x2=100+96*Math.cos(a2),y2=100+96*Math.sin(a2);
     svg+='<path d="M100,100 L'+x1.toFixed(1)+','+y1.toFixed(1)+' A96,96 0 0,1 '+x2.toFixed(1)+','+y2.toFixed(1)+' Z" fill="'+s.c+'"/>';
     var am=(i+0.5)*a-90,tx=100+62*Math.cos(am*Math.PI/180),ty=100+62*Math.sin(am*Math.PI/180);
-    svg+='<text x="'+tx.toFixed(1)+'" y="'+ty.toFixed(1)+'" font-size="14" text-anchor="middle" dominant-baseline="middle">'+s.ic+'</text>';
+    svg+='<text x="'+tx.toFixed(1)+'" y="'+ty.toFixed(1)+'" font-size="10" text-anchor="middle" dominant-baseline="middle">'+s.ic+'</text>';
   });
   svg+='</svg>';
   w.innerHTML=svg;
