@@ -454,7 +454,66 @@ body{padding-bottom:56px}
 /* запрет случайного выделения при многократных тапах */
 body{user-select:none;-webkit-user-select:none}
 input,textarea{user-select:text;-webkit-user-select:text}
+
+/* дни рождения */
+.bdbanner{max-width:640px;margin:10px auto 0;background:linear-gradient(90deg,rgba(240,80,60,.9),rgba(255,138,61,.9));border-radius:14px;padding:10px 16px;color:#fff;font-weight:700;text-align:center;box-shadow:0 4px 14px rgba(240,80,60,.4)}
+.bdbanner small{display:block;font-weight:400;opacity:.9;font-size:12px;margin-top:2px}
+.bdrow{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:7px 10px;margin-top:6px;font-size:14px}
+.bdrow b{flex:1}
+
+/* направления */
+.dirchip{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;margin-left:6px;background:rgba(58,167,109,.15);color:#2e7d54;font-weight:600}
+.dirfilters{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.dirfilters .fchip{font-size:12px}
+
+/* уведомления */
+.h-bellbtn{position:absolute;top:16px;right:56px;z-index:9;font-size:14px;opacity:.55;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:4px 9px;color:#fff;cursor:pointer;transition:opacity .3s}
+.h-bellbtn:hover{opacity:1}
+.nbadge{position:absolute;top:-6px;right:-6px;background:#ffd24a;color:#5c3d00;font-size:10px;font-weight:800;min-width:17px;height:17px;line-height:17px;border-radius:9px;text-align:center;border:1.5px solid rgba(255,255,255,.85)}
+.notifpop{position:fixed;top:64px;right:14px;z-index:120;width:min(340px,92vw);max-height:70vh;overflow:auto;background:#fff;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.28);padding:14px;display:none}
+.notifpop.on{display:block}
+.notifpop h4{font-size:15px;margin-bottom:8px}
+.nitem{display:flex;gap:9px;align-items:flex-start;background:rgba(240,80,60,.07);border:1px solid rgba(240,80,60,.18);border-radius:12px;padding:9px 11px;margin-bottom:7px;font-size:13.5px}
+.nitem .ic{font-size:18px;line-height:1.2}
+.nitem b{display:block;font-size:14px;margin-bottom:2px}
+.nitem span{color:#5b564d}
+
+/* серия входов + камень удачи */
+.streakbar{max-width:640px;margin:10px auto 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:rgba(255,255,255,.65);border:1px solid rgba(240,80,60,.25);border-radius:14px;padding:10px 14px;box-shadow:0 3px 12px rgba(0,0,0,.06)}
+.streakbar b{color:#c92f18}
+.qotd{max-width:640px;margin:10px auto 0;background:linear-gradient(120deg,rgba(58,167,109,.12),rgba(255,194,62,.14));border:1px solid rgba(58,167,109,.35);border-radius:14px;padding:12px 16px}
+.qotd h4{margin-bottom:6px}
+.qotd .qbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.goalbanner{max-width:640px;margin:10px auto 0;background:linear-gradient(90deg,rgba(255,194,62,.9),rgba(240,80,60,.9));border-radius:14px;padding:10px 16px;color:#fff;font-weight:700;text-align:center;box-shadow:0 4px 14px rgba(240,80,60,.4)}
+
+/* колесо фортуны */
+.wheelwrap{max-width:640px;margin:10px auto 0;text-align:center;background:rgba(255,255,255,.65);border:1px solid rgba(255,194,62,.4);border-radius:16px;padding:14px}
+.wheelbox{position:relative;display:inline-block;margin:6px auto}
+.wheel{width:220px;height:220px;border-radius:50%;transition:transform 3.2s cubic-bezier(.17,.67,.12,.99);box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.wheel-arrow{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:24px;z-index:2;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.wheel-result{font-weight:700;margin-top:10px;min-height:20px}
+/* летопись */
+.ledger{max-width:640px;margin:14px auto 0}
+.ledger .litem{display:flex;gap:12px;background:rgba(255,255,255,.8);border:1px solid rgba(240,80,60,.18);border-radius:14px;padding:12px 14px;margin-bottom:10px;align-items:flex-start}
+.ledger .ld{background:#f0503c;color:#fff;font-weight:800;border-radius:10px;padding:6px 10px;font-size:12px;white-space:nowrap}
+.ledger .ltxt b{display:block;font-size:14.5px;margin-bottom:3px}
+.ledger .ltxt span{font-size:13.5px;color:#5b564d}
+/* питомец */
+.petwrap{max-width:640px;margin:10px auto 0;background:linear-gradient(120deg,rgba(240,80,60,.08),rgba(255,194,62,.1));border:1px solid rgba(240,80,60,.3);border-radius:16px;padding:14px 16px;text-align:center}
+.petwrap .pe{font-size:52px;line-height:1.1}
+.petwrap .pn{font-weight:800;margin-top:6px}
+.petwrap .pp{font-size:13px;opacity:.85;margin-top:4px}
+/* номинации */
+.nomwrap{max-width:640px;margin:10px auto 0;background:rgba(255,255,255,.7);border:1px solid rgba(58,167,109,.3);border-radius:16px;padding:12px 16px}
+.nomwrap .nom{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed rgba(0,0,0,.08)}
+.nomwrap .nom:last-child{border-bottom:none}
+.nomwrap .nom .ic{font-size:22px}
 </style>
+
+
+
+
+
 
 
 
@@ -487,12 +546,23 @@ input,textarea{user-select:text;-webkit-user-select:text}
 <div class="lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 <div class="snow" aria-hidden="true"><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i></div>
 <div class="ngcount" id="ngcount"></div>
+<div class="bdbanner" id="bdbanner" hidden></div>
+<div class="streakbar" id="streakbar"></div>
+<div class="qotd" id="qotd"></div>
+<div class="wheelwrap" id="wheelwrap">
+  <b>🎡 Колесо добрых дел</b>
+  <div class="wheelbox"><div class="wheel-arrow">▾</div><div class="wheel" id="wheel"></div></div>
+  <div class="wheel-result" id="wheelres">Нажми «Крутить» — получи задание дня</div>
+  <button class="btn btn-main" id="wheelspin">🎡 Крутить</button>
+</div>
 <div class="ticker" id="ticker" hidden><span></span></div>
 <button class="btn btn-ghost" id="partyBtn" title="Праздничный режим">🎁</button>
 <div class="snow snow2" aria-hidden="true"><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i></div>
 <div class="h-wave"><svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,42 C240,72 480,2 720,32 C960,62 1200,12 1440,44 L1440,70 L0,70 Z" fill="#fff7ef"/></svg></div>
+<button class="h-bellbtn" id="notifBtn" title="Уведомления">🔔<span class="nbadge" id="notifBadge" hidden>0</span></button>
 <button class="h-keybtn" id="admKey" title="🗝">🗝</button>
 </header>
+<div class="notifpop" id="notifpop"><h4>🔔 Уведомления</h4><div id="notiflist"></div><button class="btn btn-ghost" style="width:100%;margin-top:4px;font-size:14px" onclick="closeNotif()">Понятно, закрыть</button></div>
 
 <div class="tabs">
   <button class="tab on" data-page="events">🗓 Мероприятия</button>
@@ -510,10 +580,24 @@ input,textarea{user-select:text;-webkit-user-select:text}
 <div class="page on" id="page-events">
   <h2 class="sec">Кампус: выбирай дело по душе</h2>
   <p class="secdesc">Каждая задача — по единому шаблону: тип · дата · место · кому · таймер · часы · что взять · кто отвечает. Часы бывают добровольческие и школьные — фиксирует куратор в реестре.</p>
-  <div class="filters" id="filters">
+  
+<div class="goalbanner" id="goalbanner" hidden></div>
+<div class="links" id="bdbox" style="margin-top:14px"></div>
+<div class="ledger" id="ledger"></div>
+<div class="petwrap" id="petwrap"></div>
+<div class="nomwrap" id="nomwrap"></div>
+<div class="filters" id="filters">
     <button class="fchip on" onclick="filterCat('all', this)">Всё вместе</button>
     <button class="fchip" onclick="filterCat('school', this)">🏫 В рамках школы</button>
     <button class="fchip" onclick="filterCat('movement', this)">🚀 Проекты Первых</button>
+  </div>
+  <div class="dirfilters" id="dirfilters">
+    <button class="fchip on" onclick="filterDir('', this)">Все направления</button>
+    <button class="fchip" onclick="filterDir('media', this)">📹 Медиа</button>
+    <button class="fchip" onclick="filterDir('patriot', this)">🎖 Патриотизм</button>
+    <button class="fchip" onclick="filterDir('culture', this)">🎭 Культура</button>
+    <button class="fchip" onclick="filterDir('edu', this)">📚 Образование</button>
+    <button class="fchip" onclick="filterDir('vol', this)">❤️ Добровольчество</button>
   </div>
 
   <div id="evlist"></div>
@@ -856,7 +940,20 @@ input,textarea{user-select:text;-webkit-user-select:text}
     <a class="linkcard" href="https://github.com/kolosunov-jpg/kampus-pervyh/settings/pages" target="_blank"><div class="ic">⚙️</div><div><b>Настройки сайта</b><span>Pages: включение и адрес публикации</span></div></a>
     <a class="linkcard" href="https://metrika.yandex.ru" target="_blank"><div class="ic">📊</div><div><b>Метрика — кто заходил</b><span>Счётчик 115217187: посещения, устройства, время</span></div></a>
   </div>
-  <div id="admpinarea" style="margin-top:14px"></div>
+    <div style="margin-top:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:14px 16px">
+    <b>🎂 Дни рождения</b>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+      <input id="bdName" placeholder="Имя" style="flex:1 1 160px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.2);color:#fff;font-size:14px">
+      <input id="bdDate" type="date" style="flex:1 1 150px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:#26343f;color:#fff;font-size:14px">
+      <button class="btn btn-ghost" onclick="bdAdd()">🎂 Добавить</button>
+    </div>
+    <div id="bdList" style="margin-top:10px"></div>
+    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-ghost" onclick="bdCopyAll()" style="font-size:14px">📋 Скопировать список для Алисы</button>
+    </div>
+    <p class="secdesc" style="margin-top:8px">Чтобы поздравление видели все на сайте, пришли скопированный список Алисе — она вшьёт его в файл при следующей сборке. Пока список не вшит, дни рождения видны только на твоём устройстве.</p>
+  </div>
+<div id="admpinarea" style="margin-top:14px"></div>
   <div id="admevlist"></div>
 </div>
 
@@ -895,6 +992,7 @@ input,textarea{user-select:text;-webkit-user-select:text}
     <div class="emoji-pick" id="emojipick"></div>
     <label>Название *</label><input id="e-name" placeholder="Например: Волонтёрская акция «Добрые письма»" maxlength="90">
     <label>Поток</label><select id="e-cat"><option value="school">🏫 В рамках школы</option><option value="movement">🚀 Проекты Первых</option></select>
+    <label>Направление</label><select id="e-dir"><option value="">— не указано —</option><option value="media">📹 Медиа</option><option value="patriot">🎖 Патриотизм</option><option value="culture">🎭 Культура</option><option value="edu">📚 Образование</option><option value="vol">❤️ Добровольчество</option></select>
     <label>Чип типа</label><select id="e-tag"><option>Школа</option><option>Конкурс</option><option>Фестиваль</option><option>Наука</option><option>Клуб</option><option>Акция</option><option>Встреча</option></select>
     <label>Даты (текст)</label><input id="e-dates" placeholder="20.01.2027, 10:00 — 12:00">
     <label>Место</label><input id="e-place" placeholder="Школа №9, акт. зал">
@@ -933,6 +1031,7 @@ document.querySelectorAll('.tab').forEach(function(t){
     t.classList.add('on');
     document.getElementById('page-'+t.dataset.page).classList.add('on');
     if(t.dataset.page==='activity')renderActivity();
+    if(t.dataset.page==='events')renderBd();
     if(t.dataset.page==='actm')renderActivity('month',actMonth,'actboxm');
     if(t.dataset.page==='lists')renderLists();
     if(t.dataset.page==='adm')renderAdm();
@@ -1036,6 +1135,12 @@ var REG_EVENTS=[];
    hours: 'dobro' — добровольческие часы | 'school' — школьные часы | 'both' — оба вида | null — часы не начисляются,
    deadlines:['2027-01-18T23:59:59',...] — список ISO-дат для таймера | null + tmrNote — подпись без отсчёта,
    links:[{u:'...',t:'...'}] — только пользовательские ссылки */
+var DIR_MAP={media:'📹 Медиа',patriot:'🎖 Патриотизм',culture:'🎭 Культура',edu:'📚 Образование',vol:'❤️ Добровольчество'};
+var dirFilter='';
+function filterDir(k,btn){dirFilter=k;try{sndClick()}catch(e){}
+  var box=document.querySelectorAll('#dirfilters .fchip');box.forEach(function(b){b.classList.remove('on')});if(btn)btn.classList.add('on');
+  renderEvents();
+}
 function renderEvents(){
   var box=document.getElementById('evlist');
   if(!box)return;
@@ -1046,6 +1151,7 @@ function renderEvents(){
   if(fl)fl.hidden=allEvents().length===0;
   if(!allEvents().length)return;
   allEvents().forEach(function(e){
+    if(dirFilter&&e.dir!==dirFilter)return;
     var d=document.createElement('div');
     d.className='ev';
     d.dataset.cat=e.cat;
@@ -1053,7 +1159,8 @@ function renderEvents(){
     var body=document.createElement('div');body.className='body';
     var tag=document.createElement('span');tag.className='tag'+(e.cat==='school'?' g':'');tag.textContent=e.tag;
     var h=document.createElement('h3');h.textContent=e.name;
-    body.appendChild(tag);body.appendChild(h);
+    body.appendChild(tag);
+    if(e.dir&&DIR_MAP[e.dir]){var dc=document.createElement('span');dc.className='dirchip';dc.textContent=DIR_MAP[e.dir];body.appendChild(dc)}body.appendChild(h);
     var meta=document.createElement('div');meta.className='meta-line';
     [['📅',e.dates],['📍',e.place],['👥',e.who]].forEach(function(m){
       var s=document.createElement('span');s.textContent=m[0]+' '+m[1];meta.appendChild(s);
@@ -1196,6 +1303,7 @@ function admEditEvent(nm){
   document.getElementById('e-emoji').value=e.emoji||'';
   var nEl=document.getElementById('e-name');nEl.value=e.name;nEl.setAttribute('readonly','readonly');
   document.getElementById('e-cat').value=e.cat||'school';
+  var ed=document.getElementById('e-dir');if(ed)ed.value=e.dir||'';
   document.getElementById('e-tag').value=e.tag||'';
   document.getElementById('e-dates').value=(e.dates&&e.dates!=='Дата уточняется')?e.dates:'';
   document.getElementById('e-place').value=(e.place&&e.place!=='Уточняется')?e.place:'';
@@ -1291,6 +1399,7 @@ function saveEvForm(){
     emoji:(document.getElementById('e-emoji').value.trim()||'⭐').slice(0,3),
     name:name,
     cat:document.getElementById('e-cat').value,
+    dir:document.getElementById('e-dir')?document.getElementById('e-dir').value:'',
     tag:document.getElementById('e-tag').value,
     dates:document.getElementById('e-dates').value.trim()||'Дата уточняется',
     place:document.getElementById('e-place').value.trim()||'Уточняется',
@@ -1869,7 +1978,7 @@ function petEaster(){
   try{sndClick()}catch(e){}
 }
 try{
-  ngDays();buildTicker();setSky();
+  ngDays();buildTicker();setSky();renderBd();renderNotif();renderStreak();renderQotd();renderGoal();renderLedger();renderPet();renderNoms();
   var pb=document.getElementById('partyBtn');
   if(pb)pb.addEventListener('click',function(){document.body.classList.toggle('p-mode');try{sndClick();toast(document.body.classList.contains('p-mode')?'Праздничный режим включён 🎄':'Праздничный режим выключен')}catch(e){}});
   var pt=document.getElementById('pet');
@@ -1900,6 +2009,273 @@ try{
 })();
 /* если админ уже известен — вкладка видна сразу */
 try{if(isAdmin()){var t=document.querySelector('.adm-tab');if(t)t.hidden=false;}}catch(e){}
+
+/* ================= дни рождения ================= */
+var BIRTHDAYS=[];
+function getBdLocal(){try{return JSON.parse(localStorage.getItem('pervye_bd')||'[]')}catch(e){return[]}}
+function saveBdLocal(a){try{localStorage.setItem('pervye_bd',JSON.stringify(a))}catch(e){}}
+function bdList(){var r=BIRTHDAYS.slice();getBdLocal().forEach(function(x){if(!r.some(function(y){return y.n===x.n&&y.d===x.d}))r.push(x)});return r}
+function bdToday(){var t=new Date(),mm=('0'+(t.getMonth()+1)).slice(-2),dd=('0'+t.getDate()).slice(-2),key=mm+'-'+dd;return bdList().filter(function(x){return x.d===key})}
+function renderBd(){
+  var bn=document.getElementById('bdbanner');
+  if(bn){var tod=bdToday();
+    if(tod.length){bn.hidden=false;bn.innerHTML='🎂 Сегодня день рождения у: '+tod.map(function(x){return x.n}).join(', ')+'! 🎉<small>Поздравляет вся первичка и Совёнок 🦉</small>';}
+    else bn.hidden=true;
+  }
+  var box=document.getElementById('bdbox');
+  if(box){var l=bdList(),t=new Date(),out='';
+    l.sort(function(a,b){return a.d.localeCompare(b.d)});
+    l.forEach(function(x){out+='<div class="linkcard" style="cursor:default"><div class="ic">🎂</div><div><b>'+x.n+'</b><span>день рождения: '+x.d.split('-').reverse().join('.')+'</span></div></div>'});
+    box.innerHTML=out?'<b style="display:block;margin-bottom:4px">🎂 Дни рождения</b>'+out:'';
+  }
+  renderBdAdmin();
+}
+
+}
+function renderBdAdmin(){
+  var box=document.getElementById('bdList');if(!box)return;
+  var l=getBdLocal(),html='';
+  l.forEach(function(x,i){html+='<div class="bdrow"><b>'+x.n+'</b><span>'+x.d.split('-').reverse().join('.')+'</span><button class="emobtn" onclick="bdDel('+i+')">✕</button></div>'});
+  if(BIRTHDAYS.length){html+='<div class="secdesc" style="margin-top:6px">Вшито в сайт: '+BIRTHDAYS.map(function(x){return x.n+' ('+x.d.split('-').reverse().join('.')+')'}).join(', ')+'</div>'}
+  box.innerHTML=html||'<div class="secdesc">Пока пусто — добавь имя и дату.</div>';
+}
+function bdAdd(){
+  try{sndClick()}catch(e){}
+  var n=(document.getElementById('bdName')||{}).value||'',d=(document.getElementById('bdDate')||{}).value||'';
+  if(!n||!d){try{sndErr();toast('Заполни имя и дату')}catch(e){}return}
+  var arr=getBdLocal();arr.push({n:n.trim(),d:d.slice(5,10)});saveBdLocal(arr);
+  document.getElementById('bdName').value='';document.getElementById('bdDate').value='';
+  try{sndOk()}catch(e){}renderBd();
+}
+function bdDel(i){var arr=getBdLocal();arr.splice(i,1);saveBdLocal(arr);try{sndClick()}catch(e){}renderBd()}
+function bdCopyAll(){
+  var l=getBdLocal().map(function(x){return x.n+' — '+x.d.split('-').reverse().join('.')});
+  if(!l.length){try{toast('Список пуст')}catch(e){}return}
+  var s='Дни рождения для вшивки в хаб:\n'+l.join('\n');
+  function done(){try{sndOk();toast('Скопировано — отправь Алисе в чат')}catch(e){}}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(done,function(){prompt('Скопируй:',s);done()})}
+  else{prompt('Скопируй:',s);done()}
+}
+
+/* ================= центр уведомлений ================= */
+function getSeenEv(){try{return JSON.parse(localStorage.getItem('pervye_seenEv')||'[]')}catch(e){return[]}}
+function saveSeenEv(a){try{localStorage.setItem('pervye_seenEv',JSON.stringify(a))}catch(e){}}
+function notifList(){
+  var out=[];
+  var seen=getSeenEv();
+  allEvents().forEach(function(e){if(seen.indexOf(e.name)<0)out.push({ic:'🆕',t:'Новая задача',b:e.name,x:e.tag||''})});
+  var now=Date.now(),day=86400000;
+  allEvents().forEach(function(e){
+    if(!e.deadlines||!e.deadlines.length)return;
+    e.deadlines.forEach(function(dl){
+      var t=new Date(dl.replace(' ','T'));if(isNaN(t))return;
+      var diff=Math.round((t.getTime()-now)/day);
+      if(diff>=0&&diff<=3)out.push({ic:'⏰',t:diff===0?'Срок уже сегодня!':'Через '+diff+' дн. — срок',b:e.name,x:'Не опоздай записаться'});
+    });
+  });
+  var t=new Date();
+  bdList().forEach(function(x){
+    var p=x.d.split('-'),bd=new Date(t.getFullYear(),parseInt(p[0],10)-1,parseInt(p[1],10));
+    if(bd.getTime()<t.getTime())bd.setFullYear(t.getFullYear()+1);
+    var diff=Math.round((bd.getTime()-new Date(t.getFullYear(),t.getMonth(),t.getDate()).getTime())/day);
+    if(diff>=0&&diff<=7)out.push({ic:'🎂',t:diff===0?'Сегодня день рождения!':'Через '+diff+' дн. — день рождения',b:x.n,x:'Подготовь поздравление и подарок'})
+  });
+  return out;
+}
+function renderNotif(){
+  var btn=document.getElementById('notifBtn'),bg=document.getElementById('notifBadge');
+  if(!btn||!bg)return;
+  var l=notifList();
+  if(l.length){bg.hidden=false;bg.textContent=l.length}else bg.hidden=true;
+}
+function toggleNotif(){
+  try{sndClick()}catch(e){}
+  var pop=document.getElementById('notifpop');
+  if(!pop)return;
+  if(pop.classList.contains('on')){pop.classList.remove('on');return}
+  var l=notifList(),html='';
+  l.forEach(function(n){html+='<div class="nitem"><div class="ic">'+n.ic+'</div><div><b>'+n.t+'</b>'+n.b+(n.x?'<span> · '+n.x+'</span>':'')+'</div></div>'});
+  document.getElementById('notiflist').innerHTML=html||'<div class="nitem"><div class="ic">✅</div><div><b>Всё спокойно</b>Новых задач и сроков нет — заглядывай позже!</div></div>';
+  pop.classList.add('on');
+  var seen=getSeenEv();
+  allEvents().forEach(function(e){if(seen.indexOf(e.name)<0)seen.push(e.name)});
+  saveSeenEv(seen);
+  renderNotif();
+}
+function closeNotif(){var p=document.getElementById('notifpop');if(p)p.classList.remove('on')}
+try{document.getElementById('notifBtn').addEventListener('click',toggleNotif)}catch(e){}
+
+/* ================= серия входов + вопрос дня + цель ================= */
+var STREAK_TEXTS=['Сова рада тебя видеть 🦉','Здорово, что ты снова здесь! 🔥','Кампус живёт вместе с тобой','Ты — часть большой команды','Сова заметила твой визит 👀','Отличный день, чтобы помочь кому-то','Ты сегодня в огне! 🔥'];
+function todayKey(){var t=new Date();return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)}
+function renderStreak(){
+  var bar=document.getElementById('streakbar');if(!bar)return;
+  try{
+    var d=JSON.parse(localStorage.getItem('pervye_streak')||'{"last":"","n":0}');
+    if(d.last!==todayKey()){d.n=(d.prevYesterday? d.n:0);}
+    var n=parseInt(localStorage.getItem('pervye_streakN')||'0',10);
+    var last=localStorage.getItem('pervye_streakLast')||'';
+    var t=new Date();t.setDate(t.getDate()-1);
+    var yest=t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2);
+    if(last!==todayKey()){
+      if(last===yest){n=n+1}else{n=1}
+      localStorage.setItem('pervye_streakN',String(n));
+      localStorage.setItem('pervye_streakLast',todayKey());
+    }
+    var msg;
+    if(n>=7)msg='🔥🔥 Легенда: '+n+' дней подряд!';
+    else if(n>=3)msg='🔥 Ты в огне: '+n+' дней подряд';
+    else msg='Заходи каждый день — отслеживай свою серию';
+    bar.innerHTML='🏅 Серия входов: <b>'+n+'</b> · '+msg+' <span style="opacity:.7">| '+STREAK_TEXTS[Math.floor(Math.random()*STREAK_TEXTS.length)]+'</span>';
+  }catch(e){}
+}
+var QOTD=[
+ ['Как называется главный документ, в который вносят волонтёрские часы?', 'Личный проект волонтёра', 'Добро-реестр', 'Портфолио добрых дел'],
+ ['Сколько часов нужно, чтобы получить статус «Участник» РОСТ?', '3 часа', '10 часов', '30 часов'],
+ ['Что такое медиаволонтёрство?', 'Съёмка и ведение соцсетей на добрых делах', 'Просмотр видео в интернете', 'Читка книг вслух'],
+ ['Кто может записаться в отряд Движения Первых?', 'Школьники 8+ лет всей страны', 'Только 10–11 классы', 'Только отличники'],
+ ['Как называется главное мировое действие волонтёров 5 декабря?', 'Международный день добровольца', 'День Земли', 'День птиц']
+];
+function renderQotd(){
+  var q=document.getElementById('qotd');if(!q)return;
+  var seed=todayKey();var h=0;for(var i=0;i<seed.length;i++){h=(h*31+seed.charCodeAt(i))>>>0}
+  var idx=h%QOTD.length;var item=QOTD[idx];
+  var done=(localStorage.getItem('pervye_qotd')||'')===todayKey();
+  if(done){q.innerHTML='<h4>🎯 Вопрос дня</h4><p>Ты уже ответил(а) сегодня — заходи завтра за новым! ✅</p>';return}
+  q.innerHTML='<h4>🎯 Вопрос дня</h4><p><b>'+item[0]+'</b></p><div class="qbtns" id="qotdbtns"></div>';
+  var box=document.getElementById('qotdbtns');
+  [1,2,3].forEach(function(k){
+    var b=document.createElement('button');b.className='btn btn-ghost';b.style.fontSize='14px';b.textContent=item[k];
+    b.addEventListener('click',function(){
+      localStorage.setItem('pervye_qotd',todayKey());
+      try{sndOk()}catch(e){}
+      if(typeof confettiBurst==='function')confettiBurst();
+      renderQotd();
+    });
+    box.appendChild(b);
+  });
+}
+function renderGoal(){
+  var g=document.getElementById('goalbanner');if(!g)return;
+  try{
+    var nm=localStorage.getItem('pervye_name')||'';
+    if(!nm){g.hidden=true;return}
+    var mine=null;
+    REG_RANKS.forEach(function(r){if(r.n===nm)mine=r});
+    if(!mine){g.hidden=true;return}
+    var sc=mine.sc||0;
+    if(sc>=100){g.hidden=true;return}
+    var nxt=sc>=30?100:(sc>=3?30:3);
+    var left=nxt-sc;
+    var nmst=sc>=30?'Наставника':(sc>=3?'Активиста':'Участника');
+    var em=sc>=30?'🥇':(sc>=3?'🥈':'🥉');
+    if(left<=5&&left>0){
+      g.hidden=false;
+      g.innerHTML=em+' '+nm+', до статуса «'+nmst+'» осталось '+left+' ч — это '+Math.max(1,Math.ceil(left/2))+' мероприятия! Успеешь до конца месяца 🔥';
+    }else g.hidden=true;
+  }catch(e){}
+}
+
+/* ================= колесо, летопись, питомец, номинации ================= */
+var WHEEL_SLOTS=[
+ {t:'Сделай комплимент учителю',c:'#f0503c',ic:'💬'},
+ {t:'Убери парту/стол без просьбы',c:'#ff8a3d',ic:'🧹'},
+ {t:'Напиши или навести пожилому соседу',c:'#3aa76d',ic:'🤝'},
+ {t:'Подбери и снеси мусор во дворе',c:'#4a90d9',ic:'🌱'},
+ {t:'Скажи «спасибо» охраннику/повару',c:'#8e5cc9',ic:'🙏'},
+ {t:'Помоги младшему с уроками',c:'#e0a63f',ic:'📖'},
+ {t:'Прочитай книгу малышу',c:'#c94f7c',ic:'📚'},
+ {t:'Собери крышки/батарейки в классе',c:'#57a773',ic:'♻️'},
+ {t:'Открой дверь старшим первым',c:'#f2c14e',ic:'🚪'},
+ {t:'Накорми бездомное животное',c:'#5b8def',ic:'🐾'},
+ {t:'Помоги в школьной библиотеке',c:'#d97706',ic:'💡'},
+ {t:'Подскажи новичку расписание',c:'#7cc47f',ic:'🗺'}
+];
+var WHEEL_DONE=['Сделано! Скажи куратору — подтвердит и начислит час доброты 🎉','Готово? Сообщи куратору в MAX — засчитаем час!','Задание принято! Ждём твоего отчёта в чате','Молодец, что крутишь! Воплоти — и час твой 🔥'];
+function wheelInit(){
+  var w=document.getElementById('wheel');if(!w)return;
+  var n=WHEEL_SLOTS.length,a=360/n,grad=[];
+  WHEEL_SLOTS.forEach(function(s,i){grad.push(s.c+' '+Math.round(i*a)+'deg '+Math.round((i+1)*a)+'deg')});
+  var svg='<svg viewBox="0 0 200 200" style="width:100%;height:100%">';
+  WHEEL_SLOTS.forEach(function(s,i){
+    var a1=(i*a-90)*Math.PI/180,a2=((i+1)*a-90)*Math.PI/180;
+    var x1=100+96*Math.cos(a1),y1=100+96*Math.sin(a1),x2=100+96*Math.cos(a2),y2=100+96*Math.sin(a2);
+    svg+='<path d="M100,100 L'+x1.toFixed(1)+','+y1.toFixed(1)+' A96,96 0 0,1 '+x2.toFixed(1)+','+y2.toFixed(1)+' Z" fill="'+s.c+'"/>';
+    var am=(i+0.5)*a-90,tx=100+62*Math.cos(am*Math.PI/180),ty=100+62*Math.sin(am*Math.PI/180);
+    svg+='<text x="'+tx.toFixed(1)+'" y="'+ty.toFixed(1)+'" font-size="14" text-anchor="middle" dominant-baseline="middle">'+s.ic+'</text>';
+  });
+  svg+='</svg>';
+  w.innerHTML=svg;
+  var spin=document.getElementById('wheelspin');
+  if(spin)spin.addEventListener('click',wheelSpin);
+}
+function wheelSpin(){
+  try{sndClick()}catch(e){}
+  var w=document.getElementById('wheel'),res=document.getElementById('wheelres'),spin=document.getElementById('wheelspin');
+  if(!w||!res)return;
+  spin.disabled=true;
+  var key='pervye_wheel'+todayKey();
+  var idx=Math.floor(Math.random()*WHEEL_SLOTS.length);
+  var seg=360/WHEEL_SLOTS.length;
+  var target=360*5+270-(idx*seg+seg/2);
+  w.style.transition='none';w.style.transform='rotate(0deg)';
+  setTimeout(function(){
+    w.style.transition='transform 3.2s cubic-bezier(.17,.67,.12,.99)';
+    w.style.transform='rotate('+target+'deg)';
+  },30);
+  setTimeout(function(){
+    var s=WHEEL_SLOTS[idx];
+    res.innerHTML=s.ic+' <b>'+s.t+'</b><br><span style="font-size:13px;opacity:.85">'+WHEEL_DONE[Math.floor(Math.random()*WHEEL_DONE.length)]+'</span>';
+    try{sndOk()}catch(e){}
+    if(typeof confettiBurst==='function')confettiBurst();
+    spin.disabled=false;
+  },3350);
+}
+var LEDGER=[
+ {d:'03.12',t:'Акция «Гвоздика»',x:'8 человек · 8 ч — поздравили ветеранов'},
+ {d:'04.12',t:'Презентация Движения Первых',x:'5 человек · 5 ч — рассказали новичкам о проектах'},
+ {d:'06.12',t:'История в кадре',x:'6 человек · 6 ч — съёмка и монтаж рубрики'},
+ {d:'08.12',t:'«Порядок» — уборка территории',x:'9 человек · 12 ч — расчистили двор школы'}
+];
+function renderLedger(){
+  var box=document.getElementById('ledger');if(!box)return;
+  var html='<b style="display:block;margin-bottom:6px">📜 Летопись первички</b>';
+  LEDGER.forEach(function(x){
+    html+='<div class="litem"><div class="ld">'+x.d+'</div><div class="ltxt"><b>'+x.t+'</b><span>'+x.x+'</span></div></div>';
+  });
+  box.innerHTML=html;
+}
+function petStage(sc){
+  if(sc>=100)return{e:'👑🦉',n:'Королевская сова',p:'Легенда первички! 100+ часов — тебе поют дифирамбы'};
+  if(sc>=30)return{e:'🦉',n:'Взрослая сова',p:'Активист! Ты — опора команды'};
+  if(sc>=3)return{e:'🐣',n:'Птенец-доброволец',p:'Участник! Крылья растут'};
+  return{e:'🥚',n:'Яйцо-мечта',p:'3 часа до вылупления — иди на первую задачу!'};
+}
+function renderPet(){
+  var w=document.getElementById('petwrap');if(!w)return;
+  var nm=localStorage.getItem('pervye_name')||'';
+  if(!nm){w.innerHTML='<b>🐾 Твой совёнок-помощник</b><div class="pp">Запишись на любую задачу — и здесь появится твой питомец, который растёт вместе с твоими часами!</div>';return}
+  var mine=null;REG_RANKS.forEach(function(r){if(r.n===nm)mine=r});
+  var sc=mine?mine.sc:0;
+  var st=petStage(sc);
+  w.innerHTML='<b>🐾 Твой совёнок-помощник</b><div class="pe">'+st.e+'</div><div class="pn">'+st.n+' · '+nm+'</div><div class="pp">'+st.p+' (твои часы: '+sc+')</div>';
+}
+function renderNoms(){
+  var w=document.getElementById('nomwrap');if(!w)return;
+  var html='<b>🏅 Номинации недели</b>';
+  var best=null;
+  REG_RANKS.forEach(function(r){
+    var wk=(r.de||[]).reduce(function(a,b){return a+b},0);
+    if(!best||wk>best.wk)best={n:r.n,wk:wk};
+  });
+  if(best&&best.wk>0)html+='<div class="nom"><div class="ic">🏆</div><div><b>Рекордсмен недели — '+best.n+'</b><span> '+best.wk+' ч за декабрь</span></div></div>';
+  var most=null;
+  REG_RANKS.forEach(function(r){var n=(r.de||[]).length;if(!most||n>most.n)most={n:r.n,n:n}});
+  if(most&&most.n>0)html+='<div class="nom"><div class="ic">⚙️</div><div><b>Самый активный в делах — '+most.n+'</b><span> '+most.n+' мероприятий в декабре</span></div></div>';
+  html+='<div class="nom"><div class="ic">🌟</div><div><b>Совёнок говорит</b><span> Всего в декабре уже '+REG_RANKS.reduce(function(a,r){return a+(r.sc||0)},0)+' часов! Продолжаем 🔥</span></div></div>';
+  w.innerHTML=html;
+}
+try{wheelInit()}catch(e){}
 </script>
 
 <svg class="winter-ground" viewBox="0 0 1440 52" preserveAspectRatio="none" aria-hidden="true">
