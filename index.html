@@ -2272,6 +2272,84 @@ function renderNoms(){
   w.innerHTML=html;
 }
 try{wheelInit()}catch(e){}
+
+/* ==== колесо: недельные реальные дела (замена секторов) ==== */
+var WHEEL_WEEKS=[
+ [ /* неделя 1 */
+  {t:'Уборка и протирка парт в классе',ic:'🧹'},
+  {t:'Полить и протереть цветы на этаже',ic:'🪴'},
+  {t:'Собрать макулатуру в свой класс',ic:'📦'},
+  {t:'Помочь накрыть на праздник / раздать материалы',ic:'🎂'},
+  {t:'Дежурство по школе или по этажу',ic:'🚸'},
+  {t:'Помочь библиотекарю расставить книги',ic:'📚'}
+ ],
+ [ /* неделя 2 */
+  {t:'Собрать пластиковые крышки и батарейки',ic:'♻️'},
+  {t:'Помочь учителю раздать тетради',ic:'🗂'},
+  {t:'Убрать и красиво оформить стенд/класс',ic:'🎨'},
+  {t:'Дежурство в столовой или раздевалке',ic:'🍽'},
+  {t:'Помочь в подготовке реквизита к мероприятию',ic:'🎭'},
+  {t:'Провести мини-уборку школьного двора (в паре)',ic:'🌲'}
+ ],
+ [ /* неделя 3 */
+  {t:'Помочь в столовой: раздача и уборка за смену',ic:'🍲'},
+  {t:'Собрать игрушки/книги для благотворительности',ic:'🧸'},
+  {t:'Протереть доски и парты после уроков',ic:'✏️'},
+  {t:'Дежурство на школьном мероприятии (встреча гостей)',ic:'👋'},
+  {t:'Помочь повесить/снять объявления',ic:'📌'},
+  {t:'Помочь однокласснику подтянуть предмет',ic:'🤓'}
+ ],
+ [ /* неделя 4 */
+  {t:'Убрать спортзал или реквизит после физкультуры',ic:'🏀'},
+  {t:'Полить рассаду/озеленить класс',ic:'🌿'},
+  {t:'Собрать одежду/канцелярию на добрые цели',ic:'🎒'},
+  {t:'Помочь повару или уборщице 10–15 минут',ic:'🧽'},
+  {t:'Помочь учителю с проектором/техникой',ic:'💻'},
+  {t:'Сделать генеральную уборку в классе',ic:'🧴'}
+ ]
+];
+function weekIndex(){var d=new Date();var s=Math.floor((d-new Date(d.getFullYear(),0,1))/604800000);return s%WHEEL_WEEKS.length}
+function wheelInit(){
+  var w=document.getElementById('wheel');if(!w)return;
+  var slots=WHEEL_WEEKS[weekIndex()],n=slots.length,a=360/n;
+  var colors=['#f0503c','#ff8a3d','#3aa76d','#4a90d9','#8e5cc9','#e0a63f'];
+  var svg='<svg viewBox="0 0 200 200" style="width:100%;height:100%">';
+  slots.forEach(function(s,i){
+    var a1=(i*a-90)*Math.PI/180,a2=((i+1)*a-90)*Math.PI/180;
+    var x1=100+96*Math.cos(a1),y1=100+96*Math.sin(a1),x2=100+96*Math.cos(a2),y2=100+96*Math.sin(a2);
+    svg+='<path d="M100,100 L'+x1.toFixed(1)+','+y1.toFixed(1)+' A96,96 0 0,1 '+x2.toFixed(1)+','+y2.toFixed(1)+' Z" fill="'+colors[i%colors.length]+'"/>';
+    var am=(i+0.5)*a-90,tx=100+62*Math.cos(am*Math.PI/180),ty=100+62*Math.sin(am*Math.PI/180);
+    svg+='<text x="'+tx.toFixed(1)+'" y="'+ty.toFixed(1)+'" font-size="9" text-anchor="middle" dominant-baseline="middle">'+s.ic+'</text>';
+  });
+  svg+='</svg>';
+  w.innerHTML=svg;
+  var spin=document.getElementById('wheelspin');
+  if(spin)spin.addEventListener('click',wheelSpin);
+}
+function wheelSpin(){
+  try{sndClick()}catch(e){}
+  var w=document.getElementById('wheel'),res=document.getElementById('wheelres'),spin=document.getElementById('wheelspin');
+  if(!w||!res)return;
+  spin.disabled=true;
+  var slots=WHEEL_WEEKS[weekIndex()];
+  var idx=Math.floor(Math.random()*slots.length);
+  var seg=360/slots.length;
+  var target=360*5+270-(idx*seg+seg/2);
+  w.style.transition='none';w.style.transform='rotate(0deg)';
+  setTimeout(function(){
+    w.style.transition='transform 3.2s cubic-bezier(.17,.67,.12,.99)';
+    w.style.transform='rotate('+target+'deg)';
+  },30);
+  setTimeout(function(){
+    var s=slots[idx];
+    res.innerHTML=s.ic+' <b>'+s.t+'</b><br><span style="font-size:13px;opacity:.85">'+WHEEL_DONE[Math.floor(Math.random()*WHEEL_DONE.length)]+'</span>';
+    try{sndOk()}catch(e){}
+    if(typeof confettiBurst==='function')confettiBurst();
+    spin.disabled=false;
+  },3350);
+}
+try{wheelInit()}catch(e){}
+try{[renderEvents,renderCal,renderActivity,renderBd,renderNotif,renderStreak,renderQotd,renderGoal,renderLedger,renderPet,renderNoms].forEach(function(f){try{f()}catch(e){}})}catch(e){}
 </script>
 
 <svg class="winter-ground" viewBox="0 0 1440 52" preserveAspectRatio="none" aria-hidden="true">
