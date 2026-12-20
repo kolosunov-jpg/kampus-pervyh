@@ -12,7 +12,7 @@
   --green:#3aa76d;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Segoe UI',Verdana,Arial,sans-serif;background:var(--cream);color:var(--text);min-height:100vh}
+body{font-family:'Segoe UI',Verdana,Arial,sans-serif;background:linear-gradient(160deg,#fff6ec 0%,#ffeaf4 32%,#ecf0ff 68%,#fff4e4 100%) fixed;color:var(--text);min-height:100vh}
 body::before{content:'';position:fixed;inset:0;background:
   radial-gradient(circle at 12% 8%, rgba(240,80,60,.07), transparent 40%),
   radial-gradient(circle at 88% 90%, rgba(255,138,61,.08), transparent 40%);pointer-events:none;z-index:0;animation:dayBreathe 14s ease-in-out infinite alternate}
@@ -50,12 +50,12 @@ header::before{content:'';position:absolute;right:80px;bottom:-90px;width:180px;
 .moresheet{display:none}
 @media(max-width:768px){
   .tabs{display:none}
-  .bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:95;background:rgba(255,255,255,.97);box-shadow:0 -4px 18px rgba(60,40,20,.14);backdrop-filter:blur(8px);padding:6px 4px calc(6px + env(safe-area-inset-bottom));gap:2px}
-  .bnav{flex:1;border:none;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:#8a8071;cursor:pointer;padding:4px 0;border-radius:10px;font-family:inherit}
-  .bnav .bic{font-size:20px;line-height:1}
-  .bnav.on{color:var(--dark);font-weight:700}
-  .bnav.on .bic{transform:translateY(-2px)}
-  body{padding-bottom:74px}
+  .bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:95;background:#fffdf8;border-top:2px solid #eadfce;box-shadow:0 -6px 22px rgba(60,40,20,.22);padding:5px 4px calc(5px + env(safe-area-inset-bottom));gap:2px}
+  .bnav{flex:1;border:none;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;color:#7a6f5e;cursor:pointer;padding:5px 0;border-radius:12px;font-family:inherit}
+  .bnav .bic{font-size:24px;line-height:1;filter:drop-shadow(0 1px 2px rgba(60,40,20,.18))}
+  .bnav.on{color:#c23a1a;font-weight:800;background:rgba(240,80,60,.1)}
+  .bnav.on .bic{transform:translateY(-2px);filter:drop-shadow(0 2px 4px rgba(240,80,60,.35))}
+  body{padding-bottom:84px}
   .moresheet.on{display:flex;position:fixed;inset:0;background:rgba(30,25,15,.45);z-index:140;align-items:flex-end}
   .msheetbox{background:#fff;border-radius:18px 18px 0 0;width:100%;max-height:70vh;overflow:auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
   .msheetbtn{display:block;width:100%;text-align:left;border:none;background:none;padding:13px 10px;font-size:16px;border-radius:10px;cursor:pointer;font-family:inherit}
@@ -83,7 +83,7 @@ p.secdesc{color:#7c7364;font-size:14px;margin-bottom:14px}
 .ev .dates{font-size:13px;font-weight:600;color:#a2541b;background:#fff3e2;border-radius:8px;display:inline-block;padding:2px 9px;margin:4px 0 6px}
 .ev p{font-size:14px;line-height:1.45;color:#5d564b}
 .ev .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.btn{border:none;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:700;cursor:pointer;transition:.18s}
+.btn{border:none;border-radius:999px;padding:10px 20px;font-size:14px;font-weight:700;cursor:pointer;transition:.18s;box-shadow:0 6px 20px rgba(240,80,60,.22)}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
 .btn-main{background:var(--red);color:#fff;box-shadow:0 4px 10px rgba(240,80,60,.3)}
 .btn-ghost{background:transparent;border:2px solid #d8cfc2;color:#6b5f52}
@@ -110,7 +110,7 @@ p.secdesc{color:#7c7364;font-size:14px;margin-bottom:14px}
 .step{display:flex;gap:10px;margin:9px 0}
 .step .n{width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-size:13px;font-weight:700;
   display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
-.tip{background:#fff8e1;border-left:4px solid var(--gold);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:14px}
+.tip{background:#fff8e1;border-left:4px solid var(--gold);border-radius:14px;padding:12px 16px;margin:12px 0;font-size:14px;box-shadow:0 8px 26px rgba(255,164,50,.16)}
 .tip b{color:#8a5a00}
 
 /* ---------- links ---------- */
@@ -200,16 +200,16 @@ body{overflow-x:hidden}
   background-size:44px 44px;
   -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 15%,#000 25%,transparent 72%);
   mask-image:radial-gradient(ellipse 90% 70% at 50% 15%,#000 25%,transparent 72%)}
-.blob{position:absolute;border-radius:50%;filter:blur(70px)}
-.blob1{width:480px;height:480px;background:radial-gradient(circle,#ff6a3d,transparent 65%);top:-140px;left:-120px;opacity:.5;animation:drift1 22s ease-in-out infinite}
-.blob2{width:520px;height:520px;background:radial-gradient(circle,#ffc23e,transparent 65%);bottom:-210px;right:-160px;opacity:.38;animation:drift2 26s ease-in-out infinite}
-.blob3{width:340px;height:340px;background:radial-gradient(circle,#3f7fc4,transparent 65%);top:38%;left:-150px;opacity:.2;animation:drift1 30s ease-in-out infinite reverse}
+.blob{position:absolute;border-radius:50%;filter:blur(42px)}
+.blob1{width:520px;height:520px;background:radial-gradient(circle,#ff5a1f,transparent 62%);top:-140px;left:-120px;opacity:.75;animation:drift1 22s ease-in-out infinite;box-shadow:0 0 120px rgba(255,106,61,.45)}
+.blob2{width:540px;height:540px;background:radial-gradient(circle,#ffb52e,transparent 62%);bottom:-210px;right:-160px;opacity:.6;animation:drift2 26s ease-in-out infinite;box-shadow:0 0 110px rgba(255,181,46,.4)}
+.blob3{width:400px;height:400px;background:radial-gradient(circle,#2ea8ff,transparent 62%);top:38%;left:-150px;opacity:.45;animation:drift1 30s ease-in-out infinite reverse;box-shadow:0 0 100px rgba(46,168,255,.4)}
 @keyframes drift1{50%{transform:translate(70px,50px) scale(1.12)}}
 @keyframes drift2{50%{transform:translate(-80px,-60px) scale(1.08)}}
-.ribbon{position:absolute;width:140%;height:110px;border-radius:60px;opacity:.1;filter:blur(2px)}
+.ribbon{position:absolute;width:140%;height:110px;border-radius:60px;opacity:.22;filter:blur(6px)}
 .r1{top:13%;left:-20%;background:linear-gradient(90deg,transparent,#ff8a3d,#f0503c,transparent);transform:rotate(-13deg)}
 .r2{top:56%;left:-30%;background:linear-gradient(90deg,transparent,#ffc23e,#ff6a3d,transparent);transform:rotate(9deg)}
-.spark{position:absolute;color:#ff8a3d;font-size:22px;animation:twinkle 4s ease-in-out infinite}
+.spark{position:absolute;color:#ff8a3d;font-size:22px;text-shadow:0 0 6px currentColor,0 0 14px currentColor;animation:twinkle 4s ease-in-out infinite}
 .s1{top:17%;left:7%}
 .s2{top:29%;right:11%;color:#ffc23e;animation-delay:1.2s;font-size:16px}
 .s3{bottom:23%;left:21%;color:#f0503c;animation-delay:2.4s}
@@ -222,7 +222,7 @@ body{overflow-x:hidden}
 /* --- шапка: живой градиент + крупная типографика --- */
 header{border-radius:0;animation:hueflow 12s ease-in-out infinite}
 @keyframes hueflow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-header{background:linear-gradient(120deg,#c92f18 0%,#f0503c 42%,#ff8a3d 100%)!important;background-size:220% 220%!important}
+header{background:linear-gradient(120deg,#c92f18 0%,#f0503c 42%,#ff8a3d 100%)!important;background-size:220% 220%!important;box-shadow:0 10px 40px rgba(240,80,60,.35),0 2px 0 rgba(255,255,255,.25) inset}
 .h-badge{position:relative;z-index:2;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.18);
   border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;font-size:12px;font-weight:800;
   letter-spacing:1.6px;text-transform:uppercase;box-shadow:0 4px 14px rgba(0,0,0,.12)}
@@ -350,7 +350,7 @@ h2.sec::before{content:'';width:10px;height:26px;border-radius:6px;flex-shrink:0
 
 /* ===== СПИСКИ v2.6 ===== */
 .empty-note{background:rgba(255,255,255,.8);border:2px dashed #d8cfc2;border-radius:16px;padding:24px;text-align:center;color:#8a8071;font-size:14px}
-.listcard{background:rgba(255,255,255,.92);border-radius:16px;padding:14px 16px;box-shadow:0 2px 10px rgba(70,40,20,.08);margin-top:10px}
+.listcard{background:rgba(255,255,255,.94);border:1px solid rgba(240,80,60,.10);border-radius:18px;padding:14px 16px;box-shadow:0 10px 34px rgba(90,45,120,.10),0 2px 8px rgba(240,80,60,.07),0 0 0 1px rgba(255,255,255,.6) inset;margin-top:10px}
 /* переливающаяся подсветка панелей */
 .listcard,.qotd,.streakbar,.goalbanner,.tip,.mysignups,.notifpop{position:relative;overflow:hidden}
 .listcard::after,.qotd::after,.streakbar::after,.goalbanner::after,.tip::after,.mysignups::after,.notifpop::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.35;background:linear-gradient(115deg,rgba(240,80,60,0) 0%,rgba(255,194,62,.55) 22%,rgba(58,167,109,.45) 45%,rgba(90,140,230,.5) 68%,rgba(240,80,60,0) 100%);background-size:300% 100%;animation:panelshine 9s linear infinite}
@@ -401,8 +401,8 @@ h2.sec::before{content:'';width:10px;height:26px;border-radius:6px;flex-shrink:0
 /* ===== ДЫШАЩИЙ ОБЪЁМНЫЙ ФОН v3.0 ===== */
 .bg-decor{perspective:1100px;transform-style:preserve-3d}
 .breath{position:absolute;border-radius:50%;filter:blur(90px);animation:breath 9s ease-in-out infinite;will-change:transform}
-.breath1{width:640px;height:640px;background:radial-gradient(circle,rgba(255,138,61,.22),transparent 62%);top:6%;right:-12%}
-.breath2{width:560px;height:560px;background:radial-gradient(circle,rgba(63,127,196,.18),transparent 62%);bottom:4%;left:-10%;animation-delay:-4.5s}
+.breath1{width:640px;height:640px;background:radial-gradient(circle,rgba(255,106,45,.34),transparent 62%);top:6%;right:-12%}
+.breath2{width:560px;height:560px;background:radial-gradient(circle,rgba(46,168,255,.30),transparent 62%);bottom:4%;left:-10%;animation-delay:-4.5s}
 @keyframes breath{0%,100%{transform:scale(1) translateZ(0)}50%{transform:scale(1.14) translateZ(70px)}}
 
 /* ===== ЭМОДЗИ-ПАЛИТРА v3.5 ===== */
@@ -454,7 +454,7 @@ h2.sec::before{content:'';width:10px;height:26px;border-radius:6px;flex-shrink:0
 /* ===== Оформление v3.21 ===== */
 .rk-ava{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;color:#fff;margin-right:10px;font-size:16px;flex-shrink:0;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 body{padding-bottom:56px}
-.winter-ground{position:fixed;bottom:0;left:0;width:100%;height:52px;z-index:1;pointer-events:none}
+
 .ngcount{margin:8px auto 0;max-width:520px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 18px;font-size:14px;font-weight:700;color:#ffe9b3;text-align:center;backdrop-filter:blur(4px)}
 .ticker{overflow:hidden;white-space:nowrap;max-width:860px;margin:8px auto 0;border-radius:10px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.18)}
 .ticker span{display:inline-block;padding-left:100%;animation:marquee 22s linear infinite;font-size:13px;color:#fff}
@@ -596,7 +596,6 @@ input,textarea{user-select:text;-webkit-user-select:text}
 <div class="qotd" id="qotd"></div>
 <div class="ticker" id="ticker" hidden><span></span></div>
 <button class="btn btn-ghost" id="sndBtn" title="Звук включить/выключить">🔊</button>
-<button class="btn btn-ghost" id="partyBtn" title="Праздничный режим">🎁</button>
 <div class="snow snow2" aria-hidden="true"><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i></div>
 <div class="h-wave"><svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,42 C240,72 480,2 720,32 C960,62 1200,12 1440,44 L1440,70 L0,70 Z" fill="#fff7ef"/></svg></div>
 <button class="h-bellbtn" id="notifBtn" title="Уведомления">🔔<span class="nbadge" id="notifBadge" hidden>0</span></button>
@@ -1048,6 +1047,7 @@ input,textarea{user-select:text;-webkit-user-select:text}
     <div id="bdList" style="margin-top:10px"></div>
     <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
       <button class="btn btn-ghost" onclick="bdCopyAll()" style="font-size:14px">📋 Скопировать список для Алисы</button>
+      <button class="btn btn-ghost" onclick="evCopyAll()" style="font-size:14px">📋 Скопировать задачи для Алисы</button>
     </div>
     <p class="secdesc" style="margin-top:8px">Чтобы поздравление видели все на сайте, пришли скопированный список Алисе — она вшьёт его в файл при следующей сборке. Пока список не вшит, дни рождения видны только на твоём устройстве.</p>
   </div>
@@ -2230,7 +2230,7 @@ try{
   ngDays();buildTicker();setSky();
   [renderBd,renderNotif,renderStreak,renderQotd,renderGoal,renderNoms,renderCal,renderEvents].forEach(function(f){try{f()}catch(e){}});
   var pb=document.getElementById('partyBtn');
-  if(pb)pb.addEventListener('click',function(){document.body.classList.toggle('p-mode');try{sndClick();toast(document.body.classList.contains('p-mode')?'Праздничный режим включён 🎄':'Праздничный режим выключен')}catch(e){}});
+  if(pb)pb.remove();
   var sb=document.getElementById('sndBtn');
   if(sb){var syncSnd=function(){sb.textContent=sndMuted?'🔇':'🔊'};syncSnd();sb.addEventListener('click',function(){sndMuted=!sndMuted;try{localStorage.setItem('pervye_sound',sndMuted?'0':'1')}catch(e){}syncSnd();if(!sndMuted){try{snd(660,.08,'sine',.06)}catch(e){}}toast(sndMuted?'Звук выключен 🔇':'Звук включен 🔊')});}
   var pt=document.getElementById('pet');
@@ -2298,6 +2298,16 @@ function bdCopyAll(){
   var l=getBdLocal().map(function(x){return x.n+' — '+x.d.split('-').reverse().join('.')});
   if(!l.length){try{toast('Список пуст')}catch(e){}return}
   var s='Дни рождения для вшивки в хаб:\n'+l.join('\n');
+  function done(){try{sndOk();toast('Скопировано — отправь Алисе в чат')}catch(e){}}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(done,function(){prompt('Скопируй:',s);done()})}
+  else{prompt('Скопируй:',s);done()}
+}
+function evCopyAll(){
+  var a=getAdminEvents();
+  if(!a.length){try{toast('Своих задач на устройстве нет')}catch(e){}return}
+  var s='Задачи для вшивки в хаб:\n'+a.map(function(e){
+    return '- '+(e.name||'?')+' | тип: '+(e.cat||'-')+' | дата: '+(e.iso?e.iso.split('-').reverse().join('.'):'-')+(e.time?' '+e.time:'')+' | класс: '+(e.cls||'-')+(e.dir?' | направление: '+e.dir:'')+(e.doc?' | документ: '+e.doc:'')+(e.desc?' | описание: '+e.desc:'')
+  }).join('\n');
   function done(){try{sndOk();toast('Скопировано — отправь Алисе в чат')}catch(e){}}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(done,function(){prompt('Скопируй:',s);done()})}
   else{prompt('Скопируй:',s);done()}
@@ -2604,12 +2614,5 @@ function wheelSpin(){
 try{[renderEvents,renderCal,renderActivity,renderBd,renderNotif,renderStreak,renderQotd,renderGoal,renderNoms].forEach(function(f){try{f()}catch(e){}})}catch(e){}
 </script>
 
-<svg class="winter-ground" viewBox="0 0 1440 52" preserveAspectRatio="none" aria-hidden="true">
-<path d="M0 30 C 180 12 320 34 480 22 C 640 12 780 34 940 24 C 1100 14 1260 34 1440 22 L1440 52 L0 52 Z" fill="#eaf3fb" opacity="0.92"/>
-<path d="M60 30 L84 4 L108 30 Z M92 30 L118 -2 L144 30 Z" fill="#2f6b4f" opacity=".85"/>
-<path d="M330 32 L352 10 L374 32 Z M360 32 L384 4 L408 32 Z" fill="#356b52" opacity=".8"/>
-<path d="M700 30 L724 6 L748 30 Z" fill="#2f6b4f" opacity=".75"/>
-<path d="M1050 32 L1072 8 L1094 32 Z M1080 32 L1104 2 L1128 32 Z" fill="#356b52" opacity=".8"/>
-<path d="M1320 30 L1342 8 L1364 30 Z" fill="#2f6b4f" opacity=".7"/>
-</svg></body>
+</body>
 </html>
