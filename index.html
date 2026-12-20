@@ -481,6 +481,16 @@ input,textarea{user-select:text;-webkit-user-select:text}
 /* серия входов + камень удачи */
 .streakbar{max-width:640px;margin:10px auto 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:rgba(255,255,255,.65);border:1px solid rgba(240,80,60,.25);border-radius:14px;padding:10px 14px;box-shadow:0 3px 12px rgba(0,0,0,.06)}
 .streakbar b{color:#c92f18}
+.srstar{color:#d8cfc0;font-size:18px;display:inline-block;transition:.3s}
+.srstar.on{color:#e0a63f;text-shadow:0 0 6px rgba(224,166,63,.8)}
+.streakbar.skyplus{background:linear-gradient(120deg,rgba(58,80,167,.14),rgba(255,194,62,.1));border-color:rgba(58,80,167,.35)}
+.srlvl{font-weight:800;font-size:14px}
+.srlvl.sr7{color:#4a6cc9;text-shadow:0 0 8px rgba(74,108,201,.5)}
+.srlvl.sr14{color:#7d5fc9;text-shadow:0 0 10px rgba(125,95,201,.55)}
+.srlvl.sr30{color:#8e2fc9;text-shadow:0 0 12px rgba(142,47,201,.6)}
+.srlvl.sr60{color:#c92f6e;text-shadow:0 0 14px rgba(201,47,110,.6)}
+.srlvl.sr100{color:#e08a2f;text-shadow:0 0 18px rgba(255,138,47,.75);animation:snova 2s infinite alternate}
+@keyframes snova{from{text-shadow:0 0 10px rgba(255,200,90,.6)}to{text-shadow:0 0 22px rgba(255,160,60,.95)}}
 .qotd{max-width:640px;margin:10px auto 0;background:linear-gradient(120deg,rgba(58,167,109,.12),rgba(255,194,62,.14));border:1px solid rgba(58,167,109,.35);border-radius:14px;padding:12px 16px}
 .qotd h4{margin-bottom:6px}
 .qotd .qbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
@@ -549,12 +559,6 @@ input,textarea{user-select:text;-webkit-user-select:text}
 <div class="bdbanner" id="bdbanner" hidden></div>
 <div class="streakbar" id="streakbar"></div>
 <div class="qotd" id="qotd"></div>
-<div class="wheelwrap" id="wheelwrap">
-  <b>🎡 Колесо добрых дел</b>
-  <div class="wheelbox"><div class="wheel-arrow">▾</div><div class="wheel" id="wheel"></div></div>
-  <div class="wheel-result" id="wheelres">Нажми «Крутить» — получи задание дня</div>
-  <button class="btn btn-main" id="wheelspin">🎡 Крутить</button>
-</div>
 <div class="ticker" id="ticker" hidden><span></span></div>
 <button class="btn btn-ghost" id="partyBtn" title="Праздничный режим">🎁</button>
 <div class="snow snow2" aria-hidden="true"><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i></div>
@@ -583,8 +587,6 @@ input,textarea{user-select:text;-webkit-user-select:text}
   
 <div class="goalbanner" id="goalbanner" hidden></div>
 <div class="links" id="bdbox" style="margin-top:14px"></div>
-<div class="ledger" id="ledger"></div>
-<div class="petwrap" id="petwrap"></div>
 <div class="nomwrap" id="nomwrap"></div>
 <div class="filters" id="filters">
     <button class="fchip on" onclick="filterCat('all', this)">Всё вместе</button>
@@ -1979,7 +1981,7 @@ function petEaster(){
 }
 try{
   ngDays();buildTicker();setSky();
-  [renderBd,renderNotif,renderStreak,renderQotd,renderGoal,renderLedger,renderPet,renderNoms,renderCal,renderEvents].forEach(function(f){try{f()}catch(e){}});
+  [renderBd,renderNotif,renderStreak,renderQotd,renderGoal,renderNoms,renderCal,renderEvents].forEach(function(f){try{f()}catch(e){}});
   var pb=document.getElementById('partyBtn');
   if(pb)pb.addEventListener('click',function(){document.body.classList.toggle('p-mode');try{sndClick();toast(document.body.classList.contains('p-mode')?'Праздничный режим включён 🎄':'Праздничный режим выключен')}catch(e){}});
   var pt=document.getElementById('pet');
@@ -2117,11 +2119,17 @@ function renderStreak(){
       localStorage.setItem('pervye_streakN',String(n));
       localStorage.setItem('pervye_streakLast',todayKey());
     }
-    var msg;
-    if(n>=7)msg='🔥🔥 Легенда: '+n+' дней подряд!';
-    else if(n>=3)msg='🔥 Ты в огне: '+n+' дней подряд';
-    else msg='Заходи каждый день — отслеживай свою серию';
-    bar.innerHTML='🏅 Серия входов: <b>'+n+'</b> · '+msg+' <span style="opacity:.7">| '+STREAK_TEXTS[Math.floor(Math.random()*STREAK_TEXTS.length)]+'</span>';
+    var stars='';
+    var shown=Math.min(n,7);
+    for(var si=0;si<7;si++)stars+='<span class="srstar'+(si<shown?' on':'')+'">✦</span>';
+    var LV=[[1,'Первая звезда'],[2,'Звёздная пара'],[3,'Созвездие совёнка'],[7,'Созвездие Первых'],[14,'Рой Плеяд'],[30,'Млечный Путь'],[60,'Галактика добра'],[100,'Сверхновая Первых']];
+    var lvi=0;for(var li=0;li<LV.length;li++)if(n>=LV[li][0])lvi=li;
+    var lvl=LV[lvi][1];
+    var next=LV[lvi+1]?LV[lvi+1][0]:null;
+    var hint=next?('До «'+LV[lvi+1][1]+'» осталось '+(next-n)+' дн.'):'Максимальный уровень — ты легенда неба!';
+    var lc=['','sr1','sr2','sr3','sr7','sr14','sr30','sr60','sr100'][lvi+1]||'';
+    bar.className='streakbar '+(n>=7?'skyplus':'');
+    bar.innerHTML='✨ <b>'+n+'</b> день подряд '+stars+' <span class="srlvl '+lc+'">'+lvl+'</span> <span style="opacity:.75;font-size:13px">'+hint+' <span style="opacity:.8">| '+STREAK_TEXTS[Math.floor(Math.random()*STREAK_TEXTS.length)]+'</span></span>';
   }catch(e){}
 }
 var QOTD=[
@@ -2268,12 +2276,8 @@ function renderNoms(){
   var most=null;
   REG_RANKS.forEach(function(r){var de=r.de;if(typeof de==='string')de=de.split(',').filter(Boolean);if(!Array.isArray(de))de=[];var n=de.length;if(!most||n>most.n)most={n:r.n,n:n}});
   if(most&&most.n>0)html+='<div class="nom"><div class="ic">⚙️</div><div><b>Самый активный в делах — '+most.n+'</b><span> '+most.n+' мероприятий в декабре</span></div></div>';
-  html+='<div class="nom"><div class="ic">🌟</div><div><b>Совёнок говорит</b><span> Всего в декабре уже '+REG_RANKS.reduce(function(a,r){return a+(r.sc||0)},0)+' часов! Продолжаем 🔥</span></div></div>';
   w.innerHTML=html;
 }
-try{wheelInit()}catch(e){}
-
-/* ==== колесо: недельные реальные дела (замена секторов) ==== */
 var WHEEL_WEEKS=[
  [ /* неделя 1 */
   {t:'Уборка и протирка парт в классе',ic:'🧹'},
@@ -2348,8 +2352,7 @@ function wheelSpin(){
     spin.disabled=false;
   },3350);
 }
-try{wheelInit()}catch(e){}
-try{[renderEvents,renderCal,renderActivity,renderBd,renderNotif,renderStreak,renderQotd,renderGoal,renderLedger,renderPet,renderNoms].forEach(function(f){try{f()}catch(e){}})}catch(e){}
+try{[renderEvents,renderCal,renderActivity,renderBd,renderNotif,renderStreak,renderQotd,renderGoal,renderNoms].forEach(function(f){try{f()}catch(e){}})}catch(e){}
 </script>
 
 <svg class="winter-ground" viewBox="0 0 1440 52" preserveAspectRatio="none" aria-hidden="true">
