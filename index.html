@@ -474,9 +474,6 @@ h2.sec::before{content:'';width:10px;height:26px;border-radius:6px;flex-shrink:0
 body{padding-bottom:56px}
 
 .ngcount{margin:8px auto 0;max-width:520px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 18px;font-size:14px;font-weight:700;color:#ffe9b3;text-align:center;backdrop-filter:blur(4px)}
-.ticker{overflow:hidden;white-space:nowrap;max-width:860px;margin:8px auto 0;border-radius:10px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.18)}
-.ticker span{display:inline-block;padding-left:100%;animation:marquee 22s linear infinite;font-size:13px;color:#fff}
-@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
 .cfx{position:fixed;width:9px;height:14px;border-radius:3px;z-index:10000;pointer-events:none;animation:cfxfall 1.4s ease-in forwards}
 @keyframes cfxfall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(70vh) rotate(540deg);opacity:0}}
 .pet-hop{animation:pethop .7s ease}
@@ -596,6 +593,31 @@ input,textarea{user-select:text;-webkit-user-select:text}
 .taskcard input,.taskcard select,.taskcard textarea{width:100%;border:1.5px solid #e7dccc;border-radius:12px;padding:8px 10px;font-size:14px;background:#fffdf8;color:#3c2f24;font-family:inherit}
 .taskcard input:focus,.taskcard select:focus,.taskcard textarea:focus{outline:none;border-color:#f2740f;box-shadow:0 0 0 3px rgba(242,116,15,.18)}
 .taskcard textarea{min-height:56px;resize:vertical}
+.admtabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.admtabs .atbtn{padding:8px 14px;border-radius:20px;border:1.5px solid rgba(255,255,255,.35);background:rgba(0,0,0,.18);color:#fff;font-size:13.5px;font-weight:600;cursor:pointer}
+.admtabs .atbtn.on{background:#fff;color:#1d2b33;border-color:#fff}
+.admtab{display:none}
+.admtab.on{display:block}
+.fire-stage{position:relative;display:flex;align-items:flex-end;justify-content:center;height:220px;margin:10px 0 6px;overflow:hidden;border-radius:16px;background:radial-gradient(120% 90% at 50% 100%, rgba(255,120,40,.25), rgba(0,0,0,0) 60%)}
+.fire-pit{position:relative;width:150px;height:150px;margin-bottom:8px;transform:scale(var(--fs,1));filter:brightness(calc(.8 + var(--fp,0)*.5))}
+.fire-core{position:absolute;left:50%;bottom:0;width:56px;height:86px;transform:translateX(-50%);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(50% 65% at 50% 78%, #fff3c4 0%, #ffd45e 34%, #ff8a2a 62%, rgba(255,80,20,.35) 88%, rgba(255,80,20,0) 100%);filter:blur(.4px);animation:fflicker 1.15s ease-in-out infinite alternate}
+.fire-tongue{position:absolute;left:50%;bottom:34px;width:26px;height:64px;transform:translateX(-50%);border-radius:50% 50% 50% 50%/64% 64% 36% 36%;background:radial-gradient(50% 60% at 50% 80%, #fffbe0 0%, #ffb63e 50%, rgba(255,110,30,.2) 90%, rgba(255,110,30,0) 100%);opacity:.9;animation:fflicker .9s ease-in-out infinite alternate-reverse;filter:blur(1px)}
+.fire-glow{position:absolute;left:50%;bottom:-26px;width:220px;height:160px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(50% 50% at 50% 55%, rgba(255,150,40,.55) 0%, rgba(255,110,30,.22) 45%, rgba(255,90,20,0) 75%);animation:fpulse 3.2s ease-in-out infinite}
+.fire-logs{position:absolute;left:50%;bottom:0;width:120px;height:26px;transform:translateX(-50%)}
+.fire-logs i{position:absolute;bottom:4px;width:120px;height:10px;border-radius:7px;background:linear-gradient(90deg,#5a3a22,#7a5230);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.fire-logs i:nth-child(2){left:14px;bottom:9px;transform:rotate(-6deg)}
+.fire-logs i:first-child{transform:rotate(7deg)}
+.fire-pit .frs{position:absolute;bottom:60px;width:6px;height:6px;border-radius:50%;background:#ffd45e;box-shadow:0 0 8px 2px rgba(255,170,60,.85);animation:frise var(--d,3s) linear infinite;opacity:0}
+@keyframes frise{0%{transform:translate(0,0);opacity:0}12%{opacity:.95}100%{transform:translate(var(--dx,10px),-150px);opacity:0}}
+@keyframes fflicker{0%{transform:translateX(-50%) scaleY(1)}30%{transform:translateX(-52%) scaleY(1.06)}60%{transform:translateX(-48%) scaleY(.96)}100%{transform:translateX(-50%) scaleY(1.08)}}
+@keyframes fpulse{0%,100%{opacity:calc(.5 + var(--fp,0)*.5)}50%{opacity:calc(.75 + var(--fp,0)*.35)}}
+.fire-meta{text-align:center;font-size:15px;color:var(--dark);margin:2px 0 10px}
+.fire-meta b{font-size:20px}
+.sparkcloud{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:6px 4px 10px}
+.sparkchip{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;font-size:12px;color:#3a2a10;background:linear-gradient(90deg,rgba(255,200,90,.45),rgba(255,150,60,.35));border:1px solid rgba(255,140,40,.5);box-shadow:0 0 10px rgba(255,150,50,.35)}
+.sparkchip.big{font-size:14px;padding:7px 13px;background:linear-gradient(90deg,rgba(255,190,70,.65),rgba(255,120,40,.5))}
+.sparkchip b{font-size:13px}
+.sparkchip.big b{font-size:15px}
 </style>
 
 
@@ -638,7 +660,7 @@ input,textarea{user-select:text;-webkit-user-select:text}
 <div class="bdbanner" id="bdbanner" hidden></div>
 <div class="streakbar" id="streakbar"></div>
 <div class="qotd" id="qotd"></div>
-<div class="ticker" id="ticker" hidden><span></span></div>
+
 <button class="btn btn-ghost" id="sndBtn" title="Звук включить/выключить">🔊</button>
 <div class="snow snow2" aria-hidden="true"><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i></div>
 <div class="h-wave"><svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,42 C240,72 480,2 720,32 C960,62 1200,12 1440,44 L1440,70 L0,70 Z" fill="#fff7ef"/></svg></div>
@@ -655,7 +677,7 @@ input,textarea{user-select:text;-webkit-user-select:text}
   <div class="morewrap" id="morewrap">
     <button class="tab" id="moreBtn">☰ Ещё ▾</button>
     <div class="moremenu" id="moremenu">
-      <button class="tab" data-page="cal">📅 Календарь</button>
+      <button class="tab" data-page="fire">🔥 Очаг</button><button class="tab" data-page="cal">📅 Календарь</button>
       <button class="tab" data-page="lists">📋 Списки</button>
       <button class="tab" data-page="howto">📋 Инструкции</button>
       <button class="tab" data-page="contacts">📞 Контакты</button>
@@ -760,6 +782,11 @@ input,textarea{user-select:text;-webkit-user-select:text}
   <h2 class="sec">Активность за месяц</h2>
   <p class="secdesc">Часы месяца из реестра + подтверждения, сделанные в этом месяце. Выбери месяц ниже — статусы по месячным нормативам: Наставник 25 ч, Активист 15 ч, Участник 1 ч.</p>
   <div id="actboxm"></div>
+</div>
+<div class="page" id="page-fire">
+  <h2 class="sec">🔥 Очаг Первых</h2>
+  <p class="secdesc">Один огонь на всех: чем больше людей внесли свой вклад, тем ярче горит наш очаг. Вокруг — те, кто его кормит: искра за искрой, час за часом.</p>
+  <div id="firebox"></div>
 </div>
 <div class="page" id="page-activity">
   <h2 class="sec">Активность участников</h2>
@@ -1076,7 +1103,15 @@ input,textarea{user-select:text;-webkit-user-select:text}
 <div class="page" id="page-adm">
   <h2 class="sec">⚙ Служебная</h2>
   <p class="secdesc">Служебная страница управления задачами и учётом. Доступ после проверки кода.</p>
-  <div style="margin-top:10px">
+  <div class="admtabs">
+    <button class="atbtn on" data-t="main" onclick="admTabSwitch(this)">✅ Основное</button>
+    <button class="atbtn" data-t="tasks" onclick="admTabSwitch(this)">📝 Задачи</button>
+    <button class="atbtn" data-t="ranks" onclick="admTabSwitch(this)">🏛 Ранги</button>
+    <button class="atbtn" data-t="people" onclick="admTabSwitch(this)">🎂 Люди</button>
+    <button class="atbtn" data-t="recs" onclick="admTabSwitch(this)">🗑 Записи</button>
+    <button class="atbtn" data-t="tech" onclick="admTabSwitch(this)">🧰 Сайт</button>
+  </div>
+  <div class="admtab on" data-t="main"><div style="margin-top:10px">
     <button class="btn btn-ghost" id="bkBtn" hidden onclick="adminBackup()" style="font-size:14px">⬇ Резервная копия</button>
     <label class="btn btn-ghost" id="bkLbl" hidden style="font-size:14px;cursor:pointer">⬆ Восстановить из копии<input type="file" id="bkfile" accept="application/json" style="display:none" onchange="adminRestore(this)"></label>
   </div>
@@ -1088,6 +1123,8 @@ input,textarea{user-select:text;-webkit-user-select:text}
     <a class="linkcard" href="https://github.com/kolosunov-jpg/kampus-pervyh/settings/pages" target="_blank"><div class="ic">⚙️</div><div><b>Настройки сайта</b><span>Pages: включение и адрес публикации</span></div></a>
     <a class="linkcard" href="https://metrika.yandex.ru" target="_blank"><div class="ic">📊</div><div><b>Метрика — кто заходил</b><span>Счётчик 115217187: посещения, устройства, время</span></div></a>
   </div>
+  </div>
+  <div class="admtab" data-t="people">
     <div style="margin-top:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:14px 16px">
     <b>🎂 Дни рождения</b>
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
@@ -1097,15 +1134,25 @@ input,textarea{user-select:text;-webkit-user-select:text}
     </div>
     <div id="bdList" style="margin-top:10px"></div>
     <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
-      <a class="btn btn-main" href="https://docs.google.com/spreadsheets/d/1VfTREXBv2Z_ZDD31kwOYfui1e5iAjwA_sv5neH4bZiE/edit?gid=0#gid=0" target="_blank" rel="noopener" style="text-decoration:none;font-size:14px">📋 Таблица записей</a>
       <button class="btn btn-ghost" onclick="bdCopyAll()" style="font-size:14px">📋 Скопировать список для Алисы</button>
-      <button class="btn btn-ghost" onclick="evCopyAll()" style="font-size:14px">📋 Скопировать задачи для Алисы</button>
     </div>
     <p class="secdesc" style="margin-top:8px">Чтобы поздравление видели все на сайте, пришли скопированный список Алисе — она вшьёт его в файл при следующей сборке. Пока список не вшит, дни рождения видны только на твоём устройстве.</p>
   </div>
+  </div>
 <div id="admpinarea" style="margin-top:14px"></div>
+  <div id="admevlist"></div>
+  </div>
+  <div class="admtab" data-t="tasks">
+  <button class="btn btn-main" onclick="evCopyAll()" style="font-size:14px;margin-bottom:10px">📋 Скопировать задачи для Алисы</button>
+  <div id="taskform" style="margin-top:14px"></div>
+  </div>
+  <div class="admtab" data-t="ranks">
   <div id="rankedit" style="margin-top:14px"></div>
-  <div id="taskform" style="margin-top:14px"></div>   <div id="admevlist"></div><div id="admrecs" style="margin-top:14px"></div>
+  </div>
+  <div class="admtab" data-t="recs">
+  <a class="btn btn-main" href="https://docs.google.com/spreadsheets/d/1VfTREXBv2Z_ZDD31kwOYfui1e5iAjwA_sv5neH4bZiE/edit?gid=0#gid=0" target="_blank" rel="noopener" style="text-decoration:none;font-size:14px">📋 Таблица записей</a>
+  <div id="admrecs" style="margin-top:14px"></div>
+  </div>
 </div>
 
 </footer>
@@ -1188,6 +1235,7 @@ document.querySelectorAll('.tab').forEach(function(t){
     document.querySelectorAll('.page').forEach(function(x){x.classList.remove('on')});
     t.classList.add('on');
     document.getElementById('page-'+t.dataset.page).classList.add('on');
+    if(t.dataset.page==='fire')renderFire();
     if(t.dataset.page==='activity')renderActivity();
     if(t.dataset.page==='events')renderBd();
     if(t.dataset.page==='archive')renderArchive();
@@ -1465,6 +1513,43 @@ function tfCopy(){
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(ok,function(){tfFallback(s,ok)});else tfFallback(s,ok);
 }
 function tfFallback(s,ok){var ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){toast('Скопируйте вручную: выделите и Ctrl+C')}document.body.removeChild(ta)}
+function copyText(s){
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(function(){},function(){prompt('Скопируй текст:',s)});return}}catch(e){}
+  prompt('Скопируй текст:',s);
+}
+function getAdmFix(){try{return JSON.parse(localStorage.getItem('pervye_admfix')||'{}')}catch(e){return{}}}
+function saveAdmFix(f){localStorage.setItem('pervye_admfix',JSON.stringify(f))}
+function rerenderTaskForm(){renderTaskForm()}
+function admFixToggleDel(name){var f=getAdmFix();f.del=f.del||[];var i=f.del.indexOf(name);if(i>=0)f.del.splice(i,1);else f.del.push(name);saveAdmFix(f);rerenderTaskForm();}
+function admFixEdit(name){
+  var ev=null;REG_EVENTS.forEach(function(x){if(x.name===name)ev=x});if(!ev)return;
+  var f=getAdmFix();var cur=(f.edit&&f.edit[name])||{};
+  var box=document.getElementById('fixedit');if(!box)return;
+  function fld(id,label,val){return '<div style="margin:4px 0"><label style="font-size:12px;color:#8a8071">'+label+'</label><input id="'+id+'" value="'+String(val||'').replace(/"/g,'&quot;')+'" style="width:100%;font-size:13px;padding:6px 8px;border-radius:8px;border:1px solid rgba(0,0,0,.15);box-sizing:border-box"></div>'}
+  box.innerHTML='<div class="listcard" style="margin-top:8px"><b style="color:var(--dark)">✏️ Правка: '+name+'</b>'+fld('fa-date','Новая дата (например 25.12.2026)',cur.date)+fld('fa-time','Время (например 12:30)',cur.time)+fld('fa-place','Место',cur.place)+fld('fa-hours','Часы (число, пусто — как есть)',cur.hours)+fld('fa-dir','Направление (school/vol/edu/culture/media/patri/travel, пусто — как есть)',cur.dir)+fld('fa-doc','Ссылка на документ (пусто — как есть)',cur.doc)+fld('fa-roles','Роли через запятую (speak,sound,coord и т.д.; пусто — как есть)',cur.roles)+fld('fa-desc','Новое описание (пусто — как есть)',cur.desc)+'<div style="display:flex;gap:8px;margin-top:6px"><button class="btn btn-main" style="font-size:13px" onclick="admFixSave(\''+name.replace(/'/g,"\\'")+'\')">💾 Сохранить правку</button><button class="btn btn-ghost" style="font-size:13px" onclick="admFixCancel()">✖ Закрыть</button></div></div>';
+  try{box.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}
+}
+function admFixCancel(){var b=document.getElementById('fixedit');if(b)b.innerHTML=''}
+function admFixSave(name){
+  function g(id){var el=document.getElementById(id);return el?el.value.trim():''}
+  var upd={};['date','time','place','hours','dir','doc','roles','desc'].forEach(function(k){var v=g('fa-'+k);if(v)upd[k]=v});
+  var f=getAdmFix();f.edit=f.edit||{};
+  if(!Object.keys(upd).length){delete f.edit[name]}else{f.edit[name]=upd}
+  saveAdmFix(f);admFixCancel();rerenderTaskForm();toast('Правка сохранена — не забудь скопировать для Алисы 🔥');
+}
+function admFixCopy(){
+  var f=getAdmFix();var out=[];
+  (f.del||[]).forEach(function(n){out.push('- УДАЛИТЬ: '+n)});
+  Object.keys(f.edit||{}).forEach(function(n){
+    var e=f.edit[n];var parts=[];
+    if(e.date)parts.push('дата: '+e.date);if(e.time)parts.push('время: '+e.time);if(e.place)parts.push('место: '+e.place);if(e.hours)parts.push('часы: '+e.hours);if(e.dir)parts.push('направление: '+e.dir);if(e.doc)parts.push('документ: '+e.doc);if(e.roles)parts.push('роли: '+e.roles);if(e.desc)parts.push('описание: '+e.desc);
+    out.push('- ИЗМЕНИТЬ: '+n+' | '+parts.join(' | '));
+  });
+  if(!out.length){toast('Изменений пока нет — нажми 🗑 или ✏️ у задачи');return}
+  copyText('Правки вшитых задач:\n'+out.join('\n'));
+  toast('Правки скопированы — пришли текст Алисе 🔥');
+}
+function admFixClear(){localStorage.removeItem('pervye_admfix');rerenderTaskForm();toast('Список правок очищен')}
 function renderTaskForm(){
  var box=document.getElementById('taskform');if(!box)return;
  if(!isAdmin()){box.innerHTML='';return}
@@ -1481,10 +1566,61 @@ function renderTaskForm(){
  acts.appendChild(mk('📋 Скопировать для Алисы',tfCopy,true));
  acts.appendChild(mk('🧹 Очистить черновик',tfClear,false));
  box.appendChild(acts);
+ admFixRender(box);
+}
+function admFixRender(box){
+  var card=document.createElement('div');card.className='listcard';
+  var fix=getAdmFix();
+  var rows=REG_EVENTS.map(function(ev){
+    var st=(fix.del&&fix.del.indexOf(ev.name)>=0)?'<span style="color:#b5533c;font-weight:700">🗑 на удаление</span>':(fix.edit&&fix.edit[ev.name]?'<span style="color:#c98a2b;font-weight:700">✏️ правка готова</span>':'');
+    var nm=String(ev.name).replace(/"/g,'&quot;');
+    return '<div style="display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px dashed rgba(0,0,0,.08)"><div style="flex:1;font-size:13px;color:var(--dark)">'+ev.emoji+' '+nm+' <span style="color:#8a8071">· '+(ev.dates||'')+'</span> '+st+'</div><button class="btn btn-ghost" style="font-size:12px;padding:3px 8px" data-fix-a="edit" data-fix-e="'+nm+'">✏️</button><button class="btn btn-ghost" style="font-size:12px;padding:3px 8px" data-fix-a="del" data-fix-e="'+nm+'">🗑</button></div>';
+  }).join('');
+  card.innerHTML='<h3 style="color:var(--dark);font-size:16px;margin-bottom:4px">✂️ Правки вшитых задач</h3><div style="font-size:13px;color:#8a8071;margin-bottom:6px">✏️ — изменить поля, 🗑 — пометить к удалению. Затем «Скопировать правки» и пришли текст Алисе: она вшьёт изменения в файл, и их увидят все. До вшивки список на сайте не меняется.</div>'+(rows||'<div style="font-size:13px;color:#8a8071">Вшитых задач пока нет</div>')+'<div id="fixedit"></div>';
+  var acts=document.createElement('div');acts.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:8px';
+  function mk(txt,fn,main){var b=document.createElement('button');b.className='btn '+(main?'btn-main':'btn-ghost');b.style.cssText='font-size:14px';b.textContent=txt;b.addEventListener('click',fn);return b}
+  acts.appendChild(mk('📋 Скопировать правки для Алисы',admFixCopy,true));
+  acts.appendChild(mk('🧹 Сбросить правки',admFixClear,false));
+  card.appendChild(acts);
+  card.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-fix-a]'):null;if(!b)return;
+    var n=b.getAttribute('data-fix-e');if(!n)return;
+    if(b.getAttribute('data-fix-a')==='del')admFixToggleDel(n);else admFixEdit(n);
+  });
+  box.appendChild(card);
 }
 /* ============ версия сборки ============ */
-var APP_VER='4.15';var APP_BUILD='21.12.2026 18:28';
+var APP_VER='4.16';var APP_BUILD='21.12.2026 18:52';
 function renderVer(){var e=document.getElementById('verline');if(!e)return;e.innerHTML='🔖 Версия хаба: <b>'+APP_VER+'</b> · сборка '+APP_BUILD+' · сегодня '+new Date().toLocaleDateString('ru-RU');}
+function fireCount(){
+  var conf=getConf(),arr=getSignups();var by={};
+  arr.forEach(function(s){var c=conf[confKey(s.ev,s.name)];if(!c)return;by[s.name]=(by[s.name]||0)+c.hours;});
+  var rm=getRemoved();REG_RANKS.forEach(function(r){if(rm.indexOf(r.name)>=0)return;by[r.name]=(by[r.name]||0)+(r.h||0);});
+  var man=getManual()||[];man.forEach(function(x){if(x&&x.name)by[x.name]=(by[x.name]||0)+x.hours;});
+  return by;
+}
+function renderFire(){
+  var box=document.getElementById('firebox');if(!box)return;box.innerHTML='';
+  var by=fireCount();var names=Object.keys(by).filter(function(n){return by[n]>0});
+  var total=0;names.forEach(function(n){total+=by[n]});
+  var fp=Math.min(1,total/1800);var fs=.8+fp*.55;
+  var inner='<div class="fire-pit" style="--fs:'+fs.toFixed(2)+';--fp:'+fp.toFixed(2)+'"><div class="fire-glow"></div><div class="fire-logs"><i></i><i></i></div><div class="fire-core"></div><div class="fire-tongue" style="animation-delay:.4s"></div>';
+  var sp=Math.min(22,Math.max(6,names.length));
+  for(var i=0;i<sp;i++){var dx=(Math.random()*36-18).toFixed(0);var dd=(2.4+Math.random()*2).toFixed(2);var l=(20+Math.random()*55).toFixed(0);var bd=(Math.random()*2.4).toFixed(2);inner+='<span class="frs" style="left:'+l+'%;--dx:'+dx+'px;--d:'+dd+'s;animation-delay:'+bd+'s"></span>';}
+  inner+='</div>';
+  var st=document.createElement('div');st.className='fire-stage';st.innerHTML=inner;box.appendChild(st);
+  var meta=document.createElement('div');meta.className='fire-meta';
+  var word=(names.length%10===1&&names.length%100!==11)?'человек':'человека';
+  meta.innerHTML='Очаг держат <b>'+names.length+'</b> '+word+' · <b>'+total+'</b> часов добра'+(fp>=1?' · горит во всю силу 🔥':'');
+  box.appendChild(meta);
+  var cl=document.createElement('div');cl.className='sparkcloud';
+  names.sort(function(a,b){return by[b]-by[a]}).forEach(function(n){
+    var el=document.createElement('span');el.className='sparkchip'+(by[n]>=50?' big':'');
+    el.textContent='✨ '+displayNm(n)+' · '+by[n]+' ч';cl.appendChild(el);
+  });
+  if(!names.length)cl.innerHTML='<span style="font-size:13px;color:#8a8071">Пока никто не внёс вклад — очаг ждёт первых искр</span>';
+  box.appendChild(cl);
+}
 function dedupeLocalEvents(){
  try{
   var emb=REG_EVENTS.map(function(e){return e.name});
@@ -1832,6 +1968,12 @@ function admPin(){
   if(adminPinOk(v)){localStorage.setItem('pervye_admin','1');sndOk();toast('Админ-режим включён 🔓');}
   else{sndErr();toast('Неверный PIN');return;}
   renderAdm();renderEvents();
+}
+function admTabSwitch(btn){
+  var tabs=document.querySelectorAll('#page-adm .atbtn');
+  for(var i=0;i<tabs.length;i++)tabs[i].classList.toggle('on',tabs[i]===btn);
+  var bl=document.querySelectorAll('#page-adm .admtab');
+  for(var k=0;k<bl.length;k++)bl[k].classList.toggle('on',bl[k].dataset.t===btn.dataset.t);
 }
 function renderAdm(){
   var at=document.querySelector('.adm-tab');if(at)at.textContent=isAdmin()?'🔓':'⚙';
@@ -2474,22 +2616,6 @@ function ngDays(){
   var d=Math.ceil((new Date('2027-01-01T00:00:00')-new Date())/86400000);
   el.textContent=d>0?('🎄 До Нового года: '+d+' дн.'):'🎆 С Новым годом!';
 }
-function buildTicker(){
-  var el=document.getElementById('ticker');if(!el)return;
-  var list=[];
-  try{
-    allEvents().forEach(function(e){
-      var iso=e.iso||e.date||'',nm=e.title||e.name||'';
-      if(!nm)return;var ok=true;
-      if(iso){var t=Date.parse(iso);if(!isNaN(t)){ok=t>=Date.now()-86400000;}}
-      if(ok)list.push({nm:nm,iso:iso});
-    });
-  }catch(e){}
-  if(!list.length){el.hidden=true;return;}
-  list.sort(function(a,b){return (a.iso||'z').localeCompare(b.iso||'z')});
-  var s=list.slice(0,6).map(function(x){return (x.iso?x.iso+' ':'')+x.nm}).join('  ·  ');
-  el.hidden=false;el.firstChild.textContent='📣 '+s;
-}
 function setSky(){
   var el=document.getElementById('skyfilter');if(!el)return;
   var h=new Date().getHours();
@@ -2503,7 +2629,7 @@ function petEaster(){
   try{sndClick()}catch(e){}
 }
 try{
-  ngDays();buildTicker();setSky();
+  ngDays();setSky();
   [renderBd,renderNotif,renderStreak,renderQotd,renderGoal,renderNoms,renderCal,renderEvents].forEach(function(f){try{f()}catch(e){}});
   var pb=document.getElementById('partyBtn');
   if(pb)pb.remove();
