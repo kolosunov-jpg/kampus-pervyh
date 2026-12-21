@@ -1089,6 +1089,7 @@ input,textarea{user-select:text;-webkit-user-select:text}
     </div>
     <div id="bdList" style="margin-top:10px"></div>
     <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn btn-main" href="https://docs.google.com/spreadsheets/d/1VfTREXBv2Z_ZDD31kwOYfui1e5iAjwA_sv5neH4bZiE/edit?gid=0#gid=0" target="_blank" rel="noopener" style="text-decoration:none;font-size:14px">📋 Таблица записей</a>
       <button class="btn btn-ghost" onclick="bdCopyAll()" style="font-size:14px">📋 Скопировать список для Алисы</button>
       <button class="btn btn-ghost" onclick="evCopyAll()" style="font-size:14px">📋 Скопировать задачи для Алисы</button>
     </div>
@@ -1233,6 +1234,11 @@ function saveSignup(){
   var arr=getSignups();
   arr.push({ev:currentEv,name:name,cls:cls,role:role,date:new Date().toLocaleDateString('ru-RU')});
   saveSignups(arr);
+  var roleMsg=role?'Заявка с ролью «'+roleLabel(role)+'» ':'Заявка ';
+  serverSignup({ev:currentEv,name:name,cls:cls,role:role},function(sok){
+    if(sok){sndOk();toast(roleMsg+'отправлена куратору — скоро увидят все 🔥');fetchSignups();}
+    else{sndErr();toast(roleMsg+'сохранена на устройстве. Скопируй её куратору в MAX-чате');}
+  });
   closeModal();
   document.getElementById('f-name').value='';
   if(rs)rs.value='';
@@ -1428,7 +1434,7 @@ function renderTaskForm(){
  box.appendChild(acts);
 }
 /* ============ версия сборки ============ */
-var APP_VER='4.5';var APP_BUILD='21.12.2026 07:55';
+var APP_VER='4.7';var APP_BUILD='21.12.2026 08:45';
 function renderVer(){var e=document.getElementById('verline');if(!e)return;e.innerHTML='🔖 Версия хаба: <b>'+APP_VER+'</b> · сборка '+APP_BUILD+' · сегодня '+new Date().toLocaleDateString('ru-RU');}
 function dedupeLocalEvents(){
  try{
@@ -1552,23 +1558,36 @@ function updateStamps(){
 }
 
 /* ================= signup lists ================= */
-/* ============ вшитые списки записавшихся (заполняет Алиса по заявкам из MAX-чата) ============ */
+/* ============ вшитые списки записавшихся + живой сервер-список (Google Apps Script) ============ */
 var EMBED_SIGNUPS=[]; /* {ev,name,cls,role} */
-function embedNames(ev){var m={};EMBED_SIGNUPS.forEach(function(s){if(s.ev===ev)m[s.name]=true});getSignups().forEach(function(s){if(s.ev===ev)m[s.name]=true});return Object.keys(m);}
+var GS_URL='https://script.google.com/macros/s/AKfycbzP49hgRcvzrN-XP3Qboo70d0qfhJOnLbaZQHngiu6d5Q0Ij8hTdLePnXMiPWCfnW0/exec';
+var SERVER_SIGNUPS=[];
+function fetchSignups(){
+  if(typeof fetch==='undefined'||!GS_URL)return;
+  fetch(GS_URL).then(function(r){return r.json()}).then(function(a){
+    if(Array.isArray(a)){SERVER_SIGNUPS=a;renderEvents();renderLists();}
+  }).catch(function(){});
+}
+function serverSignup(data,cb){
+  if(typeof fetch==='undefined'||!GS_URL){cb(false);return;}
+  fetch(GS_URL,{method:'POST',body:JSON.stringify(data)}).then(function(r){return r.json()}).then(function(j){cb(!!(j&&j.ok))}).catch(function(){cb(false)});
+}
+function embedNames(ev){var m={};function add(s){if(s&&s.ev===ev&&s.name)m[s.name]=true}EMBED_SIGNUPS.forEach(add);SERVER_SIGNUPS.forEach(add);getSignups().forEach(add);return Object.keys(m);}
 function renderLists(){
   var arr=getSignups();
   var box=document.getElementById('listsbox');
   if(!box)return;
   box.innerHTML='';
-  if(!arr.length && !EMBED_SIGNUPS.length){
+  if(!arr.length && !EMBED_SIGNUPS.length && !SERVER_SIGNUPS.length){
     var en=document.createElement('div');en.className='empty-note';
     en.textContent='Пока записей нет. Они появятся, когда на «Мероприятиях» вернутся задачи — тогда здесь будут списки по задачам и классам.';
     box.appendChild(en);
     return;
   }
-  if(EMBED_SIGNUPS.length){
+  if(EMBED_SIGNUPS.length||SERVER_SIGNUPS.length){
+    var ALLS=EMBED_SIGNUPS.concat(SERVER_SIGNUPS);
     var embBy={};
-    EMBED_SIGNUPS.forEach(function(s){(embBy[s.ev]=embBy[s.ev]||[]).push(s)});
+    ALLS.forEach(function(s){(embBy[s.ev]=embBy[s.ev]||[]).push(s)});
     Object.keys(embBy).forEach(function(ev){
       var list=embBy[ev];
       var card=document.createElement('div');card.className='listcard';
@@ -1581,7 +1600,7 @@ function renderLists(){
       card.appendChild(sub);
       list.forEach(function(s){
         var r=document.createElement('div');r.className='lc-row';
-        var n=document.createElement('span');n.textContent=(s.role&&ROLE_LABEL[s.role]?s.name+' · '+ROLE_LABEL[s.role]:s.name);
+        var n=document.createElement('span');n.textContent=(s.role&&ROLE_LABEL[s.role]?displayNm(s.name)+' · '+ROLE_LABEL[s.role]:displayNm(s.name));
         var c=document.createElement('span');c.textContent=s.cls||'';
         r.appendChild(n);r.appendChild(c);
         card.appendChild(r);
@@ -2287,6 +2306,8 @@ var _openEvForm=openEvForm;openEvForm=function(){sndOpen();return _openEvForm.ap
   renderVer();
   renderEvents();
   renderMyDir();
+  fetchSignups();
+  setInterval(fetchSignups,60000);
   renderRanks();
   var had=loadHistory();
   if(!had){
