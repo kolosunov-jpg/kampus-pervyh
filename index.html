@@ -584,7 +584,7 @@ input,textarea{user-select:text;-webkit-user-select:text}
 .verline b{color:#6d5c48}
 .ev.expired{opacity:.78}
 .ev.expired .tag{background:#e9e2d6;color:#8a8071}
-.expbadge{display:inline-block;background:#ece6da;color:#8a8071;border:1px solid #ddd3c2;border-radius:20px;padding:4px 12px;font-size:12.5px;font-weight:700;margin-bottom:6px}
+.expbadge{display:inline-block;background:#ece6da;color:#8a8071;border:1px solid #ddd3c2;border-radius:20px;padding:4px 12px;font-size:12.5px;font-weight:700;margin-bottom:6px} .ecbtn{border:1px solid #ddd3c2;background:#f6efe3;border-radius:20px;padding:4px 12px;font-size:12.5px;font-weight:700;color:#6b5f52;cursor:pointer;font-family:inherit;transition:.18s} .ecbtn:hover{background:#efe4d0;transform:translateY(-1px)} .evnames{font-size:12.5px;color:#6b5f52;background:#fdf8ef;border:1px dashed #e2d6bf;border-radius:10px;padding:8px 12px;margin-top:8px;line-height:1.5}
 .ev.expired .acts{display:none}
 .ev.expired .tmr{color:#8a8071}
 .taskcard{position:relative;border-top:5px solid #d93a2b}
@@ -659,7 +659,7 @@ input,textarea{user-select:text;-webkit-user-select:text}
       <button class="tab" data-page="howto">📋 Инструкции</button>
       <button class="tab" data-page="contacts">📞 Контакты</button>
       <button class="tab" data-page="ideas">💡 Идеи</button>
-      <button class="tab" data-page="links">🔗 Полезные ссылки</button>
+      <button class="tab" data-page="links">🔗 Полезные ссылки</button><button class="tab" data-page="archive">🗄 Архив</button>
     </div>
   </div>
   <button class="tab adm-tab" data-page="adm" hidden>⚙</button>
@@ -717,6 +717,13 @@ input,textarea{user-select:text;-webkit-user-select:text}
     </div>
     <div id="rqOut" class="secdesc" style="margin-top:8px"></div>
   </div>
+</div>
+
+<!-- ============ АРХИВ ============ -->
+<div class="page" id="page-archive">
+  <h2 class="sec">🗄 Архив дел</h2>
+  <p class="secdesc">Здесь спокойно живут завершённые и просроченные дела — из основного списка они убираются, чтобы он всегда оставался чистым.</p>
+  <div class="links" id="archlist" style="margin-top:12px"></div>
 </div>
 
 <!-- ============ КАЛЕНДАРЬ ============ -->
@@ -1182,6 +1189,7 @@ document.querySelectorAll('.tab').forEach(function(t){
     document.getElementById('page-'+t.dataset.page).classList.add('on');
     if(t.dataset.page==='activity')renderActivity();
     if(t.dataset.page==='events')renderBd();
+    if(t.dataset.page==='archive')renderArchive();
     if(t.dataset.page==='actm')renderActivity('month',actMonth,'actboxm');
     if(t.dataset.page==='lists')renderLists();
     if(t.dataset.page==='adm')renderAdm();
@@ -1192,7 +1200,7 @@ document.querySelectorAll('.tab').forEach(function(t){
 });
 document.addEventListener('click',function(ev){var mw=document.getElementById('morewrap');if(mw&&ev.target!==document.getElementById('moreBtn')&&!mw.contains(ev.target))mw.classList.remove('open')});
 function syncBottomNav(p){document.querySelectorAll('.bnav[data-page]').forEach(function(x){x.classList.toggle('on',x.dataset.page===p)})}
-function openMoreSheet(){var s=document.getElementById('moresheet');if(!s)return;var bx=document.getElementById('msheetbtns');bx.innerHTML='';['cal','lists','howto','contacts','ideas','links'].forEach(function(p){var src=document.querySelector('.tab[data-page="'+p+'"]');if(!src)return;var b=document.createElement('button');b.className='msheetbtn';b.textContent=src.textContent;b.addEventListener('click',function(){closeMoreSheet();src.click();});bx.appendChild(b);});s.classList.add('on');try{sndClick()}catch(e){}}
+function openMoreSheet(){var s=document.getElementById('moresheet');if(!s)return;var bx=document.getElementById('msheetbtns');bx.innerHTML='';['cal','lists','howto','contacts','ideas','links','archive'].forEach(function(p){var src=document.querySelector('.tab[data-page="'+p+'"]');if(!src)return;var b=document.createElement('button');b.className='msheetbtn';b.textContent=src.textContent;b.addEventListener('click',function(){closeMoreSheet();src.click();});bx.appendChild(b);});s.classList.add('on');try{sndClick()}catch(e){}}
 function closeMoreSheet(){var s=document.getElementById('moresheet');if(s)s.classList.remove('on');}
 document.querySelectorAll('.bnav[data-page]').forEach(function(b){b.addEventListener('click',function(){var t=document.querySelector('.tabs > .tab[data-page="'+b.dataset.page+'"]');if(t)t.click();});});
 var bnMore=document.getElementById('bnMore');if(bnMore)bnMore.addEventListener('click',function(){openMoreSheet();});
@@ -1212,10 +1220,24 @@ function openSignup(ev){
   var rs=document.getElementById('f-role');
   if(rs){
     var evObj=REG_EVENTS.concat(getAdminEvents()).filter(function(x){return x.name===ev})[0];
-    var list=(evObj&&evObj.roles&&evObj.roles.length)?evObj.roles:Object.keys(ROLE_LABEL);
-    var html='<option value="">👤 Просто участник</option>';
-    list.forEach(function(r){if(!ROLE_LABEL[r])return;var bn=ROLE_BONUS[r]||0;html+='<option value="'+r+'">'+roleLabel(r)+(bn?' (бонус +'+bn+' ч)':'')+'</option>'});
-    rs.innerHTML=html;
+    var fn=document.getElementById('f-num'),fl=document.getElementById('f-lit');
+    if(evObj&&evObj.roleOpts&&evObj.roleOpts.length){
+      rs.innerHTML=evObj.roleOpts.map(function(r){return '<option value="'+r.k+'">'+r.label+'</option>'}).join('');
+    }else{
+      var list=(evObj&&evObj.roles&&evObj.roles.length)?evObj.roles:BASIC_ROLES;
+      var html='<option value="">👤 Просто участник</option>';
+      list.forEach(function(r){if(!ROLE_LABEL[r])return;var bn=ROLE_BONUS[r]||0;html+='<option value="'+r+'">'+roleLabel(r)+(bn?' (бонус +'+bn+' ч)':'')+'</option>'});
+      rs.innerHTML=html;
+    }
+    if(fn&&fl){
+      if(evObj&&evObj.pairCls){
+        fn.innerHTML='<option>1</option>';
+        fl.innerHTML='<option>А</option><option>Б</option><option>В</option><option>Г</option><option>Д</option>';
+      }else{
+        fn.innerHTML='<option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option>';
+        fl.innerHTML='<option>А</option><option>Б</option><option>В</option><option>Г</option><option>Д</option>';
+      }
+    }
   }
   document.getElementById('overlay').classList.add('on');
 }
@@ -1229,8 +1251,9 @@ function displayNm(n){
   return p.join(' ');
 }
 function getSignups(){try{return JSON.parse(localStorage.getItem('pervye_signups')||'[]')}catch(e){return[]}}
-var ROLE_LABEL={photo:'📸 Съёмка',video:'🎥 Видео и монтаж',sound:'🔊 Звук',speak:'🎤 Спикер и сцена',coord:'🧭 Координатор дела',deco:'✏️ Оформление',account:'📋 Учёт и списки',guest:'🤝 Приём гостей'};
-var ROLE_BONUS={photo:1,video:1,sound:1,speak:1,coord:2,deco:1,account:1,guest:1};
+var ROLE_LABEL={photo:'📸 Съёмка',video:'🎥 Видео и монтаж',sound:'🔊 Звук',speak:'🎤 Спикер и сцена',coord:'🧭 Координатор дела',deco:'✏️ Оформление',account:'📋 Учёт и списки',guest:'🤝 Приём гостей',active:'🥇 Активист',member:'👤 Участник'};
+var ROLE_BONUS={photo:1,video:1,sound:1,speak:1,coord:2,deco:1,account:1,guest:1,active:0,member:0};
+var BASIC_ROLES=['photo','video','sound','speak','coord','deco','account','guest'];
 function roleLabel(k){return ROLE_LABEL[k]||''}
 function saveSignups(a){localStorage.setItem('pervye_signups',JSON.stringify(a));renderSignups();}
 
@@ -1238,6 +1261,13 @@ function saveSignup(){
   var name=document.getElementById('f-name').value.trim();
   if(!name){sndErr();toast('Напиши имя — без него заявку не сохранить 🙂');return;}
   var cls=document.getElementById('f-num').value+document.getElementById('f-lit').value+' · корпус '+document.getElementById('f-bld').value;
+  var evObj0=REG_EVENTS.concat(getAdminEvents()).filter(function(x){return x.name===currentEv})[0];
+  if(evObj0&&evObj0.pairCls){
+    var lit=(cls.match(/^1([А-Д])/)||[])[1];
+    if(!lit){sndErr();toast('Выбери первый класс (1А–1Д) — именно в него ты пойдёшь вести мастер-класс 🙂');return;}
+    var same=EMBED_SIGNUPS.concat(SERVER_SIGNUPS).concat(getSignups()).filter(function(s){return s.ev===currentEv&&/^1[А-Д]/.test(String(s.cls))&&String(s.cls).indexOf(lit)>=0}).length;
+    if(same>=2){sndErr();toast('На класс 1'+lit+' уже записана пара. Выбери другой класс — или свяжись с куратором');return;}
+  }
   var role='';var rs=document.getElementById('f-role');if(rs)role=rs.value;
   var arr=getSignups();
   arr.push({ev:currentEv,name:name,cls:cls,role:role,date:new Date().toLocaleDateString('ru-RU')});
@@ -1321,7 +1351,8 @@ var EVENT_DATA=[];
 var REG_RANKS=[{"name": "Акберова Симара", "h": 107, "d": 107, "sc": 0, "m": {"9": 4, "10": 16, "11": 2}}, {"name": "Акатова Злата", "h": 3, "d": 3, "sc": 0, "m": {"10": 3}}, {"name": "Асламазян Ангелина", "h": 4, "d": 4, "sc": 0, "m": {"10": 1, "11": 2, "12": 1}, "de": {"Акция Гвоздика (3.12)": 1}}, {"name": "Асланова Амина", "h": 70, "d": 70, "sc": 0, "m": {"9": 3, "10": 23, "11": 16}}, {"name": "Анисимова София", "h": 7, "d": 7, "sc": 0, "m": {"10": 6, "11": 1}}, {"name": "Барышева Вика", "h": 34, "d": 34, "sc": 0, "m": {"10": 1}}, {"name": "Белова Адель Римовна", "h": 69, "d": 69, "sc": 0, "m": {"9": 11, "10": 15, "11": 10, "12": 2}, "de": {"Акция Гвоздика (3.12)": 1, "История В Кадре (6.12)": 1}}, {"name": "Воробьева Юля", "h": 17, "d": 17, "sc": 0, "m": {"9": 6, "10": 11}}, {"name": "Внукова Анастасия", "h": 102, "d": 102, "sc": 0, "m": {"10": 10, "11": 5, "12": 2}, "de": {"Порядок (8.12)": 2}}, {"name": "Голованова Виолетта", "h": 27, "d": 27, "sc": 0, "m": {"9": 9, "10": 9, "11": 8, "12": 1}, "de": {"Акция Гвоздика (3.12)": 1}}, {"name": "Гончар Антонина", "h": 12, "d": 12, "sc": 0, "m": {"9": 2, "10": 3, "11": 7}}, {"name": "Данилова Анна", "h": 55, "d": 55, "sc": 0, "m": {"9": 3, "10": 11, "11": 12, "12": 2}, "de": {"Порядок (8.12)": 2}}, {"name": "Дворецких Диана", "h": 19, "d": 19, "sc": 0, "m": {"9": 10, "10": 9}}, {"name": "Джумагалиев Данияр", "h": 18, "d": 18, "sc": 0, "m": {"9": 11, "10": 6, "11": 1}}, {"name": "Ершова Кира", "h": 53, "d": 53, "sc": 0, "m": {"9": 14, "10": 23, "11": 16}}, {"name": "Жукова Екатерина", "h": 6, "d": 6, "sc": 0, "m": {"10": 4, "11": 2}}, {"name": "Златина Элина", "h": 121, "d": 121, "sc": 0, "m": {"9": 10, "10": 15, "11": 2, "12": 1}, "de": {"Презентация Первых (4.12)": 1}}, {"name": "Зейтуллаева Азалия", "h": 10, "d": 10, "sc": 0, "m": {"9": 4, "10": 5, "11": 1}}, {"name": "Зель Василиса", "h": 34, "d": 34, "sc": 0, "m": {"9": 10, "10": 18, "11": 4, "12": 2}, "de": {"Порядок (8.12)": 2}}, {"name": "Зоря Александра", "h": 3, "d": 3, "sc": 0, "m": {"9": 2, "10": 1}}, {"name": "Ибргаимова Ася", "h": 91, "d": 91, "sc": 0, "m": {"9": 3, "10": 5, "11": 1}}, {"name": "Калашникова Варвара", "h": 14, "d": 14, "sc": 0, "m": {"10": 11, "11": 1, "12": 2}, "de": {"Акция Гвоздика (3.12)": 1, "История В Кадре (6.12)": 1}}, {"name": "Каннуникова Василиса", "h": 7, "d": 7, "sc": 0, "m": {"10": 5, "12": 2}, "de": {"Порядок (8.12)": 2}}, {"name": "Кайтукаева Амалия", "h": 4, "d": 4, "sc": 0, "m": {"9": 2, "10": 1, "11": 1}}, {"name": "Колесникова Мария", "h": 15, "d": 15, "sc": 0, "m": {"9": 1, "10": 3, "11": 1, "12": 1}, "de": {"Акция Гвоздика (3.12)": 1}}, {"name": "Кудряшова Валерия", "h": 51, "d": 51, "sc": 0, "m": {}}, {"name": "Купчик Алиса Ивановна", "h": 19, "d": 19, "sc": 0, "m": {"9": 8, "10": 9, "11": 1, "12": 1}, "de": {"История В Кадре (6.12)": 1}}, {"name": "Котляр Валерия", "h": 4, "d": 4, "sc": 0, "m": {"10": 4}}, {"name": "Мадрахимова Ясина", "h": 13, "d": 13, "sc": 0, "m": {"10": 10, "11": 1, "12": 2}, "de": {"Порядок (8.12)": 2}}, {"name": "Магомедова Айсель", "h": 11, "d": 11, "sc": 0, "m": {"9": 2, "10": 9}}, {"name": "Носкова Виктория", "h": 9, "d": 9, "sc": 0, "m": {"10": 4, "11": 5}}, {"name": "Огурцова Карина", "h": 36, "d": 36, "sc": 0, "m": {"9": 2}}, {"name": "Осипова София", "h": 4, "d": 4, "sc": 0, "m": {"10": 4}}, {"name": "Павленко Маргарита", "h": 11, "d": 11, "sc": 0, "m": {"10": 10, "11": 1}}, {"name": "Пушкарева Мира", "h": 130, "d": 130, "sc": 0, "m": {"9": 17, "10": 11, "11": 6}}, {"name": "Ракосий Александра", "h": 61, "d": 61, "sc": 0, "m": {"9": 5}}, {"name": "Собиржонова Садина", "h": 31, "d": 31, "sc": 0, "m": {"9": 1, "10": 13, "12": 3}, "de": {"История В Кадре (6.12)": 1, "Порядок (8.12)": 2}}, {"name": "Устимова Арина", "h": 11, "d": 11, "sc": 0, "m": {"10": 4, "11": 5, "12": 2}, "de": {"Порядок (8.12)": 2}}, {"name": "Черемовская Алина", "h": 13, "d": 13, "sc": 0, "m": {"9": 1, "10": 9, "11": 1, "12": 2}, "de": {"Порядок (8.12)": 2}}, {"name": "Теньсина Соня", "h": 101, "d": 101, "sc": 0, "m": {"9": 15, "10": 11}}, {"name": "Фазлыева Вероника", "h": 6, "d": 6, "sc": 0, "m": {"9": 5, "11": 1}}, {"name": "Хмарин Павел", "h": 140, "d": 140, "sc": 0, "m": {"9": 10, "10": 8}}, {"name": "Шашкина Светлана", "h": 2, "d": 2, "sc": 0, "m": {"9": 2}}, {"name": "Шевелева Виктория", "h": 61, "d": 61, "sc": 0, "m": {"9": 5}}, {"name": "Щаев Родион", "h": 58, "d": 58, "sc": 0, "m": {"9": 3, "10": 4, "11": 3}}, {"name": "Аксенова Валерия", "h": 2, "d": 2, "sc": 0, "m": {"11": 2}}, {"name": "Аксенова Ксения", "h": 2, "d": 2, "sc": 0, "m": {"11": 2}}, {"name": "Болотникова Дианна", "h": 2, "d": 2, "sc": 0, "m": {"11": 2}}, {"name": "Гусарова Вера", "h": 10, "d": 10, "sc": 0, "m": {"10": 4, "11": 5, "12": 1}, "de": {"История В Кадре (6.12)": 1}}, {"name": "Коневская Флорентина", "h": 4, "d": 4, "sc": 0, "m": {"11": 4}}, {"name": "Костюкова Анатасия", "h": 9, "d": 9, "sc": 0, "m": {"11": 7, "12": 2}, "de": {"Порядок (8.12)": 2}}, {"name": "Тадевосян Гор", "h": 5, "d": 5, "sc": 0, "m": {"11": 3, "12": 2}, "de": {"Порядок (8.12)": 2}}, {"name": "Морозов Богдан", "h": 0, "d": 0, "sc": 0, "m": {}, "de": {}}];
 var REG_EVENTS=[
 {emoji:'📹',name:'История в кадре',cat:'school',dir:'media',tag:'Рубрика',dates:'20.12.2026',place:'Уточняется',who:'Все желающие',take:'—',resp:'Куратор первичного отделения',hours:'school',hcount:null,desc:'Озвучка для нашей постоянной рубрики',deadlines:['2026-12-20T23:59:59'],tmrNote:'🗓 Время уточняется — смотрите в MAX-чате и ВК школы',iso:'2026-12-20',links:[]},
-{emoji:'🐕',name:'Лапа дружбы',cat:'school',dir:'vol',tag:'Выезд',dates:'27.12.2026',place:'Приют для собак «Хвостик»',who:'Все желающие',take:'—',resp:'Куратор первичного отделения',hours:'school',hcount:null,desc:'Мы посещаем с гуманитарной миссией приют для собак «Хвостик». Так мы гуляем с питомцами, приносим необходимое и так же учимся быть добрыми.',deadlines:['2026-12-27T23:59:59'],tmrNote:'🗓 Время уточняется — смотрите в MAX-чате и ВК школы',iso:'2026-12-27',links:[]}
+{emoji:'🐕',name:'Лапа дружбы',cat:'school',dir:'vol',tag:'Выезд',dates:'27.12.2026',place:'Приют для собак «Хвостик»',who:'Все желающие',take:'—',resp:'Куратор первичного отделения',hours:'school',hcount:null,desc:'Мы посещаем с гуманитарной миссией приют для собак «Хвостик». Так мы гуляем с питомцами, приносим необходимое и так же учимся быть добрыми.',deadlines:['2026-12-27T23:59:59'],tmrNote:'🗓 Время уточняется — смотрите в MAX-чате и ВК школы',iso:'2026-12-27',links:[]},
+{emoji:'🎅',name:'Российский детский Дед Мороз',cat:'movement',dir:'culture',tag:'Мастер-класс',dates:'23.12.2026',place:'Кабинеты 1-х классов школы №9',who:'Все желающие — парой на класс',take:'—',resp:'Куратор первичного отделения',hours:'school',hcount:null,desc:'Творческие мастер-классы в рамках Уроков Первых и Всероссийской акции «Российский детский Дед Мороз» — как мы делали на День мамы! Команды идут по первым классам школы: на каждый класс — пара (активист + участник). Выбирай занятие по душе: открытка Деду Морозу, объёмная снежинка, гирлянда, светильник, снеговик из фетра, звезда из шпагата, апельсиновый декор для ёлки и новогодние рецепты печенья и мармеладок.',deadlines:['2026-12-22T23:59:59'],tmrNote:'⏰ Запись до 22.12 · 23:59',iso:'2026-12-23',pairCls:true,roles:['active','member'],roleOpts:[{k:'active',label:'🥇 Активист — ведёт мастер-класс'},{k:'member',label:'👤 Участник — помогает'}],links:[{u:'https://nextcloud.rddm.team/index.php/s/W5N4p7ZHsx4Fej3',t:'📦 Материалы мастер-классов'}]}
 ];
 /* Поля шаблона задачи: emoji, name, cat('school'|'movement'), tag, dates, place, who, take, resp, desc,
    hours: 'dobro' — добровольческие часы | 'school' — школьные часы | 'both' — оба вида | null — часы не начисляются,
@@ -1450,7 +1481,7 @@ function renderTaskForm(){
  box.appendChild(acts);
 }
 /* ============ версия сборки ============ */
-var APP_VER='4.8';var APP_BUILD='21.12.2026 10:45';
+var APP_VER='4.11';var APP_BUILD='21.12.2026 12:00';
 function renderVer(){var e=document.getElementById('verline');if(!e)return;e.innerHTML='🔖 Версия хаба: <b>'+APP_VER+'</b> · сборка '+APP_BUILD+' · сегодня '+new Date().toLocaleDateString('ru-RU');}
 function dedupeLocalEvents(){
  try{
@@ -1518,8 +1549,7 @@ function renderEvents(){
     var d=document.createElement('div');
     d.className='ev';
     d.dataset.cat=e.cat;
-     var expd=(e.deadlines&&e.deadlines.length)?e.deadlines.every(function(s){var x=new Date(s).getTime();return isNaN(x)||x<Date.now()}):false;
-     if(expd)d.classList.add('expired');
+     var expd=evIsArchive(e);if(expd)return;
     var em=document.createElement('div');em.className='em';em.textContent=e.emoji;
     var body=document.createElement('div');body.className='body';
     var tag=document.createElement('span');tag.className='tag'+(e.cat==='school'?' g':'');tag.textContent=e.tag;
@@ -1533,9 +1563,9 @@ function renderEvents(){
     });
     body.appendChild(meta);
      if(e.roles&&e.roles.length){var rms=document.createElement('span');rms.textContent='🎯 Нужны: '+e.roles.map(function(r){return roleLabel(r)}).join(', ');meta.appendChild(rms);}
-     var en2=embedNames(e.name);if(en2.length){var ecs=document.createElement('span');ecs.textContent='👥 Записались: '+en2.length;meta.appendChild(ecs);}
+     var en2=embedNames(e.name);if(en2.length)addWhoToggle(body,e);
     var tmr=document.createElement('div');tmr.className='tmr';
-    if(e.deadlines&&e.deadlines.length){tmr.dataset.deadlines=e.deadlines.join(',');tmr.dataset.label=e.tmrLabel;}
+    if(e.deadlines&&e.deadlines.length){tmr.dataset.deadlines=e.deadlines.join(',');tmr.dataset.label=e.tmrLabel||'до записи';}
     else{tmr.dataset.note=e.tmrNote;}
     body.appendChild(tmr);
     var p=document.createElement('p');p.textContent=e.desc;
@@ -1590,6 +1620,15 @@ function serverSignup(data,cb){
   fetch(GS_URL,{method:'POST',body:JSON.stringify(data)}).then(function(r){return r.json()}).then(function(j){cb(!!(j&&j.ok))}).catch(function(){cb(false)});
 }
 function embedNames(ev){var m={};function add(s){if(s&&s.ev===ev&&s.name)m[s.name]=true}EMBED_SIGNUPS.forEach(add);SERVER_SIGNUPS.forEach(add);getSignups().forEach(add);return Object.keys(m);}
+function embedRecs(ev){var m={},r=[];function add(s){if(s&&s.ev===ev&&s.name&&!m[s.name]){m[s.name]=true;r.push(s)}}EMBED_SIGNUPS.forEach(add);SERVER_SIGNUPS.forEach(add);getSignups().forEach(add);return r;}
+function addWhoToggle(host,e){
+ var recs=embedRecs(e.name);
+ var btn=document.createElement('button');btn.className='ecbtn';btn.textContent='👥 Записались: '+recs.length+' ▾';
+ var box=document.createElement('div');box.className='evnames';box.hidden=true;
+ box.innerHTML='Кто записался: '+recs.map(function(s){return '<b>'+esc(displayNm(s.name))+'</b>'+(s.role&&ROLE_LABEL[s.role]?' · '+ROLE_LABEL[s.role]:'')+(s.cls?' · '+esc(s.cls):'')}).join(', ');
+ btn.addEventListener('click',function(){box.hidden=!box.hidden;btn.textContent='👥 Записались: '+recs.length+(box.hidden?' ▾':' ▴');try{sndClick()}catch(x){}});
+ host.appendChild(btn);host.appendChild(box);
+}
 function renderLists(){
   var arr=getSignups();
   var box=document.getElementById('listsbox');
@@ -1704,6 +1743,33 @@ function adminPinOk(v){v=String(v||'');var h=5381;for(var i=0;i<v.length;i++){h=
 function getAdminEvents(){try{return JSON.parse(localStorage.getItem('pervye_events')||'[]')}catch(e){return[]}}
 function saveAdminEvents(a){try{localStorage.setItem('pervye_events',JSON.stringify(a))}catch(e){}}
 function allEvents(){return EVENT_DATA.concat(REG_EVENTS,getAdminEvents())}
+function evIsArchive(e){
+  var d=new Date();d.setHours(0,0,0,0);
+  var dd=null;
+  if(e.iso){var x=new Date(e.iso+'T00:00:00');if(!isNaN(x))dd=x;}
+  if(!dd&&e.dates){var m=String(e.dates).match(/(\d{2})\.(\d{2})\.(\d{4})/);if(m)dd=new Date(+m[3],+m[2]-1,+m[1]);}
+  if(dd)return dd<d;
+  if(e.deadlines&&e.deadlines.length){for(var i=0;i<e.deadlines.length;i++){var x2=new Date(e.deadlines[i]);if(!isNaN(x2)&&x2.getTime()>=d.getTime())return false;}return true;}
+  return false;
+}
+function archiveEvents(){return REG_EVENTS.concat(getAdminEvents()).filter(evIsArchive)}
+function renderArchive(){
+  var box=document.getElementById('archlist');if(!box)return;
+  box.innerHTML='';
+  var a=archiveEvents();
+  if(!a.length){var p=document.createElement('div');p.className='listcard';p.innerHTML='<b style="color:var(--dark)">Пока пусто 🙂</b><div style="font-size:13px;color:#8a8071;margin-top:4px">Как только дело пройдёт или истечёт срок записи — оно переедет сюда из основного списка.</div>';box.appendChild(p);return;}
+  a.sort(function(x,y){return (y.iso||'').localeCompare(x.iso||'')});
+  a.forEach(function(e){
+    var d=document.createElement('div');d.className='listcard';
+    var done=e.iso?true:false;
+    var sb=done?'✔ Завершено':'⌛ Срок записи вышел';
+    var roles=(e.roles&&e.roles.length)?' · 🎯 '+e.roles.map(function(r){return roleLabel(r)}).join(', '):'';
+    d.innerHTML='<div style="font-size:22px;line-height:1">'+(e.emoji||'📋')+'</div><div><b style="color:var(--dark)">'+esc(e.name)+'</b><div style="font-size:13px;color:#8a8071;margin-top:2px">'+esc(e.dates||'')+(e.place?' · '+esc(e.place):'')+(e.tag?' · '+esc(e.tag):'')+roles+'</div><div style="font-size:12.5px;color:#9a8f80;margin-top:4px"><span class="expbadge" style="margin:0">'+sb+'</span><span class="archwho" style="margin-left:6px"></span></div></div>';
+    d.style.cssText='display:flex;gap:12px;align-items:flex-start';
+    if(embedNames(e.name).length)addWhoToggle(d.querySelector('.archwho'),e);
+    box.appendChild(d);
+  });
+}
 function getRegDates(){var r=[];REG_EVENTS.forEach(function(e){if(e.iso)r.push({d:e.iso,cat:e.cat,ev:e.name,note:e.tag||''})});return r}
 function getAdminDates(){var r=[];getAdminEvents().forEach(function(e){if(e.iso)r.push({d:e.iso,cat:e.cat,ev:e.name,note:e.tag||''})});return r}
 function delAdminEvent(nm){if(!confirm('Удалить задачу «'+nm+'»?'))return;saveAdminEvents(getAdminEvents().filter(function(e){return e.name!==nm}));rebuildByDay();renderCal();renderEvents();renderAdm();sndClick();toast('Задача удалена 🗑');}
