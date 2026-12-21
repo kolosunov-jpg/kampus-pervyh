@@ -579,6 +579,7 @@ input,textarea{user-select:text;-webkit-user-select:text}
 }
 #rankedit .listcard::after{display:none}
 #taskform .listcard::after{display:none}
+#admrecs .listcard::after{display:none}
 #evoverlay{display:none!important}
 .verline{font-size:12px;color:#9a8f80;margin-top:14px;text-align:center}
 .verline b{color:#6d5c48}
@@ -1104,7 +1105,7 @@ input,textarea{user-select:text;-webkit-user-select:text}
   </div>
 <div id="admpinarea" style="margin-top:14px"></div>
   <div id="rankedit" style="margin-top:14px"></div>
-  <div id="taskform" style="margin-top:14px"></div>   <div id="admevlist"></div>
+  <div id="taskform" style="margin-top:14px"></div>   <div id="admevlist"></div><div id="admrecs" style="margin-top:14px"></div>
 </div>
 
 </footer>
@@ -1128,7 +1129,7 @@ input,textarea{user-select:text;-webkit-user-select:text}
       <select id="f-lit" style="flex:1"><option>А</option><option>Б</option><option>В</option><option>Г</option><option>Д</option></select>
     </div>
     <label>Возьмёшь роль?</label>
-    <select id="f-role"><option value="">👤 Просто участник</option><option value="photo">📸 Съёмка (бонус +1 ч)</option><option value="video">🎥 Видео и монтаж (бонус +1 ч)</option><option value="sound">🔊 Звук (бонус +1 ч)</option><option value="speak">🎤 Спикер и сцена (бонус +1 ч)</option><option value="coord">🧭 Координатор дела (бонус +2 ч)</option><option value="deco">✏️ Оформление (бонус +1 ч)</option><option value="account">📋 Учёт и списки (бонус +1 ч)</option><option value="guest">🤝 Приём гостей (бонус +1 ч)</option></select>
+    <select id="f-role"><option value="">👤 Просто участник</option><option value="photo">📸 Съёмка</option><option value="video">🎥 Видео и монтаж</option><option value="sound">🔊 Звук</option><option value="speak">🎤 Спикер и сцена</option><option value="coord">🧭 Координатор дела</option><option value="deco">✏️ Оформление</option><option value="account">📋 Учёт и списки</option><option value="guest">🤝 Приём гостей</option></select>
     <div style="margin-top:16px;display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap">
       <button class="btn btn-ghost" onclick="copySignup()">📋 Скопировать куратору</button>
       <button class="btn btn-main" onclick="saveSignup()">Отправить заявку 🚀</button>
@@ -1252,7 +1253,7 @@ function displayNm(n){
 }
 function getSignups(){try{return JSON.parse(localStorage.getItem('pervye_signups')||'[]')}catch(e){return[]}}
 var ROLE_LABEL={photo:'📸 Съёмка',video:'🎥 Видео и монтаж',sound:'🔊 Звук',speak:'🎤 Спикер и сцена',coord:'🧭 Координатор дела',deco:'✏️ Оформление',account:'📋 Учёт и списки',guest:'🤝 Приём гостей',active:'🥇 Активист',member:'👤 Участник'};
-var ROLE_BONUS={photo:1,video:1,sound:1,speak:1,coord:2,deco:1,account:1,guest:1,active:0,member:0};
+var ROLE_BONUS={};
 var BASIC_ROLES=['photo','video','sound','speak','coord','deco','account','guest'];
 function roleLabel(k){return ROLE_LABEL[k]||''}
 function saveSignups(a){localStorage.setItem('pervye_signups',JSON.stringify(a));renderSignups();}
@@ -1280,7 +1281,7 @@ function saveSignup(){
   closeModal();
   document.getElementById('f-name').value='';
   if(rs)rs.value='';
-  sndOk();toast(role?'Заявка с ролью «'+roleLabel(role)+'» сохранена — куратор начислит бонус 🔥':'Готово! Заявка сохранена — Совёнок доволен 🔥');
+  sndOk();toast(role?'Заявка с ролью «'+roleLabel(role)+'» сохранена — куратор учтёт роль 🔥':'Готово! Заявка сохранена — Совёнок доволен 🔥');
   updateStamps();
 }
 function copySignup(){
@@ -1352,7 +1353,8 @@ var REG_RANKS=[{"name": "Акберова Симара", "h": 107, "d": 107, "sc
 var REG_EVENTS=[
 {emoji:'📹',name:'История в кадре',cat:'school',dir:'media',tag:'Рубрика',dates:'20.12.2026',place:'Уточняется',who:'Все желающие',take:'—',resp:'Куратор первичного отделения',hours:'school',hcount:null,desc:'Озвучка для нашей постоянной рубрики',deadlines:['2026-12-20T23:59:59'],tmrNote:'🗓 Время уточняется — смотрите в MAX-чате и ВК школы',iso:'2026-12-20',links:[]},
 {emoji:'🐕',name:'Лапа дружбы',cat:'school',dir:'vol',tag:'Выезд',dates:'27.12.2026',place:'Приют для собак «Хвостик»',who:'Все желающие',take:'—',resp:'Куратор первичного отделения',hours:'school',hcount:null,desc:'Мы посещаем с гуманитарной миссией приют для собак «Хвостик». Так мы гуляем с питомцами, приносим необходимое и так же учимся быть добрыми.',deadlines:['2026-12-27T23:59:59'],tmrNote:'🗓 Время уточняется — смотрите в MAX-чате и ВК школы',iso:'2026-12-27',links:[]},
-{emoji:'🎅',name:'Российский детский Дед Мороз',cat:'movement',dir:'culture',tag:'Мастер-класс',dates:'23.12.2026',place:'Кабинеты 1-х классов школы №9',who:'Все желающие — парой на класс',take:'—',resp:'Куратор первичного отделения',hours:'school',hcount:null,desc:'Творческие мастер-классы в рамках Уроков Первых и Всероссийской акции «Российский детский Дед Мороз» — как мы делали на День мамы! Команды идут по первым классам школы: на каждый класс — пара (активист + участник). Выбирай занятие по душе: открытка Деду Морозу, объёмная снежинка, гирлянда, светильник, снеговик из фетра, звезда из шпагата, апельсиновый декор для ёлки и новогодние рецепты печенья и мармеладок.',deadlines:['2026-12-22T23:59:59'],tmrNote:'⏰ Запись до 22.12 · 23:59',iso:'2026-12-23',pairCls:true,roles:['active','member'],roleOpts:[{k:'active',label:'🥇 Активист — ведёт мастер-класс'},{k:'member',label:'👤 Участник — помогает'}],links:[{u:'https://nextcloud.rddm.team/index.php/s/W5N4p7ZHsx4Fej3',t:'📦 Материалы мастер-классов'}]}
+{emoji:'🎅',name:'Российский детский Дед Мороз',cat:'movement',dir:'edu',tag:'Уроки Первых',dates:'23.12.2026',place:'Кабинеты 1-х классов школы №9',who:'Все желающие — парой на класс',take:'—',resp:'Куратор первичного отделения',hours:'school',hcount:null,desc:'Уроки Первых в рамках Всероссийской акции «Российский детский Дед Мороз» — творческие мастер-классы, как мы делали на День мамы! Команды идут по первым классам школы: на каждый класс — пара (активист + участник). Выбирай занятие по душе: открытка Деду Морозу, объёмная снежинка, гирлянда, светильник, снеговик из фетра, звезда из шпагата, апельсиновый декор для ёлки и новогодние рецепты печенья и мармеладок.',deadlines:['2026-12-22T23:59:59'],tmrNote:'⏰ Запись до 22.12 · 23:59',iso:'2026-12-23',pairCls:true,roles:['active','member'],roleOpts:[{k:'active',label:'🥇 Активист — ведёт мастер-класс'},{k:'member',label:'👤 Участник — помогает'}],links:[{u:'https://nextcloud.rddm.team/index.php/s/W5N4p7ZHsx4Fej3',t:'📦 Материалы мастер-классов'}]},
+{emoji:'🎄',name:'Новогодний концерт',cat:'school',dir:'culture',tag:'Концерт',dates:'25.12.2026',place:'Актовый зал школы №9',who:'Все желающие',take:'—',resp:'Куратор первичного отделения',hours:'school',hcount:2,desc:'Концерт в актовом зале 25 декабря в 12:30. Нужны ведущие — вести концерт со сцены, держать микрофон и зал. И работники сцены — помощь за кулисами: реквизит, микрофоны, звук, вывод артистов, порядок за сценой.',deadlines:['2026-12-24T23:59:59'],tmrNote:'⏰ Запись до 24.12 · 23:59 · концерт 25.12 в 12:30',iso:'2026-12-25',time:'12:30',roles:['speak','sound'],roleOpts:[{k:'speak',label:'🎤 Ведущий — ведёт концерт со сцены'},{k:'sound',label:'🛠 Работник сцены — помощь за кулисами'}],links:[]}
 ];
 /* Поля шаблона задачи: emoji, name, cat('school'|'movement'), tag, dates, place, who, take, resp, desc,
    hours: 'dobro' — добровольческие часы | 'school' — школьные часы | 'both' — оба вида | null — часы не начисляются,
@@ -1481,7 +1483,7 @@ function renderTaskForm(){
  box.appendChild(acts);
 }
 /* ============ версия сборки ============ */
-var APP_VER='4.11';var APP_BUILD='21.12.2026 12:00';
+var APP_VER='4.15';var APP_BUILD='21.12.2026 18:28';
 function renderVer(){var e=document.getElementById('verline');if(!e)return;e.innerHTML='🔖 Версия хаба: <b>'+APP_VER+'</b> · сборка '+APP_BUILD+' · сегодня '+new Date().toLocaleDateString('ru-RU');}
 function dedupeLocalEvents(){
  try{
@@ -1612,12 +1614,16 @@ var SERVER_SIGNUPS=[];
 function fetchSignups(){
   if(typeof fetch==='undefined'||!GS_URL)return;
   fetch(GS_URL).then(function(r){return r.json()}).then(function(a){
-    if(Array.isArray(a)){SERVER_SIGNUPS=a;renderEvents();renderLists();}
+    if(Array.isArray(a)){SERVER_SIGNUPS=a;renderEvents();renderLists();renderRecsAdmin();}
   }).catch(function(){});
 }
 function serverSignup(data,cb){
   if(typeof fetch==='undefined'||!GS_URL){cb(false);return;}
   fetch(GS_URL,{method:'POST',body:JSON.stringify(data)}).then(function(r){return r.json()}).then(function(j){cb(!!(j&&j.ok))}).catch(function(){cb(false)});
+}
+function serverDelete(row,cb){
+  if(typeof fetch==='undefined'||!GS_URL||!row){cb(false);return;}
+  fetch(GS_URL,{method:'POST',body:JSON.stringify({action:'delete',row:row})}).then(function(r){return r.json()}).then(function(j){cb(!!(j&&j.ok))}).catch(function(){cb(false)});
 }
 function embedNames(ev){var m={};function add(s){if(s&&s.ev===ev&&s.name)m[s.name]=true}EMBED_SIGNUPS.forEach(add);SERVER_SIGNUPS.forEach(add);getSignups().forEach(add);return Object.keys(m);}
 function embedRecs(ev){var m={},r=[];function add(s){if(s&&s.ev===ev&&s.name&&!m[s.name]){m[s.name]=true;r.push(s)}}EMBED_SIGNUPS.forEach(add);SERVER_SIGNUPS.forEach(add);getSignups().forEach(add);return r;}
@@ -1803,6 +1809,24 @@ function admEditEvent(nm){
   sndOpen();
 }
 function admLogout(){localStorage.removeItem('pervye_admin');renderAdm();renderEvents();sndClick();toast('Админ-режим выключен 🔒');}
+function renderRecsAdmin(){
+  var box=document.getElementById('admrecs');if(!box)return;box.innerHTML='';
+  if(!isAdmin()||!SERVER_SIGNUPS.length)return;
+  var c=document.createElement('div');c.className='listcard';
+  c.innerHTML='<h3 style="color:var(--green);font-size:16px;margin-bottom:6px">🗑 Записи (таблица)</h3><div style="font-size:13px;color:#8a8071;margin-bottom:8px">Нажми ✕ — строка удалится из таблицы, и через минуту запись исчезнет у всех. Перед первым использованием обнови код скрипта (см. сообщение Алисы).</div>';
+  var rb=document.createElement('button');rb.className='btn btn-ghost';rb.textContent='↻ Обновить список';rb.style.cssText='margin-bottom:8px';rb.addEventListener('click',function(){fetchSignups();toast('Обновляю…')});c.appendChild(rb);
+  SERVER_SIGNUPS.forEach(function(s,i){
+    var ln=document.createElement('div');ln.style.cssText='display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #eee6da;font-size:13px';
+    var nm=document.createElement('div');nm.style.cssText='flex:1';
+    nm.innerHTML='<b>'+esc(s.name||'?')+'</b>'+(s.role&&ROLE_LABEL[s.role]?' · '+ROLE_LABEL[s.role]:'')+(s.cls?' · '+esc(s.cls):'')+'<br><span style="color:#8a8071;font-size:12px">'+esc(s.ev||'')+' · '+esc(s.date||'')+'</span>';
+    ln.appendChild(nm);
+    var xb=document.createElement('button');xb.className='btn btn-ghost';xb.textContent='✕';xb.style.cssText='padding:4px 10px;color:#c0392b';
+    if(!s.row){xb.title='Нужен обновлённый код скрипта';xb.addEventListener('click',function(){toast('Сначала обнови код скрипта — см. сообщение Алисы');});}
+    else{xb.addEventListener('click',function(){if(!confirm('Удалить запись: '+(s.name||'')+' — '+(s.ev||'')+'?'))return;serverDelete(s.row,function(okv){if(okv){SERVER_SIGNUPS.splice(i,1);renderRecsAdmin();renderEvents();renderLists();sndOk();toast('Запись удалена — счётчик обновится у всех через минуту');}else{sndErr();toast('Не удалось удалить. Открой таблицу и удали строку руками');}});});}
+    ln.appendChild(xb);c.appendChild(ln);
+  });
+  box.appendChild(c);
+}
 function admPin(){
   var v=document.getElementById('pin1').value.trim();
   if(adminPinOk(v)){localStorage.setItem('pervye_admin','1');sndOk();toast('Админ-режим включён 🔓');}
@@ -1816,7 +1840,7 @@ function renderAdm(){
   var bk=document.getElementById('bkBtn'),bl=document.getElementById('bkLbl');
   if(bk)bk.hidden=!isAdmin();if(bl)bl.hidden=!isAdmin();
   var list=document.getElementById('admevlist');
-  renderRankEditor();renderTaskForm();dedupeLocalEvents();
+  renderRankEditor();renderTaskForm();dedupeLocalEvents();renderRecsAdmin();
   if(!box)return;box.innerHTML='';if(list)list.innerHTML='';
   if(!isAdmin()){
     if(btn)btn.hidden=true;
@@ -1981,20 +2005,15 @@ function hoursOfEv(ev){var e=null;allEvents().forEach(function(x){if(x.name===ev
 function admConfirm(ev,nm){
   var dflt=hoursOfEv(ev)?String(hoursOfEv(ev)):'2';
   var role='';getSignups().forEach(function(s){if(s.ev===ev&&s.name===nm&&s.role)role=s.role});
-  var bonTxt=ROLE_BONUS[role]?'\n(роль «'+roleLabel(role)+'» — рекомендованный бонус +'+ROLE_BONUS[role]+' ч)':'';
-  var inp=prompt('Сколько часов засчитать «'+nm+'» за «'+ev+'»?'+bonTxt,dflt);
+  var inp=prompt('Сколько часов засчитать «'+nm+'» за «'+ev+'»?',dflt);
   if(inp===null)return;
   var num=parseFloat(String(inp).replace(',','.'));
   if(!num||num<=0){sndErr();toast('Введите число больше нуля');return;}
   var e=null;allEvents().forEach(function(x){if(x.name===ev)e=x});
   var c=getConf();c[confKey(ev,nm)]={hours:num,kind:(e&&e.hours)||'school',when:new Date().toLocaleDateString('ru-RU')};
   saveConf(c);
-  if(ROLE_BONUS[role]){
-    var arr=getManual();arr.push({name:nm,hours:ROLE_BONUS[role],kind:'dobro',mm:(new Date().getMonth()+1),note:'Бонус за роль: '+roleLabel(role),by:'Авто (роль)'});
-    saveManual(arr);
-  }
   renderLists();refreshActs();if(document.getElementById('page-adm').classList.contains('on'))renderAdm();
-  sndOk();toast(ROLE_BONUS[role]?'Подтверждено: +'+num+' ч и бонус +'+ROLE_BONUS[role]+' ч за роль «'+roleLabel(role)+'» ✅':'Участие подтверждено: +'+num+' ч ✅');
+  sndOk();toast('Участие подтверждено: +'+num+' ч ✅');
 }
 function adminBackup(){
   var data={ver:1,saved:new Date().toLocaleString('ru-RU'),signups:getSignups(),confirmed:getConf(),adminEvents:getAdminEvents(),removed:getRemoved()};
