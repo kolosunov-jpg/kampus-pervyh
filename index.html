@@ -61,6 +61,23 @@ header::before{content:'';position:absolute;right:80px;bottom:-90px;width:180px;
   .msheetbtn{display:block;width:100%;text-align:left;border:none;background:none;padding:13px 10px;font-size:16px;border-radius:10px;cursor:pointer;font-family:inherit}
   .msheetbtn:hover{background:#f6efe3}
   .msheetclose{width:100%;margin-top:8px;border:none;background:#f0e8dc;border-radius:12px;padding:12px;font-size:15px;font-weight:600;color:#6b5f52;cursor:pointer;font-family:inherit}
+  /* компактная мобильная шапка: приветствие скрыто, всё плотнее */
+  .header-note{display:none}
+  header{padding:14px 16px 18px}
+  .h-logo{width:64px;height:64px;border-width:3px}
+  .h-badge{padding:5px 12px;font-size:10px;letter-spacing:1px}
+  .h-title-big{font-size:30px;margin-top:8px}
+  .sub{font-size:11.5px}
+  .h-wave{margin:14px -16px -18px -16px}
+  .h-wave svg{height:34px}
+  .qotd{padding:8px 12px;font-size:13px}
+  .qotd h4{font-size:14px}
+  .sec{font-size:18px;margin:14px 0 4px}
+  .secdesc{font-size:12.5px;margin-bottom:10px}
+  .ev{padding:13px 12px 12px;margin-bottom:10px;gap:10px}
+  .ev .em{width:48px;height:48px;font-size:26px;border-radius:11px}
+  .ev h3{font-size:16.5px}
+  .page{margin-top:6px}
 }
 .tab .cnt{display:inline-block;background:var(--gold);color:#5b3a00;border-radius:8px;font-size:11px;padding:1px 7px;margin-left:5px}
 .page{display:none;animation:fade .3s}
@@ -563,6 +580,13 @@ input,textarea{user-select:text;-webkit-user-select:text}
 #rankedit .listcard::after{display:none}
 #taskform .listcard::after{display:none}
 #evoverlay{display:none!important}
+.verline{font-size:12px;color:#9a8f80;margin-top:14px;text-align:center}
+.verline b{color:#6d5c48}
+.ev.expired{opacity:.78}
+.ev.expired .tag{background:#e9e2d6;color:#8a8071}
+.expbadge{display:inline-block;background:#ece6da;color:#8a8071;border:1px solid #ddd3c2;border-radius:20px;padding:4px 12px;font-size:12.5px;font-weight:700;margin-bottom:6px}
+.ev.expired .acts{display:none}
+.ev.expired .tmr{color:#8a8071}
 .taskcard{position:relative;border-top:5px solid #d93a2b}
 .taskcard .tfdel{position:absolute;top:10px;right:10px;border:none;background:none;font-size:18px;cursor:pointer;opacity:.55;font-family:inherit}
 .taskcard .frow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
@@ -996,6 +1020,7 @@ input,textarea{user-select:text;-webkit-user-select:text}
 <footer>
   Кампус Первых СОШ № 9 им. Д.К. Курыжова — дружелюбный справочник для участников «Движения Первых».<br>
   Мероприятия собраны по открытым официальным источникам. Даты и условия уточняй на официальных страницах.
+<div class="verline" id="verline"></div>
 <div class="page" id="page-contacts">
   <h2 class="sec">Контакты</h2>
   <p class="secdesc">Кому писать и звонить по вопросам движения — нажми, и телефон наберётся сам.</p>
@@ -1082,7 +1107,7 @@ input,textarea{user-select:text;-webkit-user-select:text}
   <div class="modal">
     <button class="close" onclick="closeModal()">✕</button>
     <h3>Запись на мероприятие</h3>
-    <div class="msub">Совёнок передаст заявку куратору — не забудь продублировать её лично 😉</div>
+    <div class="msub">Заявка сохранится только на твоём устройстве. Чтобы куратор точно её увидел — скопируй и отправь ему в MAX-чате 😉</div>
     <label>Мероприятие</label>
     <input id="f-ev" readonly>
     <label>Твоё имя и фамилия</label>
@@ -1096,7 +1121,8 @@ input,textarea{user-select:text;-webkit-user-select:text}
     </div>
     <label>Возьмёшь роль?</label>
     <select id="f-role"><option value="">👤 Просто участник</option><option value="photo">📸 Съёмка (бонус +1 ч)</option><option value="video">🎥 Видео и монтаж (бонус +1 ч)</option><option value="sound">🔊 Звук (бонус +1 ч)</option><option value="speak">🎤 Спикер и сцена (бонус +1 ч)</option><option value="coord">🧭 Координатор дела (бонус +2 ч)</option><option value="deco">✏️ Оформление (бонус +1 ч)</option><option value="account">📋 Учёт и списки (бонус +1 ч)</option><option value="guest">🤝 Приём гостей (бонус +1 ч)</option></select>
-    <div style="margin-top:16px;text-align:right">
+    <div style="margin-top:16px;display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap">
+      <button class="btn btn-ghost" onclick="copySignup()">📋 Скопировать куратору</button>
       <button class="btn btn-main" onclick="saveSignup()">Отправить заявку 🚀</button>
     </div>
   </div>
@@ -1213,6 +1239,17 @@ function saveSignup(){
   sndOk();toast(role?'Заявка с ролью «'+roleLabel(role)+'» сохранена — куратор начислит бонус 🔥':'Готово! Заявка сохранена — Совёнок доволен 🔥');
   updateStamps();
 }
+function copySignup(){
+  var ev=document.getElementById('f-ev').value;
+  var name=document.getElementById('f-name').value.trim();
+  if(!name){sndErr();toast('Сначала напиши имя — потом копируем 🙂');return;}
+  var cls=document.getElementById('f-num').value+document.getElementById('f-lit').value+' · корпус '+document.getElementById('f-bld').value;
+  var rs=document.getElementById('f-role');var role=rs&&rs.value?roleLabel(rs.value):'просто участник';
+  var s='Заявка на запись в хабе:\n— мероприятие: '+ev+'\n— имя: '+name+'\n— класс: '+cls+'\n— роль: '+role;
+  function done(){try{sndOk();toast('Скопировано! Отправь заявку Виталию Васильевичу в MAX-чате')}catch(e){}}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(done,function(){prompt('Скопируй заявку:',s);done();})}
+  else{prompt('Скопируй заявку:',s);done();}
+}
 function removeSignup(i){
   var arr=getSignups();var removed=arr.splice(i,1)[0];
   if(removed){var c=getConf();delete c[confKey(removed.ev,removed.name)];saveConf(c);}
@@ -1256,7 +1293,7 @@ function tickTimers(){
     }
     var now=Date.now(),next=null;
     dl.forEach(function(s){var t=new Date(s).getTime();if(!isNaN(t)&&t>now&&(next===null||t<next))next=t;});
-    if(next===null){el.textContent='✔ Регистрация завершена';el.classList.remove('urgent');return;}
+    if(next===null){el.textContent='⌛ Срок вышел';el.classList.remove('urgent');return;}
     var days=(next-now)/86400000;
     el.innerHTML='⏳ '+el.dataset.label+': <b>'+tmrText(next-now)+'</b>';
     if(days<2)el.classList.add('urgent');else el.classList.remove('urgent');
@@ -1390,6 +1427,9 @@ function renderTaskForm(){
  acts.appendChild(mk('🧹 Очистить черновик',tfClear,false));
  box.appendChild(acts);
 }
+/* ============ версия сборки ============ */
+var APP_VER='4.5';var APP_BUILD='21.12.2026 07:55';
+function renderVer(){var e=document.getElementById('verline');if(!e)return;e.innerHTML='🔖 Версия хаба: <b>'+APP_VER+'</b> · сборка '+APP_BUILD+' · сегодня '+new Date().toLocaleDateString('ru-RU');}
 function dedupeLocalEvents(){
  try{
   var emb=REG_EVENTS.map(function(e){return e.name});
@@ -1456,11 +1496,13 @@ function renderEvents(){
     var d=document.createElement('div');
     d.className='ev';
     d.dataset.cat=e.cat;
+     var expd=(e.deadlines&&e.deadlines.length)?e.deadlines.every(function(s){var x=new Date(s).getTime();return isNaN(x)||x<Date.now()}):false;
+     if(expd)d.classList.add('expired');
     var em=document.createElement('div');em.className='em';em.textContent=e.emoji;
     var body=document.createElement('div');body.className='body';
     var tag=document.createElement('span');tag.className='tag'+(e.cat==='school'?' g':'');tag.textContent=e.tag;
     var h=document.createElement('h3');h.textContent=e.name;
-    body.appendChild(tag);
+    body.appendChild(tag);if(expd){var eb=document.createElement('div');eb.className='expbadge';eb.textContent='⌛ Срок вышел';body.appendChild(eb);}
     if(e.dir&&DIR_MAP[e.dir]){var dc=document.createElement('span');dc.className='dirchip';dc.textContent=DIR_MAP[e.dir];body.appendChild(dc);
       if(getMyDirs().indexOf(e.dir)>=0){var mc=document.createElement('span');mc.className='dirchip';mc.style.cssText='background:#ffe6b3;color:#7a4b00;border-color:#f2c14e';mc.textContent='❤️ твоё направление';body.appendChild(mc)}}body.appendChild(h);
     var meta=document.createElement('div');meta.className='meta-line';
@@ -1468,6 +1510,7 @@ function renderEvents(){
       var s=document.createElement('span');s.textContent=m[0]+' '+m[1];meta.appendChild(s);
     });
     body.appendChild(meta);
+     var en2=embedNames(e.name);if(en2.length){var ecs=document.createElement('span');ecs.textContent='👥 Записались: '+en2.length;meta.appendChild(ecs);}
     var tmr=document.createElement('div');tmr.className='tmr';
     if(e.deadlines&&e.deadlines.length){tmr.dataset.deadlines=e.deadlines.join(',');tmr.dataset.label=e.tmrLabel;}
     else{tmr.dataset.note=e.tmrNote;}
@@ -1479,11 +1522,13 @@ function renderEvents(){
     body.appendChild(take);body.appendChild(resp);
     if(e.hours){var hl=document.createElement('div');hl.className='hours-line';hl.textContent='⏱ Часы: '+(e.hours==='dobro'?'добровольческие':(e.hours==='both'?'добровольческие + школьные':'школьные'));body.appendChild(hl);}
     var acts=document.createElement('div');acts.className='acts';
-    var btn=document.createElement('button');btn.className='btn btn-main';btn.textContent='Записаться';
-    btn.addEventListener('click',function(){openSignup(e.name)});
-    acts.appendChild(btn);
+    if(!expd){
+      var btn=document.createElement('button');btn.className='btn btn-main';btn.textContent='Записаться';
+      btn.addEventListener('click',function(){openSignup(e.name)});
+      acts.appendChild(btn);
+    }
     var ls=(e.links&&e.links.length)?e.links.slice():[{u:'https://max.ru/join/i8NLBtvK74qNtL1evdkrI4b0XjbufFArnIiNakgKato',t:'Записаться в MAX-чате'}];
-    ls.forEach(function(l){
+    if(!expd)ls.forEach(function(l){
       var a=document.createElement('a');a.className='btn btn-ghost';a.href=l.u;a.target='_blank';a.textContent=l.t+' ↗';
       acts.appendChild(a);
     });
@@ -1507,16 +1552,45 @@ function updateStamps(){
 }
 
 /* ================= signup lists ================= */
+/* ============ вшитые списки записавшихся (заполняет Алиса по заявкам из MAX-чата) ============ */
+var EMBED_SIGNUPS=[]; /* {ev,name,cls,role} */
+function embedNames(ev){var m={};EMBED_SIGNUPS.forEach(function(s){if(s.ev===ev)m[s.name]=true});getSignups().forEach(function(s){if(s.ev===ev)m[s.name]=true});return Object.keys(m);}
 function renderLists(){
   var arr=getSignups();
   var box=document.getElementById('listsbox');
   if(!box)return;
   box.innerHTML='';
-  if(!arr.length){
+  if(!arr.length && !EMBED_SIGNUPS.length){
     var en=document.createElement('div');en.className='empty-note';
     en.textContent='Пока записей нет. Они появятся, когда на «Мероприятиях» вернутся задачи — тогда здесь будут списки по задачам и классам.';
     box.appendChild(en);
     return;
+  }
+  if(EMBED_SIGNUPS.length){
+    var embBy={};
+    EMBED_SIGNUPS.forEach(function(s){(embBy[s.ev]=embBy[s.ev]||[]).push(s)});
+    Object.keys(embBy).forEach(function(ev){
+      var list=embBy[ev];
+      var card=document.createElement('div');card.className='listcard';
+      var head=document.createElement('div');head.className='lc-head';
+      var nm=document.createElement('b');nm.textContent=ev;
+      var cnt=document.createElement('span');cnt.className='lc-count';cnt.textContent=list.length+' чел.';
+      head.appendChild(nm);head.appendChild(cnt);
+      card.appendChild(head);
+      var sub=document.createElement('div');sub.className='lc-classes';sub.textContent='✅ Список вшит в хаб — видят все участники';
+      card.appendChild(sub);
+      list.forEach(function(s){
+        var r=document.createElement('div');r.className='lc-row';
+        var n=document.createElement('span');n.textContent=(s.role&&ROLE_LABEL[s.role]?s.name+' · '+ROLE_LABEL[s.role]:s.name);
+        var c=document.createElement('span');c.textContent=s.cls||'';
+        r.appendChild(n);r.appendChild(c);
+        card.appendChild(r);
+      });
+      box.appendChild(card);
+    });
+    if(!arr.length)return;
+    var lt=document.createElement('div');lt.style.cssText='margin:14px 0 6px;font-size:13px;color:#8a8071';lt.textContent='Записи на этом устройстве:';
+    box.appendChild(lt);
   }
   var by={};
   arr.forEach(function(s){(by[s.ev]=by[s.ev]||[]).push(s)});
@@ -2210,6 +2284,7 @@ var _openEvForm=openEvForm;openEvForm=function(){sndOpen();return _openEvForm.ap
 
 /* восстановление истории при открытии */
 (function(){
+  renderVer();
   renderEvents();
   renderMyDir();
   renderRanks();
