@@ -611,6 +611,13 @@ input,textarea{user-select:text;-webkit-user-select:text}
 @keyframes frise{0%{transform:translate(0,0);opacity:0}12%{opacity:.95}100%{transform:translate(var(--dx,10px),-150px);opacity:0}}
 @keyframes fflicker{0%{transform:translateX(-50%) scaleY(1)}30%{transform:translateX(-52%) scaleY(1.06)}60%{transform:translateX(-48%) scaleY(.96)}100%{transform:translateX(-50%) scaleY(1.08)}}
 @keyframes fpulse{0%,100%{opacity:calc(.5 + var(--fp,0)*.5)}50%{opacity:calc(.75 + var(--fp,0)*.35)}}
+.torchfl{position:relative;width:150px;height:150px;transform:scale(var(--fs,1));filter:brightness(calc(.8 + var(--fp,0)*.5))}
+.torchfl .fire-core{position:absolute;left:50%;bottom:8px}
+.torchfl .fire-tongue{position:absolute;left:50%;bottom:40px}
+.torchfl .fire-glow{position:absolute;left:50%;bottom:-10px}
+.torchfl .frs{position:absolute;bottom:95px;width:6px;height:6px;border-radius:50%;background:#ffd45e;box-shadow:0 0 8px 2px rgba(255,170,60,.85);animation:frise var(--d,3s) linear infinite;opacity:0}
+.torch-ring{width:36px;height:12px;border-radius:5px;background:linear-gradient(90deg,#c9a23a,#f2c14e,#c9a23a);margin:-8px auto 0;position:relative;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.torch-handle{width:24px;height:96px;border-radius:7px 7px 5px 5px;background:linear-gradient(180deg,#8a5a2b,#5a3a1a);margin:0 auto;box-shadow:inset 0 2px 4px rgba(255,255,255,.15),0 4px 10px rgba(0,0,0,.3)}
 .fire-meta{text-align:center;font-size:15px;color:var(--dark);margin:2px 0 10px}
 .fire-meta b{font-size:20px}
 .sparkcloud{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:6px 4px 10px}
@@ -639,11 +646,6 @@ input,textarea{user-select:text;-webkit-user-select:text}
   <div class="breath breath2"></div>
   <div class="ribbon r1"></div>
   <div class="ribbon r2"></div>
-  <div class="spark s1">✦</div>
-  <div class="spark s2">✦</div>
-  <div class="spark s3">✦</div>
-  <div class="spark s4">✦</div>
-  <div class="spark s5">✦</div>
   <div class="bg-word">ПЕРВЫЕ</div>
 </div>
 <div class="wrap">
@@ -659,8 +661,6 @@ input,textarea{user-select:text;-webkit-user-select:text}
 <div class="ngcount" id="ngcount"></div>
 <div class="bdbanner" id="bdbanner" hidden></div>
 <div class="streakbar" id="streakbar"></div>
-<div class="qotd" id="qotd"></div>
-
 <button class="btn btn-ghost" id="sndBtn" title="Звук включить/выключить">🔊</button>
 <div class="snow snow2" aria-hidden="true"><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i></div>
 <div class="h-wave"><svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,42 C240,72 480,2 720,32 C960,62 1200,12 1440,44 L1440,70 L0,70 Z" fill="#fff7ef"/></svg></div>
@@ -670,10 +670,10 @@ input,textarea{user-select:text;-webkit-user-select:text}
 <div class="notifpop" id="notifpop"><h4>🔔 Уведомления</h4><div id="notiflist"></div><button class="btn btn-ghost" style="width:100%;margin-top:4px;font-size:14px" onclick="closeNotif()">Понятно, закрыть</button></div>
 
 <div class="tabs">
-  <button class="tab on" data-page="events">🗓 Мероприятия</button>
-  <button class="tab" data-page="activity">🏆 Активность</button>
+  <button class="tab on" data-page="events">🗓 Дела</button>
+  <button class="tab" data-page="activity">🏆 Баллы</button>
   <button class="tab" data-page="ranks">🏛 Ранги</button>
-  <button class="tab" data-page="chat">💬 Чат</button>
+  <button class="tab" data-page="fire">🔥 Очаг</button>
   <div class="morewrap" id="morewrap">
     <button class="tab" id="moreBtn">☰ Ещё ▾</button>
     <div class="moremenu" id="moremenu">
@@ -682,7 +682,7 @@ input,textarea{user-select:text;-webkit-user-select:text}
       <button class="tab" data-page="howto">📋 Инструкции</button>
       <button class="tab" data-page="contacts">📞 Контакты</button>
       <button class="tab" data-page="ideas">💡 Идеи</button>
-      <button class="tab" data-page="links">🔗 Полезные ссылки</button><button class="tab" data-page="archive">🗄 Архив</button>
+      <button class="tab" data-page="links">🔗 Полезные ссылки</button><button class="tab" data-page="archive">🗄 Архив</button><button class="tab" data-page="chat">💬 Чат</button>
     </div>
   </div>
   <button class="tab adm-tab" data-page="adm" hidden>⚙</button>
@@ -691,7 +691,7 @@ input,textarea{user-select:text;-webkit-user-select:text}
   <button class="bnav" data-page="events"><span class="bic">🗓</span>Дела</button>
   <button class="bnav" data-page="activity"><span class="bic">🏆</span>Баллы</button>
   <button class="bnav" data-page="ranks"><span class="bic">🏛</span>Ранги</button>
-  <button class="bnav" data-page="chat"><span class="bic">💬</span>Чат</button>
+  <button class="bnav" data-page="fire"><span class="bic">🔥</span>Очаг</button>
   <button class="bnav" id="bnMore"><span class="bic">☰</span>Ещё</button>
 </nav>
 <div class="moresheet" id="moresheet"><div class="msheetbox"><h3 style="color:var(--dark);margin:2px 0 8px">☰ Ещё</h3><div id="msheetbtns"></div><button class="msheetclose" id="msheetclose">Закрыть</button></div></div>
@@ -706,7 +706,6 @@ input,textarea{user-select:text;-webkit-user-select:text}
 <div class="nomwrap" id="nomwrap"></div>
 <div class="filters" id="filters">
     <button class="fchip on" onclick="filterCat('all', this)">Всё вместе</button>
-    <button class="fchip" onclick="filterCat('school', this)">🏫 В рамках школы</button>
     <button class="fchip" onclick="filterCat('movement', this)">🚀 Проекты Первых</button>
   </div>
   <div class="dirfilters" id="dirfilters">
@@ -1604,10 +1603,10 @@ function renderFire(){
   var by=fireCount();var names=Object.keys(by).filter(function(n){return by[n]>0});
   var total=0;names.forEach(function(n){total+=by[n]});
   var fp=Math.min(1,total/1800);var fs=.8+fp*.55;
-  var inner='<div class="fire-pit" style="--fs:'+fs.toFixed(2)+';--fp:'+fp.toFixed(2)+'"><div class="fire-glow"></div><div class="fire-logs"><i></i><i></i></div><div class="fire-core"></div><div class="fire-tongue" style="animation-delay:.4s"></div>';
+  var inner='<div class="torchfl" style="--fs:'+fs.toFixed(2)+';--fp:'+fp.toFixed(2)+'"><div class="fire-glow"></div><div class="fire-core"></div><div class="fire-tongue" style="animation-delay:.4s"></div>';
   var sp=Math.min(22,Math.max(6,names.length));
   for(var i=0;i<sp;i++){var dx=(Math.random()*36-18).toFixed(0);var dd=(2.4+Math.random()*2).toFixed(2);var l=(20+Math.random()*55).toFixed(0);var bd=(Math.random()*2.4).toFixed(2);inner+='<span class="frs" style="left:'+l+'%;--dx:'+dx+'px;--d:'+dd+'s;animation-delay:'+bd+'s"></span>';}
-  inner+='</div>';
+  inner+='</div><div class="torch-ring"></div><div class="torch-handle"></div>';
   var st=document.createElement('div');st.className='fire-stage';st.innerHTML=inner;box.appendChild(st);
   var meta=document.createElement('div');meta.className='fire-meta';
   var word=(names.length%10===1&&names.length%100!==11)?'человек':'человека';
@@ -2630,7 +2629,7 @@ function petEaster(){
 }
 try{
   ngDays();setSky();
-  [renderBd,renderNotif,renderStreak,renderQotd,renderGoal,renderNoms,renderCal,renderEvents].forEach(function(f){try{f()}catch(e){}});
+  [renderBd,renderNotif,renderStreak,renderGoal,renderNoms,renderCal,renderEvents].forEach(function(f){try{f()}catch(e){}});
   var pb=document.getElementById('partyBtn');
   if(pb)pb.remove();
   var sb=document.getElementById('sndBtn');
@@ -3013,7 +3012,7 @@ function wheelSpin(){
     spin.disabled=false;
   },3350);
 }
-try{[renderEvents,renderCal,renderActivity,renderBd,renderNotif,renderStreak,renderQotd,renderGoal,renderNoms].forEach(function(f){try{f()}catch(e){}})}catch(e){}
+try{[renderEvents,renderCal,renderActivity,renderBd,renderNotif,renderStreak,renderGoal,renderNoms].forEach(function(f){try{f()}catch(e){}})}catch(e){}
 </script>
 
 </body>
