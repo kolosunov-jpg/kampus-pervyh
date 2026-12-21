@@ -1209,6 +1209,14 @@ var currentEv='';
 function openSignup(ev){
   currentEv=ev;
   document.getElementById('f-ev').value=ev;
+  var rs=document.getElementById('f-role');
+  if(rs){
+    var evObj=REG_EVENTS.concat(getAdminEvents()).filter(function(x){return x.name===ev})[0];
+    var list=(evObj&&evObj.roles&&evObj.roles.length)?evObj.roles:Object.keys(ROLE_LABEL);
+    var html='<option value="">👤 Просто участник</option>';
+    list.forEach(function(r){if(!ROLE_LABEL[r])return;var bn=ROLE_BONUS[r]||0;html+='<option value="'+r+'">'+roleLabel(r)+(bn?' (бонус +'+bn+' ч)':'')+'</option>'});
+    rs.innerHTML=html;
+  }
   document.getElementById('overlay').classList.add('on');
 }
 function closeModal(){document.getElementById('overlay').classList.remove('on');}
@@ -1386,6 +1394,13 @@ function renderRanks(){
 }
 /* ============ форма задач для Алисы (черновик на устройстве) ============ */
 function tfField(k,v){
+ if(k==='roles'){
+  var sel=(v||'').split(',').filter(function(x){return x});
+  var hidden='<input type="hidden" data-f="roles" value="'+(v||'')+'">';
+  var note='<div style="font-size:12px;color:#8a8071;margin-bottom:4px">Отметьте нужные — в записи будут только они. Ничего не отметили — будут все роли.</div>';
+  var checks=Object.keys(ROLE_LABEL).map(function(r){var on=sel.indexOf(r)>=0;return '<label style="display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--dark);margin:2px 10px 2px 0"><input type="checkbox" class="tf-role" value="'+r+'"'+(on?' checked':'')+'>'+roleLabel(r)+(ROLE_BONUS[r]?' (бонус +'+ROLE_BONUS[r]+' ч)':'')+'</label>'}).join('');
+  return hidden+note+checks;
+ }
  if(k==='cat')return '<select data-f="cat"><option value="school"'+(v==='school'?' selected':'')+'>Школьное</option><option value="vol"'+(v==='vol'?' selected':'')+'>Волонтёрское</option><option value="edu"'+(v==='edu'?' selected':'')+'>Учебное</option></select>';
  if(k==='dir')return '<select data-f="dir"><option value="media"'+(v==='media'?' selected':'')+'>Медиа</option><option value="patriot"'+(v==='patriot'?' selected':'')+'>Патриотизм</option><option value="culture"'+(v==='culture'?' selected':'')+'>Культура</option><option value="vol"'+(v==='vol'?' selected':'')+'>Добровольчество</option><option value="edu"'+(v==='edu'?' selected':'')+'>Образование</option><option value="travel"'+(v==='travel'?' selected':'')+'>Путешествие</option></select>';
  if(k==='date')return '<input data-f="date" type="date" value="'+(v||'')+'">';
@@ -1396,12 +1411,13 @@ function tfField(k,v){
 function tfCard(data){
  var box=document.querySelector('#taskform .tfcards');if(!box)return;
  var c=document.createElement('div');c.className='listcard taskcard';
- var lbl={name:'Название',cat:'Тип',date:'Дата',time:'Время (можно пропустить)',place:'Место',who:'Кто может участвовать',hours:'Часы за участие',dir:'Направление',doc:'Документ/ссылка (можно пропустить)',desc:'Описание'};
+ var lbl={name:'Название',cat:'Тип',date:'Дата',time:'Время (можно пропустить)',place:'Место',who:'Кто может участвовать',hours:'Часы за участие',dir:'Направление',roles:'Нужные роли на деле',doc:'Документ/ссылка (можно пропустить)',desc:'Описание'};
  var cols={name:1,desc:1};
- var rows=['name','cat','date','time','place','who','hours','dir','doc','desc'];
+ var rows=['name','cat','date','time','place','who','hours','dir','roles','doc','desc'];
  c.innerHTML='<button class="tfdel" onclick="tfDel(this)" title="Удалить">✕</button><h3 style="color:var(--dark);font-size:16px;margin-bottom:6px">🧭 '+(data&&data.name?esc(data.name):'Новая задача')+'</h3><div class="frow">'+rows.map(function(k){return '<div class="'+(cols[k]?'full':'')+'"><label>'+lbl[k]+'</label>'+tfField(k,data&&data[k])+'</div>'}).join('')+'</div>';
  var ni=c.querySelector('[data-f=name]');ni.addEventListener('input',function(){c.querySelector('h3').textContent='🧭 '+(ni.value.trim()||'Новая задача');tfSave()});
  c.querySelectorAll('[data-f]').forEach(function(x){x.addEventListener('input',tfSave)});
+ c.querySelectorAll('.tf-role').forEach(function(cb){cb.addEventListener('change',function(){var vals=[].slice.call(c.querySelectorAll('.tf-role:checked')).map(function(x){return x.value});c.querySelector('[data-f=roles]').value=vals.join(',');tfSave()})});
  box.appendChild(c);tfSave();
 }
 function tfDel(b){b.closest('.taskcard').remove();tfSave()}
@@ -1411,7 +1427,7 @@ function tfClear(){if(!confirm('Очистить черновик формы? З
 function tfCopy(){
  var a=tfCollect().filter(function(o){return o.name});
  if(!a.length){toast('Заполните хотя бы одну задачу');return}
- var s='Задачи для вшивки в хаб:\n'+a.map(function(o){var dt=o.date?o.date.split('-').reverse().join('.'):'';return '- '+o.name+' | тип: '+(o.cat||'school')+' | дата: '+(dt||'—')+(o.time?' '+o.time:'')+' | место: '+(o.place||'—')+' | кто: '+(o.who||'—')+(o.hours?' | часы: '+o.hours:'')+' | направление: '+(o.dir||'-')+(o.doc?' | документ: '+o.doc:'')+(o.desc?' | описание: '+o.desc:'')}).join('\n');
+ var s='Задачи для вшивки в хаб:\n'+a.map(function(o){var dt=o.date?o.date.split('-').reverse().join('.'):'';return '- '+o.name+' | тип: '+(o.cat||'school')+' | дата: '+(dt||'—')+(o.time?' '+o.time:'')+' | место: '+(o.place||'—')+' | кто: '+(o.who||'—')+(o.hours?' | часы: '+o.hours:'')+' | направление: '+(o.dir||'-')+(o.roles?' | роли: '+o.roles:'')+(o.doc?' | документ: '+o.doc:'')+(o.desc?' | описание: '+o.desc:'')}).join('\n');
  function ok(){sndOk();toast('Скопировано — отправьте Алисе в чат')}
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(ok,function(){tfFallback(s,ok)});else tfFallback(s,ok);
 }
@@ -1434,7 +1450,7 @@ function renderTaskForm(){
  box.appendChild(acts);
 }
 /* ============ версия сборки ============ */
-var APP_VER='4.7';var APP_BUILD='21.12.2026 08:45';
+var APP_VER='4.8';var APP_BUILD='21.12.2026 10:45';
 function renderVer(){var e=document.getElementById('verline');if(!e)return;e.innerHTML='🔖 Версия хаба: <b>'+APP_VER+'</b> · сборка '+APP_BUILD+' · сегодня '+new Date().toLocaleDateString('ru-RU');}
 function dedupeLocalEvents(){
  try{
@@ -1516,6 +1532,7 @@ function renderEvents(){
       var s=document.createElement('span');s.textContent=m[0]+' '+m[1];meta.appendChild(s);
     });
     body.appendChild(meta);
+     if(e.roles&&e.roles.length){var rms=document.createElement('span');rms.textContent='🎯 Нужны: '+e.roles.map(function(r){return roleLabel(r)}).join(', ');meta.appendChild(rms);}
      var en2=embedNames(e.name);if(en2.length){var ecs=document.createElement('span');ecs.textContent='👥 Записались: '+en2.length;meta.appendChild(ecs);}
     var tmr=document.createElement('div');tmr.className='tmr';
     if(e.deadlines&&e.deadlines.length){tmr.dataset.deadlines=e.deadlines.join(',');tmr.dataset.label=e.tmrLabel;}
