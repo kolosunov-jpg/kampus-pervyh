@@ -561,6 +561,16 @@ input,textarea{user-select:text;-webkit-user-select:text}
   .wrap{padding-bottom:118px}
 }
 #rankedit .listcard::after{display:none}
+#taskform .listcard::after{display:none}
+#evoverlay{display:none!important}
+.taskcard{position:relative;border-top:5px solid #d93a2b}
+.taskcard .tfdel{position:absolute;top:10px;right:10px;border:none;background:none;font-size:18px;cursor:pointer;opacity:.55;font-family:inherit}
+.taskcard .frow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.taskcard .frow .full{grid-column:1/-1}
+.taskcard label{font-size:12px;font-weight:700;color:#8a7a68;display:block;margin-bottom:3px}
+.taskcard input,.taskcard select,.taskcard textarea{width:100%;border:1.5px solid #e7dccc;border-radius:12px;padding:8px 10px;font-size:14px;background:#fffdf8;color:#3c2f24;font-family:inherit}
+.taskcard input:focus,.taskcard select:focus,.taskcard textarea:focus{outline:none;border-color:#f2740f;box-shadow:0 0 0 3px rgba(242,116,15,.18)}
+.taskcard textarea{min-height:56px;resize:vertical}
 </style>
 
 
@@ -1033,7 +1043,6 @@ input,textarea{user-select:text;-webkit-user-select:text}
 <div class="page" id="page-adm">
   <h2 class="sec">⚙ Служебная</h2>
   <p class="secdesc">Служебная страница управления задачами и учётом. Доступ после проверки кода.</p>
-  <button class="btn btn-main" id="addeventBtn" hidden onclick="openEvForm()">➕ Добавить задачу</button>
   <div style="margin-top:10px">
     <button class="btn btn-ghost" id="bkBtn" hidden onclick="adminBackup()" style="font-size:14px">⬇ Резервная копия</button>
     <label class="btn btn-ghost" id="bkLbl" hidden style="font-size:14px;cursor:pointer">⬆ Восстановить из копии<input type="file" id="bkfile" accept="application/json" style="display:none" onchange="adminRestore(this)"></label>
@@ -1062,7 +1071,7 @@ input,textarea{user-select:text;-webkit-user-select:text}
   </div>
 <div id="admpinarea" style="margin-top:14px"></div>
   <div id="rankedit" style="margin-top:14px"></div>
-  <div id="admevlist"></div>
+  <div id="taskform" style="margin-top:14px"></div>   <div id="admevlist"></div>
 </div>
 
 </footer>
@@ -1258,7 +1267,7 @@ setInterval(tickTimers,1000);
 
 /* ================= event template ================= */
 var EVENT_DATA=[];
-var REG_RANKS=[{"name": "Акберова Симара", "h": 107, "d": 107, "sc": 0, "m": {"9": 4, "10": 16, "11": 2}}, {"name": "Акатова Злата", "h": 3, "d": 3, "sc": 0, "m": {"9": 0, "10": 3, "11": 0}}, {"name": "Асламазян Ангелина", "h": 4, "d": 4, "sc": 0, "m": {"9": 0, "10": 1, "11": 2, "12": 1}, "de": {"Акция Гвоздика (3.12)": 1.0}}, {"name": "Асланова Амина", "h": 70, "d": 70, "sc": 0, "m": {"9": 3, "10": 23, "11": 16}}, {"name": "Артур Апресян", "h": 0, "d": 0, "sc": 0, "m": {"9": 0, "10": 0, "11": 0}}, {"name": "Анисимова София", "h": 7, "d": 7, "sc": 0, "m": {"9": 0, "10": 6, "11": 1}}, {"name": "Барышева Вика", "h": 34, "d": 34, "sc": 0, "m": {"9": 0, "10": 1, "11": 0}}, {"name": "Белова Адель Римовна", "h": 69, "d": 69, "sc": 0, "m": {"9": 11, "10": 15, "11": 10, "12": 2}, "de": {"Акция Гвоздика (3.12)": 1.0, "История В Кадре (6.12)": 1.0}}, {"name": "Воробьева Юля", "h": 17, "d": 17, "sc": 0, "m": {"9": 6, "10": 11, "11": 0}}, {"name": "Внукова Анастасия", "h": 102, "d": 102, "sc": 0, "m": {"9": 0, "10": 10, "11": 5, "12": 2}, "de": {"Порядок (8.12)": 2.0}}, {"name": "Голованова Виолетта", "h": 27, "d": 27, "sc": 0, "m": {"9": 9, "10": 9, "11": 8, "12": 1}, "de": {"Акция Гвоздика (3.12)": 1.0}}, {"name": "Гончар Антонина", "h": 12, "d": 12, "sc": 0, "m": {"9": 2, "10": 3, "11": 7}}, {"name": "Данилова Анна", "h": 55, "d": 55, "sc": 0, "m": {"9": 3, "10": 11, "11": 12, "12": 2}, "de": {"Порядок (8.12)": 2.0}}, {"name": "Дворецких Диана", "h": 19, "d": 19, "sc": 0, "m": {"9": 10, "10": 9, "11": 0}}, {"name": "Джумагалиев Данияр", "h": 18, "d": 18, "sc": 0, "m": {"9": 11, "10": 6, "11": 1}}, {"name": "Ершова Кира", "h": 53, "d": 53, "sc": 0, "m": {"9": 14, "10": 23, "11": 16}}, {"name": "Жукова Екатерина", "h": 6, "d": 6, "sc": 0, "m": {"9": 0, "10": 4, "11": 2}}, {"name": "Златина Элина", "h": 121, "d": 121, "sc": 0, "m": {"9": 10, "10": 15, "11": 2, "12": 1}, "de": {"Презентация Первых (4.12)": 1.0}}, {"name": "Зейтуллаева Азалия", "h": 10, "d": 10, "sc": 0, "m": {"9": 4, "10": 5, "11": 1}}, {"name": "Зель Василиса", "h": 34, "d": 34, "sc": 0, "m": {"9": 10, "10": 18, "11": 4, "12": 2}, "de": {"Порядок (8.12)": 2.0}}, {"name": "Зоря Александра", "h": 3, "d": 3, "sc": 0, "m": {"9": 2, "10": 1, "11": 0}}, {"name": "Ибргаимова Ася", "h": 91, "d": 91, "sc": 0, "m": {"9": 3, "10": 5, "11": 1}}, {"name": "Калашникова Варвара", "h": 14, "d": 14, "sc": 0, "m": {"9": 0, "10": 11, "11": 1, "12": 2}, "de": {"Акция Гвоздика (3.12)": 1.0, "История В Кадре (6.12)": 1.0}}, {"name": "Каннуникова Василиса", "h": 7, "d": 7, "sc": 0, "m": {"9": 0, "10": 5, "11": 0, "12": 2}, "de": {"Порядок (8.12)": 2.0}}, {"name": "Кайтукаева Амалия", "h": 4, "d": 4, "sc": 0, "m": {"9": 2, "10": 1, "11": 1}}, {"name": "Колесникова Мария", "h": 15, "d": 15, "sc": 0, "m": {"9": 1, "10": 3, "11": 1, "12": 1}, "de": {"Акция Гвоздика (3.12)": 1.0}}, {"name": "Кудряшова Валерия", "h": 51, "d": 51, "sc": 0, "m": {"9": 0, "10": 0, "11": 0}}, {"name": "Купчик Алиса Ивановна", "h": 19, "d": 19, "sc": 0, "m": {"9": 8, "10": 9, "11": 1, "12": 1}, "de": {"История В Кадре (6.12)": 1.0}}, {"name": "Котляр Валерия", "h": 4, "d": 4, "sc": 0, "m": {"9": 0, "10": 4, "11": 0}}, {"name": "Мадрахимова Ясина", "h": 13, "d": 13, "sc": 0, "m": {"9": 0, "10": 10, "11": 1, "12": 2}, "de": {"Порядок (8.12)": 2.0}}, {"name": "Магомедова Айсель", "h": 11, "d": 11, "sc": 0, "m": {"9": 2, "10": 9, "11": 0}}, {"name": "Носкова Виктория", "h": 9, "d": 9, "sc": 0, "m": {"9": 0, "10": 4, "11": 5}}, {"name": "Огурцова Карина", "h": 36, "d": 36, "sc": 0, "m": {"9": 2, "10": 0, "11": 0}}, {"name": "Осипова София", "h": 4, "d": 4, "sc": 0, "m": {"9": 0, "10": 4, "11": 0}}, {"name": "Павленко Маргарита", "h": 11, "d": 11, "sc": 0, "m": {"9": 0, "10": 10, "11": 1}}, {"name": "Пушкарева Мира", "h": 130, "d": 130, "sc": 0, "m": {"9": 17, "10": 11, "11": 6}}, {"name": "Ракосий Александра", "h": 61, "d": 61, "sc": 0, "m": {"9": 5, "10": 0, "11": 0}}, {"name": "Собиржонова Садина", "h": 31, "d": 31, "sc": 0, "m": {"9": 1, "10": 13, "11": 0, "12": 3}, "de": {"История В Кадре (6.12)": 1.0, "Порядок (8.12)": 2.0}}, {"name": "Устимова Арина", "h": 11, "d": 11, "sc": 0, "m": {"9": 0, "10": 4, "11": 5, "12": 2}, "de": {"Порядок (8.12)": 2.0}}, {"name": "Черемовская Алина", "h": 13, "d": 13, "sc": 0, "m": {"9": 1, "10": 9, "11": 1, "12": 2}, "de": {"Порядок (8.12)": 2.0}}, {"name": "Теньсина Соня", "h": 101, "d": 101, "sc": 0, "m": {"9": 15, "10": 11, "11": 0}}, {"name": "Фазлыева Вероника", "h": 6, "d": 6, "sc": 0, "m": {"9": 5, "10": 0, "11": 1}}, {"name": "Хмарин Павел", "h": 140, "d": 140, "sc": 0, "m": {"9": 10, "10": 8, "11": 0}}, {"name": "Шашкина Светлана", "h": 2, "d": 2, "sc": 0, "m": {"9": 2, "10": 0, "11": 0}}, {"name": "Шевелева Виктория", "h": 61, "d": 61, "sc": 0, "m": {"9": 5, "10": 0, "11": 0}}, {"name": "Щаев Родион", "h": 58, "d": 58, "sc": 0, "m": {"9": 3, "10": 4, "11": 3}}, {"name": "Аксенова Валерия", "h": 2, "d": 2, "sc": 0, "m": {"9": 0, "10": 0, "11": 2}}, {"name": "Аксенова Ксения", "h": 2, "d": 2, "sc": 0, "m": {"9": 0, "10": 0, "11": 2}}, {"name": "Болотникова Дианна", "h": 2, "d": 2, "sc": 0, "m": {"9": 0, "10": 0, "11": 2}}, {"name": "Гусарова Вера", "h": 10, "d": 10, "sc": 0, "m": {"9": 0, "10": 4, "11": 5, "12": 1}, "de": {"История В Кадре (6.12)": 1.0}}, {"name": "Коневская Флорентина", "h": 4, "d": 4, "sc": 0, "m": {"9": 0, "10": 0, "11": 4}}, {"name": "Костюкова Анатасия", "h": 9, "d": 9, "sc": 0, "m": {"9": 0, "10": 0, "11": 7, "12": 2}, "de": {"Порядок (8.12)": 2.0}}, {"name": "Тадевосян Гор", "h": 5, "d": 5, "sc": 0, "m": {"9": 0, "10": 0, "11": 3, "12": 2}, "de": {"Порядок (8.12)": 2.0}}, {"name": "Морозов Богдан Дмитриевич", "h": 0, "d": 0, "sc": 0, "m": {"9": 0, "10": 0, "11": 0}}];
+var REG_RANKS=[{"name": "Акберова Симара", "h": 107, "d": 107, "sc": 0, "m": {"9": 4, "10": 16, "11": 2}}, {"name": "Акатова Злата", "h": 3, "d": 3, "sc": 0, "m": {"10": 3}}, {"name": "Асламазян Ангелина", "h": 4, "d": 4, "sc": 0, "m": {"10": 1, "11": 2, "12": 1}, "de": {"Акция Гвоздика (3.12)": 1}}, {"name": "Асланова Амина", "h": 70, "d": 70, "sc": 0, "m": {"9": 3, "10": 23, "11": 16}}, {"name": "Анисимова София", "h": 7, "d": 7, "sc": 0, "m": {"10": 6, "11": 1}}, {"name": "Барышева Вика", "h": 34, "d": 34, "sc": 0, "m": {"10": 1}}, {"name": "Белова Адель Римовна", "h": 69, "d": 69, "sc": 0, "m": {"9": 11, "10": 15, "11": 10, "12": 2}, "de": {"Акция Гвоздика (3.12)": 1, "История В Кадре (6.12)": 1}}, {"name": "Воробьева Юля", "h": 17, "d": 17, "sc": 0, "m": {"9": 6, "10": 11}}, {"name": "Внукова Анастасия", "h": 102, "d": 102, "sc": 0, "m": {"10": 10, "11": 5, "12": 2}, "de": {"Порядок (8.12)": 2}}, {"name": "Голованова Виолетта", "h": 27, "d": 27, "sc": 0, "m": {"9": 9, "10": 9, "11": 8, "12": 1}, "de": {"Акция Гвоздика (3.12)": 1}}, {"name": "Гончар Антонина", "h": 12, "d": 12, "sc": 0, "m": {"9": 2, "10": 3, "11": 7}}, {"name": "Данилова Анна", "h": 55, "d": 55, "sc": 0, "m": {"9": 3, "10": 11, "11": 12, "12": 2}, "de": {"Порядок (8.12)": 2}}, {"name": "Дворецких Диана", "h": 19, "d": 19, "sc": 0, "m": {"9": 10, "10": 9}}, {"name": "Джумагалиев Данияр", "h": 18, "d": 18, "sc": 0, "m": {"9": 11, "10": 6, "11": 1}}, {"name": "Ершова Кира", "h": 53, "d": 53, "sc": 0, "m": {"9": 14, "10": 23, "11": 16}}, {"name": "Жукова Екатерина", "h": 6, "d": 6, "sc": 0, "m": {"10": 4, "11": 2}}, {"name": "Златина Элина", "h": 121, "d": 121, "sc": 0, "m": {"9": 10, "10": 15, "11": 2, "12": 1}, "de": {"Презентация Первых (4.12)": 1}}, {"name": "Зейтуллаева Азалия", "h": 10, "d": 10, "sc": 0, "m": {"9": 4, "10": 5, "11": 1}}, {"name": "Зель Василиса", "h": 34, "d": 34, "sc": 0, "m": {"9": 10, "10": 18, "11": 4, "12": 2}, "de": {"Порядок (8.12)": 2}}, {"name": "Зоря Александра", "h": 3, "d": 3, "sc": 0, "m": {"9": 2, "10": 1}}, {"name": "Ибргаимова Ася", "h": 91, "d": 91, "sc": 0, "m": {"9": 3, "10": 5, "11": 1}}, {"name": "Калашникова Варвара", "h": 14, "d": 14, "sc": 0, "m": {"10": 11, "11": 1, "12": 2}, "de": {"Акция Гвоздика (3.12)": 1, "История В Кадре (6.12)": 1}}, {"name": "Каннуникова Василиса", "h": 7, "d": 7, "sc": 0, "m": {"10": 5, "12": 2}, "de": {"Порядок (8.12)": 2}}, {"name": "Кайтукаева Амалия", "h": 4, "d": 4, "sc": 0, "m": {"9": 2, "10": 1, "11": 1}}, {"name": "Колесникова Мария", "h": 15, "d": 15, "sc": 0, "m": {"9": 1, "10": 3, "11": 1, "12": 1}, "de": {"Акция Гвоздика (3.12)": 1}}, {"name": "Кудряшова Валерия", "h": 51, "d": 51, "sc": 0, "m": {}}, {"name": "Купчик Алиса Ивановна", "h": 19, "d": 19, "sc": 0, "m": {"9": 8, "10": 9, "11": 1, "12": 1}, "de": {"История В Кадре (6.12)": 1}}, {"name": "Котляр Валерия", "h": 4, "d": 4, "sc": 0, "m": {"10": 4}}, {"name": "Мадрахимова Ясина", "h": 13, "d": 13, "sc": 0, "m": {"10": 10, "11": 1, "12": 2}, "de": {"Порядок (8.12)": 2}}, {"name": "Магомедова Айсель", "h": 11, "d": 11, "sc": 0, "m": {"9": 2, "10": 9}}, {"name": "Носкова Виктория", "h": 9, "d": 9, "sc": 0, "m": {"10": 4, "11": 5}}, {"name": "Огурцова Карина", "h": 36, "d": 36, "sc": 0, "m": {"9": 2}}, {"name": "Осипова София", "h": 4, "d": 4, "sc": 0, "m": {"10": 4}}, {"name": "Павленко Маргарита", "h": 11, "d": 11, "sc": 0, "m": {"10": 10, "11": 1}}, {"name": "Пушкарева Мира", "h": 130, "d": 130, "sc": 0, "m": {"9": 17, "10": 11, "11": 6}}, {"name": "Ракосий Александра", "h": 61, "d": 61, "sc": 0, "m": {"9": 5}}, {"name": "Собиржонова Садина", "h": 31, "d": 31, "sc": 0, "m": {"9": 1, "10": 13, "12": 3}, "de": {"История В Кадре (6.12)": 1, "Порядок (8.12)": 2}}, {"name": "Устимова Арина", "h": 11, "d": 11, "sc": 0, "m": {"10": 4, "11": 5, "12": 2}, "de": {"Порядок (8.12)": 2}}, {"name": "Черемовская Алина", "h": 13, "d": 13, "sc": 0, "m": {"9": 1, "10": 9, "11": 1, "12": 2}, "de": {"Порядок (8.12)": 2}}, {"name": "Теньсина Соня", "h": 101, "d": 101, "sc": 0, "m": {"9": 15, "10": 11}}, {"name": "Фазлыева Вероника", "h": 6, "d": 6, "sc": 0, "m": {"9": 5, "11": 1}}, {"name": "Хмарин Павел", "h": 140, "d": 140, "sc": 0, "m": {"9": 10, "10": 8}}, {"name": "Шашкина Светлана", "h": 2, "d": 2, "sc": 0, "m": {"9": 2}}, {"name": "Шевелева Виктория", "h": 61, "d": 61, "sc": 0, "m": {"9": 5}}, {"name": "Щаев Родион", "h": 58, "d": 58, "sc": 0, "m": {"9": 3, "10": 4, "11": 3}}, {"name": "Аксенова Валерия", "h": 2, "d": 2, "sc": 0, "m": {"11": 2}}, {"name": "Аксенова Ксения", "h": 2, "d": 2, "sc": 0, "m": {"11": 2}}, {"name": "Болотникова Дианна", "h": 2, "d": 2, "sc": 0, "m": {"11": 2}}, {"name": "Гусарова Вера", "h": 10, "d": 10, "sc": 0, "m": {"10": 4, "11": 5, "12": 1}, "de": {"История В Кадре (6.12)": 1}}, {"name": "Коневская Флорентина", "h": 4, "d": 4, "sc": 0, "m": {"11": 4}}, {"name": "Костюкова Анатасия", "h": 9, "d": 9, "sc": 0, "m": {"11": 7, "12": 2}, "de": {"Порядок (8.12)": 2}}, {"name": "Тадевосян Гор", "h": 5, "d": 5, "sc": 0, "m": {"11": 3, "12": 2}, "de": {"Порядок (8.12)": 2}}, {"name": "Морозов Богдан", "h": 0, "d": 0, "sc": 0, "m": {}, "de": {}}];
 var REG_EVENTS=[
 {emoji:'📹',name:'История в кадре',cat:'school',dir:'media',tag:'Рубрика',dates:'20.12.2026',place:'Уточняется',who:'Все желающие',take:'—',resp:'Куратор первичного отделения',hours:'school',hcount:null,desc:'Озвучка для нашей постоянной рубрики',deadlines:['2026-12-20T23:59:59'],tmrNote:'🗓 Время уточняется — смотрите в MAX-чате и ВК школы',iso:'2026-12-20',links:[]},
 {emoji:'🐕',name:'Лапа дружбы',cat:'school',dir:'vol',tag:'Выезд',dates:'27.12.2026',place:'Приют для собак «Хвостик»',who:'Все желающие',take:'—',resp:'Куратор первичного отделения',hours:'school',hcount:null,desc:'Мы посещаем с гуманитарной миссией приют для собак «Хвостик». Так мы гуляем с питомцами, приносим необходимое и так же учимся быть добрыми.',deadlines:['2026-12-27T23:59:59'],tmrNote:'🗓 Время уточняется — смотрите в MAX-чате и ВК школы',iso:'2026-12-27',links:[]}
@@ -1331,6 +1340,63 @@ function renderRanks(){
     });
     box.appendChild(card);
   });
+}
+/* ============ форма задач для Алисы (черновик на устройстве) ============ */
+function tfField(k,v){
+ if(k==='cat')return '<select data-f="cat"><option value="school"'+(v==='school'?' selected':'')+'>Школьное</option><option value="vol"'+(v==='vol'?' selected':'')+'>Волонтёрское</option><option value="edu"'+(v==='edu'?' selected':'')+'>Учебное</option></select>';
+ if(k==='dir')return '<select data-f="dir"><option value="media"'+(v==='media'?' selected':'')+'>Медиа</option><option value="patriot"'+(v==='patriot'?' selected':'')+'>Патриотизм</option><option value="culture"'+(v==='culture'?' selected':'')+'>Культура</option><option value="vol"'+(v==='vol'?' selected':'')+'>Добровольчество</option><option value="edu"'+(v==='edu'?' selected':'')+'>Образование</option><option value="travel"'+(v==='travel'?' selected':'')+'>Путешествие</option></select>';
+ if(k==='date')return '<input data-f="date" type="date" value="'+(v||'')+'">';
+ if(k==='desc')return '<textarea data-f="desc" placeholder="1–2 предложения, что это за дело">'+(v||'')+'</textarea>';
+ var ph={name:'Например: Субботник у школы',time:'18:00',place:'Актовый зал',who:'Все желающие',hours:'1',doc:'ссылка или пусто'};
+ return '<input data-f="'+k+'" value="'+String(v||'').replace(/"/g,'&quot;')+'" placeholder="'+(ph[k]||'')+'">';
+}
+function tfCard(data){
+ var box=document.querySelector('#taskform .tfcards');if(!box)return;
+ var c=document.createElement('div');c.className='listcard taskcard';
+ var lbl={name:'Название',cat:'Тип',date:'Дата',time:'Время (можно пропустить)',place:'Место',who:'Кто может участвовать',hours:'Часы за участие',dir:'Направление',doc:'Документ/ссылка (можно пропустить)',desc:'Описание'};
+ var cols={name:1,desc:1};
+ var rows=['name','cat','date','time','place','who','hours','dir','doc','desc'];
+ c.innerHTML='<button class="tfdel" onclick="tfDel(this)" title="Удалить">✕</button><h3 style="color:var(--dark);font-size:16px;margin-bottom:6px">🧭 '+(data&&data.name?esc(data.name):'Новая задача')+'</h3><div class="frow">'+rows.map(function(k){return '<div class="'+(cols[k]?'full':'')+'"><label>'+lbl[k]+'</label>'+tfField(k,data&&data[k])+'</div>'}).join('')+'</div>';
+ var ni=c.querySelector('[data-f=name]');ni.addEventListener('input',function(){c.querySelector('h3').textContent='🧭 '+(ni.value.trim()||'Новая задача');tfSave()});
+ c.querySelectorAll('[data-f]').forEach(function(x){x.addEventListener('input',tfSave)});
+ box.appendChild(c);tfSave();
+}
+function tfDel(b){b.closest('.taskcard').remove();tfSave()}
+function tfCollect(){var a=[];document.querySelectorAll('#taskform .taskcard').forEach(function(c){var o={};c.querySelectorAll('[data-f]').forEach(function(x){o[x.dataset.f]=x.value.trim()});a.push(o)});return a}
+function tfSave(){try{localStorage.setItem('pervye_tf_draft',JSON.stringify(tfCollect()))}catch(e){}}
+function tfClear(){if(!confirm('Очистить черновик формы? Задачи в хабе не изменятся.'))return;try{localStorage.removeItem('pervye_tf_draft')}catch(e){}renderTaskForm();sndOk();toast('Черновик очищен')}
+function tfCopy(){
+ var a=tfCollect().filter(function(o){return o.name});
+ if(!a.length){toast('Заполните хотя бы одну задачу');return}
+ var s='Задачи для вшивки в хаб:\n'+a.map(function(o){var dt=o.date?o.date.split('-').reverse().join('.'):'';return '- '+o.name+' | тип: '+(o.cat||'school')+' | дата: '+(dt||'—')+(o.time?' '+o.time:'')+' | место: '+(o.place||'—')+' | кто: '+(o.who||'—')+(o.hours?' | часы: '+o.hours:'')+' | направление: '+(o.dir||'-')+(o.doc?' | документ: '+o.doc:'')+(o.desc?' | описание: '+o.desc:'')}).join('\n');
+ function ok(){sndOk();toast('Скопировано — отправьте Алисе в чат')}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(ok,function(){tfFallback(s,ok)});else tfFallback(s,ok);
+}
+function tfFallback(s,ok){var ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){toast('Скопируйте вручную: выделите и Ctrl+C')}document.body.removeChild(ta)}
+function renderTaskForm(){
+ var box=document.getElementById('taskform');if(!box)return;
+ if(!isAdmin()){box.innerHTML='';return}
+ box.innerHTML='';
+ var head=document.createElement('div');head.className='listcard';
+ head.innerHTML='<h3 style="color:var(--dark);font-size:16px;margin-bottom:4px">📝 Задачи — форма для Алисы</h3><div style="font-size:13px;color:#8a8071">Заполните карточки и нажмите «Скопировать» — пришлите текст Алисе, она вшьёт задачи в файл, и их увидят все устройства. Пока не вшито — задачи видны только здесь.</div>';
+ box.appendChild(head);
+ var cards=document.createElement('div');cards.className='tfcards';box.appendChild(cards);
+ var d=[];try{d=JSON.parse(localStorage.getItem('pervye_tf_draft')||'[]')}catch(e){}
+ if(d.length)d.forEach(function(x){tfCard(x)});else tfCard(null);
+ var acts=document.createElement('div');acts.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:10px';
+ function mk(txt,fn,main){var b=document.createElement('button');b.className='btn '+(main?'btn-main':'btn-ghost');b.style.cssText='font-size:14px';b.textContent=txt;b.addEventListener('click',fn);return b}
+ acts.appendChild(mk('➕ Ещё задача',function(){tfCard(null)},false));
+ acts.appendChild(mk('📋 Скопировать для Алисы',tfCopy,true));
+ acts.appendChild(mk('🧹 Очистить черновик',tfClear,false));
+ box.appendChild(acts);
+}
+function dedupeLocalEvents(){
+ try{
+  var emb=REG_EVENTS.map(function(e){return e.name});
+  var loc=getAdminEvents();
+  var keep=loc.filter(function(e){return emb.indexOf(e.name)<0});
+  if(keep.length!==loc.length){saveAdminEvents(keep);rebuildByDay();renderCal();renderEvents();}
+ }catch(e){}
 }
 function renderRankEditor(){
   var box=document.getElementById('rankedit');if(!box)return;
@@ -1574,7 +1640,7 @@ function renderAdm(){
   var bk=document.getElementById('bkBtn'),bl=document.getElementById('bkLbl');
   if(bk)bk.hidden=!isAdmin();if(bl)bl.hidden=!isAdmin();
   var list=document.getElementById('admevlist');
-  renderRankEditor();
+  renderRankEditor();renderTaskForm();dedupeLocalEvents();
   if(!box)return;box.innerHTML='';if(list)list.innerHTML='';
   if(!isAdmin()){
     if(btn)btn.hidden=true;
@@ -1604,7 +1670,7 @@ row.appendChild(ex);var rv=document.createElement('button');rv.className='btn bt
     var allr=getSignups();var cN=allr.filter(function(s){return getConf()[confKey(s.ev,s.name)]}).length;
     stEl.textContent=allr.length?('Записей: '+allr.length+' · подтверждено: '+cN+' · ждут подтверждения: '+(allr.length-cN)+' — кнопки «✔ Подтвердить» на вкладке «Списки»'):'Записей пока нет — они появятся, когда ребята запишутся.';
     box.appendChild(stEl);
-    var evs=getAdminEvents();
+    var evs=[];
     if(evs.length){
       var hd=document.createElement('h3');hd.style.cssText='color:var(--dark);font-size:15px;margin:16px 0 4px';hd.textContent='Мои задачи ('+evs.length+')';
       list.appendChild(hd);
