@@ -14,7 +14,7 @@ jobs:
 
       - name: Скачать хаб с Яндекс Диска
         run: |
-          KEY=$(python3 -c "import urllib.parse;print(urllib.parse.quote('whnxw/xBcUf4uZRe+QZ45I2dfud8ODzX5ZgccG/500eeyWhV4M6Wtt0Wo6MxSAusq/J6bpmRyOJonT3VoXnDag==', safe=''))")
+          KEY=$(python3 -c "import urllib.parse;print(urllib.parse.quote(fWhmke+wZDbpEm8UoJYH9eacH5+oum24nHvbmp3AcptigDQG6vQdDgGK/YUavrtXq/J6bpmRyOJonT3VoXnDag==)
           HREF=$(curl -s "https://cloud-api.yandex.net/v1/disk/public/resources/download?public_key=$KEY" | python3 -c "import sys,json;print(json.load(sys.stdin)['href'])")
           curl -L "$HREF" -o index.html
           echo "Размер: $(wc -c < index.html) байт"
