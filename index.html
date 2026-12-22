@@ -10,6 +10,7 @@
   --red:#f0503c; --red2:#e03a26; --orange:#ff8a3d; --dark:#232a44; --navy:#1d2540;
   --cream:#fff7ef; --card:#ffffff; --gold:#ffc23e; --text:#2c2c35; --muted:#8a8577;
   --green:#3aa76d;
+  --snow:1;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Segoe UI',Verdana,Arial,sans-serif;background:linear-gradient(160deg,#fff6ec 0%,#ffeaf4 32%,#ecf0ff 68%,#fff4e4 100%) fixed;color:var(--text);min-height:100vh}
@@ -740,6 +741,18 @@ input,textarea{user-select:text;-webkit-user-select:text}
 .sparkchip.big{font-size:14px;padding:7px 13px;background:linear-gradient(90deg,rgba(255,190,70,.65),rgba(255,120,40,.5))}
 .sparkchip b{font-size:13px}
 .sparkchip.big b{font-size:15px}
+/* ===== НОВОГОДНЯЯ ВИТРИНА + БИЛЕТ (Дела) ===== */
+#evlist .ev{border-color:rgba(255,255,255,.8);box-shadow:0 6px 18px rgba(130,170,225,.16)}
+#evlist .ev::after{content:'';position:absolute;left:0;right:0;top:0;height:8px;
+  background:linear-gradient(-45deg,transparent 8px,#eef7ff 0),linear-gradient(45deg,transparent 8px,#eef7ff 0);
+  background-position:left top;background-repeat:repeat-x;background-size:16px 16px;
+  opacity:var(--snow);pointer-events:none}
+#evlist .ev:hover{box-shadow:0 14px 30px rgba(120,170,230,.24)}
+.bdate{display:inline-flex;align-items:center;gap:7px;font-size:16.5px;font-weight:800;color:#2b5f8a;
+  background:linear-gradient(90deg,#f0f9ff,#dcedff);border:1.5px dashed #8fc2e8;border-radius:10px;
+  padding:6px 14px;margin:8px 0 8px;box-shadow:0 2px 8px rgba(140,190,240,.28);letter-spacing:.3px}
+.bdate .bd-ico{font-size:18px}
+#evlist .ev.expired::after{opacity:calc(var(--snow)*.4)}
 </style>
 
 
@@ -1708,7 +1721,7 @@ function admFixRender(box){
   box.appendChild(card);
 }
 /* ============ версия сборки ============ */
-var APP_VER='4.16';var APP_BUILD='22.12.2026 09:22';
+var APP_VER='4.16';var APP_BUILD='22.12.2026 10:16';
 function renderVer(){var e=document.getElementById('verline');if(!e)return;e.innerHTML='🔖 Версия хаба: <b>'+APP_VER+'</b> · сборка '+APP_BUILD+' · сегодня '+new Date().toLocaleDateString('ru-RU');}
 function fireCount(){
   var conf=getConf(),arr=getSignups();var by={};
@@ -1958,8 +1971,9 @@ function renderEvents(){
     body.appendChild(tag);if(expd){var eb=document.createElement('div');eb.className='expbadge';eb.textContent='⌛ Срок вышел';body.appendChild(eb);}
     if(e.dir&&DIR_MAP[e.dir]){var dc=document.createElement('span');dc.className='dirchip';dc.textContent=DIR_MAP[e.dir];body.appendChild(dc);
       if(getMyDirs().indexOf(e.dir)>=0){var mc=document.createElement('span');mc.className='dirchip';mc.style.cssText='background:#ffe6b3;color:#7a4b00;border-color:#f2c14e';mc.textContent='❤️ твоё направление';body.appendChild(mc)}}body.appendChild(h);
+    var bd=document.createElement('div');bd.className='bdate';bd.innerHTML='<span class="bd-ico">🎟</span>'+esc(e.dates);body.appendChild(bd);
     var meta=document.createElement('div');meta.className='meta-line';
-    [['📅',e.dates],['📍',e.place],['👥',e.who]].forEach(function(m){
+    [['📍',e.place],['👥',e.who]].forEach(function(m){
       var s=document.createElement('span');s.textContent=m[0]+' '+m[1];meta.appendChild(s);
     });
     body.appendChild(meta);
