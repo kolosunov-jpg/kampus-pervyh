@@ -791,6 +791,19 @@ input,textarea{user-select:text;-webkit-user-select:text}
 .h-school{font-size:12.5px;font-weight:700;letter-spacing:.5px;opacity:.96;margin:10px 0 0;position:relative;z-index:2}
 .h-school::before,.h-school::after{content:'✦';margin:0 9px;opacity:.7;color:#ffd98f}
 
+/* ===== ТАБЕЛЬ — объём + красные оттенки; «Баллы» без кружков-инициалов ===== */
+#actbox .rk-ava{display:none!important}
+.rk-sheet{border:2px solid #d84a4a;box-shadow:0 16px 38px rgba(140,30,20,.16), inset 0 0 0 5px #fdf6e7, inset 0 0 0 6px #c9a227, inset 0 1px 0 rgba(255,255,255,.85)}
+.rk-title{color:#8a1620;text-shadow:0 1px 0 rgba(255,248,225,.9), 0 3px 8px rgba(138,22,32,.20)}
+.rk-cap{color:#a3271f}
+.rk-orn{color:#c9573f}
+.rk-medal{color:#fff;background:radial-gradient(circle at 32% 28%,#ff9d86,#d84a4a 58%,#a01828);box-shadow:0 3px 7px rgba(160,24,40,.4), inset 0 0 0 2px rgba(255,235,215,.85), inset 0 0 0 4px rgba(242,193,78,.75);text-shadow:0 1px 2px rgba(90,10,20,.4)}
+.rk-card{border:1px solid rgba(216,74,74,.30);box-shadow:inset 0 0 0 3px rgba(255,252,245,.9), inset 0 0 0 4px rgba(184,147,63,.35), 0 3px 10px rgba(150,60,40,.09)}
+.rk-class{border-bottom-color:rgba(216,74,74,.45)}
+.rk-cname{color:#8a1620}
+.rk-foot{color:#9a4a3a;border-top-color:rgba(216,74,74,.4)}
+.rk-sig{color:#8a1620}
+
 /* ===== Плашка-паспорт дела + мобильная календарная крупность ===== */
 .ei-head{display:flex;gap:14px;align-items:flex-start}
 .ei-em{font-size:40px;line-height:1}
@@ -1841,7 +1854,7 @@ function admFixRender(box){
   box.appendChild(card);
 }
 /* ============ версия сборки ============ */
-var APP_VER='4.17';var APP_BUILD='22.12.2026 22:10 — «Баллы» светлая красно-белая в стиле сайта';
+var APP_VER='4.17';var APP_BUILD='22.12.2026 22:15 — «Баллы» без аватарок + Табель: объём и красные оттенки';
 function renderVer(){var e=document.getElementById('verline');if(!e)return;e.innerHTML='🔖 Версия хаба: <b>'+APP_VER+'</b> · сборка '+APP_BUILD+' · сегодня '+new Date().toLocaleDateString('ru-RU');}
 function fireCount(){
   var conf=getConf(),arr=getSignups();var by={};
