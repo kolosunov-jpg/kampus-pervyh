@@ -321,6 +321,7 @@ h2.sec::before{content:'';width:10px;height:26px;border-radius:6px;flex-shrink:0
 .cal-legend .l-rf i{background:#c9b9a2}
 .cal-count{margin-left:auto;color:#9a8f7f}
 .de-meta{font-size:12.5px;color:#6b6357;margin-top:3px;line-height:1.4}
+.de-desc{font-size:13px;color:#6b5a48;line-height:1.45;margin-top:4px}
 .de-roles{font-size:12px;color:#8a8071;margin-top:2px}
 .de-cnt{font-size:12px;font-weight:800;color:#2f6b3f;margin-top:2px}
 .cal-cell{background:#fff;border-radius:12px;min-height:62px;padding:6px 8px;font-size:14px;font-weight:600;color:#5d564b;
@@ -807,29 +808,17 @@ input,textarea{user-select:text;-webkit-user-select:text}
 
 <!-- ============ МЕРОПРИЯТИЯ ============ -->
 <div class="page on" id="page-events">
-  <div class="segtabs"><button class="seg on" id="sege" onclick="showEventsSeg(0)">🗂 Проекты</button><button class="seg" id="segcal" onclick="showEventsSeg(1)">🗓 Календарь</button></div>
-  <div id="evwrap">
-  <h2 class="sec">Выбирай дело по душе</h2>
-<div class="goalbanner" id="goalbanner" hidden></div>
-<div class="links" id="bdbox" style="margin-top:14px"></div>
-<div class="filters" id="filters">
-    <button class="fchip" onclick="filterCat('movement', this)">🚀 Проекты Первых</button>
-  </div>
-  <div class="dirfilters" id="dirfilters">
-    <button class="fchip on" onclick="filterDir('', this)">Все направления</button>
-    <button class="fchip" onclick="filterDir('media', this)">📹 Медиа</button>
-    <button class="fchip" onclick="filterDir('patriot', this)">🎖 Патриотизм</button>
-    <button class="fchip" onclick="filterDir('culture', this)">🎭 Культура</button>
-    <button class="fchip" onclick="filterDir('edu', this)">📚 Образование</button>
-    <button class="fchip" onclick="filterDir('vol', this)">❤️ Добровольчество</button>
-  </div>
-
-  <div id="evlist"></div>
-  <div class="empty-note" id="evempty" hidden>🗓 Задач пока нет — как только куратор добавит мероприятия по шаблону, они появятся здесь.</div>
-  </div>
-  <div id="calwrap" hidden>
-    <h2 class="sec">🗓 Календарь задач</h2>
-    <p class="secdesc">Кликай на дни с точками — откроются события дня, каждое кликабельно и открывает запись.</p>
+  <div id="calwrap">
+    <h2 class="sec">🗓 Календарь дел</h2>
+    <p class="secdesc">Выбирай направление — календарь покажет только его. Нажимай на день — откроются дела этого дня: время, место, кто нужен и что взять.</p>
+    <div class="dirfilters" id="dirfilters">
+      <button class="fchip on" onclick="filterDir('', this)">Все направления</button>
+      <button class="fchip" onclick="filterDir('media', this)">📹 Медиа</button>
+      <button class="fchip" onclick="filterDir('patriot', this)">🎖 Патриотизм</button>
+      <button class="fchip" onclick="filterDir('culture', this)">🎭 Культура</button>
+      <button class="fchip" onclick="filterDir('edu', this)">📚 Образование</button>
+      <button class="fchip" onclick="filterDir('vol', this)">❤️ Добровольчество</button>
+    </div>
     <div class="cal-head">
       <button class="cal-nav" onclick="shiftMonth(-1)">‹</button>
       <div class="cal-title" id="calTitle">Декабрь 2026</div>
@@ -840,6 +829,17 @@ input,textarea{user-select:text;-webkit-user-select:text}
     <div class="cal-grid" id="calGrid"></div>
     <div class="cal-legend"><span class="l-mv"><i></i>Проекты Первых</span><span class="l-sc"><i></i>Школьные дела</span><span class="l-rf"><i></i>Будни без записей</span><span class="cal-count" id="calCount"></span></div>
     <div class="day-events" id="dayevents" hidden></div>
+  </div>
+  <div id="evwrap">
+  <h2 class="sec">🗂 Все дела</h2>
+<div class="goalbanner" id="goalbanner" hidden></div>
+<div class="links" id="bdbox" style="margin-top:14px"></div>
+<div class="filters" id="filters">
+    <button class="fchip" onclick="filterCat('movement', this)">🚀 Проекты Первых</button>
+  </div>
+
+  <div id="evlist"></div>
+  <div class="empty-note" id="evempty" hidden>🗓 Задач пока нет — как только куратор добавит мероприятия по шаблону, они появятся здесь.</div>
   </div>
 
   <div id="goodhint" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:14px 16px;margin:14px 0">
@@ -1529,7 +1529,8 @@ var REG_EVENTS=[
    deadlines:['2027-01-18T23:59:59',...] — список ISO-дат для таймера | null + tmrNote — подпись без отсчёта,
    links:[{u:'...',t:'...'}] — только пользовательские ссылки */
 var DIR_MAP={media:'📹 Медиа',patriot:'🎖 Патриотизм',culture:'🎭 Культура',edu:'📚 Образование',vol:'❤️ Добровольчество'};
-var dirFilter='';
+var dirFilter='';var dayOpen=null;
+function calVisible(l){if(!dirFilter)return l||[];return (l||[]).filter(function(e){var s=findCalEv(e.ev);return s&&s.dir===dirFilter})}
 var MY_DIR_KEY='pervye_mydirs';
 function getMyDirs(){try{return JSON.parse(localStorage.getItem(MY_DIR_KEY))||[]}catch(e){return[]}}
 function saveMyDirs(a){localStorage.setItem(MY_DIR_KEY,JSON.stringify(a))}
@@ -1710,7 +1711,7 @@ function admFixRender(box){
   box.appendChild(card);
 }
 /* ============ версия сборки ============ */
-var APP_VER='4.17';var APP_BUILD='22.12.2026 19:25 — календарь + Табель + костёр с красным и шкалой до следующего ранга';
+var APP_VER='4.17';var APP_BUILD='22.12.2026 21:30 — «Дела»: календарь с направлениями и подробными карточками дня';
 function renderVer(){var e=document.getElementById('verline');if(!e)return;e.innerHTML='🔖 Версия хаба: <b>'+APP_VER+'</b> · сборка '+APP_BUILD+' · сегодня '+new Date().toLocaleDateString('ru-RU');}
 function fireCount(){
   var conf=getConf(),arr=getSignups();var by={};
@@ -1936,7 +1937,7 @@ function renderRankEditor(){
 }
 function filterDir(k,btn){dirFilter=k;try{sndClick()}catch(e){}
   var box=document.querySelectorAll('#dirfilters .fchip');box.forEach(function(b){b.classList.remove('on')});if(btn)btn.classList.add('on');
-  renderEvents();
+  renderEvents();renderCal();if(dayOpen)selectDay(dayOpen);
 }
 function renderEvents(){
   var box=document.getElementById('evlist');
@@ -2582,7 +2583,7 @@ rebuildByDay();
 function findCalEv(nm){var all=REG_EVENTS.concat(getAdminEvents());for(var i=0;i<all.length;i++)if(all[i].name===nm)return all[i];return null}
 
 function renderCal(){
-  var mcnt=0;Object.keys(byDay).forEach(function(k){if(k.indexOf(calY+'-'+calPad(calM+1))===0)mcnt+=byDay[k].length});
+  var mcnt=0;Object.keys(byDay).forEach(function(k){if(k.indexOf(calY+'-'+calPad(calM+1))===0)mcnt+=calVisible(byDay[k]).length});
   document.getElementById('calTitle').textContent=MON[calM]+' '+calY;
   var cc=document.getElementById('calCount');if(cc)cc.textContent=mcnt?('дел в месяце: '+mcnt):'';
   var grid=document.getElementById('calGrid');grid.innerHTML='';
@@ -2593,11 +2594,11 @@ function renderCal(){
     var k2=calKey(calY,calM,d);
     var c=document.createElement('div');
     c.dataset.key=k2;
-    var list=byDay[k2];
+    var list=calVisible(byDay[k2]);
     var dow=(shift+d-1)%7;
-    c.className='cal-cell'+(list?' has':'')+(k2===tk?' today':'')+(dow>=5?' wknd':'');
+    c.className='cal-cell'+(list&&list.length?' has':'')+(k2===tk?' today':'')+(dow>=5?' wknd':'');
     c.textContent=d;
-    if(list){
+    if(list&&list.length){
       list.slice(0,2).forEach(function(e){
         var s=document.createElement('div');s.className='cev '+(e.cat==='school'?'sc':'mv');
         var src=findCalEv(e.ev);s.textContent=(src&&src.emoji?src.emoji+' ':'')+e.ev;
@@ -2616,16 +2617,17 @@ function selectDay(k2){
   if(prev)prev.classList.remove('sel');
   var cell=document.querySelector('.cal-cell[data-key="'+k2+'"]');
   if(cell)cell.classList.add('sel');
+  dayOpen=k2;
   var p=k2.split('-'),dt=new Date(+p[0],+p[1]-1,+p[2]);
   var title='📅 '+(+p[2])+' '+MON_G[+p[1]-1]+' '+p[0]+', '+WD[dt.getDay()];
-  var list=byDay[k2]||[];
+  var list=calVisible(byDay[k2]);
   var box=document.getElementById('dayevents');
   box.innerHTML='';
   var t=document.createElement('div');t.className='de-title';t.textContent=title;box.appendChild(t);
   if(!list.length){
     var em=document.createElement('div');
     em.style.cssText='font-size:13.5px;color:#8a8071';
-    em.textContent='На этот день событий нет — загляни в ленту «Постоянные дела» ниже 👇';
+    em.textContent=dirFilter?('В направлении «'+(DIR_MAP[dirFilter]||dirFilter)+'» на этот день дел нет — выбери другое направление или день'):'На этот день дел нет — загляни в ленту ниже 👇';
     box.appendChild(em);
   } else {
     list.forEach(function(e){
@@ -2636,6 +2638,7 @@ function selectDay(k2){
       var nm=document.createElement('div');nm.className='nm';nm.textContent=(src&&src.emoji?src.emoji+' ':'')+e.ev;
       l.appendChild(nm);
       if(e.note){var nt=document.createElement('div');nt.className='nt';nt.textContent=e.note;l.appendChild(nt);}
+      if(src&&src.desc){var ds=document.createElement('div');ds.className='de-desc';ds.textContent=src.desc;l.appendChild(ds);}
       if(src){
         var meta=[];
         if(src.time)meta.push('🕒 '+src.time);
