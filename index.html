@@ -767,7 +767,6 @@ input,textarea{user-select:text;-webkit-user-select:text}
     <div class="cal-grid" id="calGrid"></div>
     <div class="day-events" id="dayevents" hidden></div>
   </div>
-</div>
 
   <div id="goodhint" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:14px 16px;margin:14px 0">
     <b>🧭 Хочу помочь, но не знаю чем?</b>
@@ -1628,7 +1627,7 @@ function admFixRender(box){
   box.appendChild(card);
 }
 /* ============ версия сборки ============ */
-var APP_VER='4.16';var APP_BUILD='21.12.2026 21:33';
+var APP_VER='4.16';var APP_BUILD='21.12.2026 21:33 (патч 17:52 — фикс «Найти своё дело»)';
 function renderVer(){var e=document.getElementById('verline');if(!e)return;e.innerHTML='🔖 Версия хаба: <b>'+APP_VER+'</b> · сборка '+APP_BUILD+' · сегодня '+new Date().toLocaleDateString('ru-RU');}
 function fireCount(){
   var conf=getConf(),arr=getSignups();var by={};
