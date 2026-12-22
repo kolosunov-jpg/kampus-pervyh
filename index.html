@@ -719,24 +719,25 @@ input,textarea{user-select:text;-webkit-user-select:text}
 .sparkchip.big b{font-size:15px}
 
 /* ===== ШКАЛА АКТИВНОСТИ — стиль «КОСТЁР» (вкладка «Баллы») ===== */
-#actwrap{background:linear-gradient(180deg,rgba(34,25,20,.94),rgba(22,17,14,.95));border:1px solid rgba(255,138,80,.28);border-radius:14px;padding:14px;box-shadow:0 10px 26px rgba(40,18,4,.28), inset 0 0 40px rgba(255,106,45,.06)}
+#actwrap{background:linear-gradient(180deg,rgba(34,25,20,.94),rgba(22,17,14,.95));border:1px solid rgba(211,58,30,.42);border-radius:14px;padding:14px;box-shadow:0 10px 26px rgba(40,18,4,.28), inset 0 0 40px rgba(255,45,20,.09)}
 #actwrap h2.sec{color:#ffce6b}
 #actwrap .secdesc{color:#c9b5a2}
 #actwrap .segwrap .seg{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.22);color:#f6e7d3}
 #actwrap .segwrap .seg.on{background:linear-gradient(120deg,#ff6a3d,#d33a1e);color:#fff;border-color:transparent;box-shadow:0 3px 12px rgba(255,106,45,.35)}
 #actwrap .segwrap .amonth{background:#2b2320;color:#f6e7d3;border-color:rgba(255,255,255,.25)}
-#actbox .rank-row{background:linear-gradient(160deg,#2e2620,#221b16 60%,#2b2320);border:1px solid rgba(255,138,80,.25);border-left:3px solid #7a4a2a;border-radius:8px;
+#actbox .rank-row{background:linear-gradient(160deg,#2e2620,#221b16 60%,#2b2320);border:1px solid rgba(255,90,45,.35);border-left:3px solid #8a3a24;border-radius:8px;
   box-shadow:inset 0 0 0 2px rgba(255,255,255,.04), 0 2px 10px rgba(0,0,0,.35)}
-#actbox .rank-row.r-on{background:linear-gradient(160deg,#38241a,#2a1a12 60%,#33201a);border-left-color:#ff9a3d;box-shadow:inset 0 0 0 2px rgba(255,180,90,.10), 0 3px 14px rgba(255,106,45,.30), inset 0 0 26px rgba(255,106,45,.10)}
-#actbox .rank-row.r-act{background:linear-gradient(160deg,#332620,#241c16 60%,#302319);border-left-color:#ff6a3d;box-shadow:inset 0 0 0 2px rgba(255,160,90,.07), 0 2px 10px rgba(255,106,45,.14)}
+#actbox .rank-row.r-on{background:linear-gradient(160deg,#38241a,#2a1a12 60%,#33201a);border-left-color:#ff5a2d;box-shadow:inset 0 0 0 2px rgba(255,120,80,.12), 0 3px 14px rgba(255,58,30,.32), inset 0 0 26px rgba(255,58,30,.12)}
+#actbox .rank-row.r-act{background:linear-gradient(160deg,#332620,#241c16 60%,#302319);border-left-color:#e0331c;box-shadow:inset 0 0 0 2px rgba(255,120,80,.09), 0 2px 10px rgba(255,58,30,.16)}
 #actbox .rank-row.r-uch{background:linear-gradient(160deg,#2e2722,#221b16 60%,#2b2420);border-left-color:#e0a63f;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 #actbox .rank-row.r-none{opacity:.72;border-left-color:#5a4a3e}
 #actbox .rk-ava{box-shadow:inset 0 0 0 2px rgba(0,0,0,.35), 0 0 0 2px rgba(255,180,90,.35), 0 2px 6px rgba(0,0,0,.45)}
 #actbox .rk-chip{border-radius:3px;border:1px solid rgba(255,190,110,.55);font-weight:700;letter-spacing:.4px;background:rgba(0,0,0,.28)!important;color:#ffce6b!important}
 #actbox .rk-top b{font-family:Georgia,serif;color:#f6e7d3}
 #actbox .rk-hours{font-family:Georgia,serif;color:#ffce6b}
-#actbox .rk-bar{background:#3a2e28}
-#actbox .rk-fill{background:linear-gradient(90deg,#ffb347,#ff6a3d 60%,#d33a1e);box-shadow:0 0 8px rgba(255,106,45,.45)}
+#actbox .rk-bar{background:#3a2420}
+#actbox .rk-fill{background:linear-gradient(90deg,#ffb347,#ff5a2d 55%,#d32212);box-shadow:0 0 9px rgba(255,58,30,.5)}
+#actbox .rk-barlbl{font-size:12.5px;color:#ffce6b;font-family:Georgia,serif;font-style:italic;margin-top:3px}
 #actbox .rk-sub{font-family:Georgia,serif;font-style:italic;color:#c9b5a2}
 #actbox .empty-note{color:#c9b5a2}
 @media(max-width:560px){#actbox .rank-row{padding:11px 10px}#actwrap{padding:10px}}
@@ -1709,7 +1710,7 @@ function admFixRender(box){
   box.appendChild(card);
 }
 /* ============ версия сборки ============ */
-var APP_VER='4.17';var APP_BUILD='22.12.2026 19:20 — календарь + Табель + костёр на вкладке «Баллы»';
+var APP_VER='4.17';var APP_BUILD='22.12.2026 19:25 — календарь + Табель + костёр с красным и шкалой до следующего ранга';
 function renderVer(){var e=document.getElementById('verline');if(!e)return;e.innerHTML='🔖 Версия хаба: <b>'+APP_VER+'</b> · сборка '+APP_BUILD+' · сегодня '+new Date().toLocaleDateString('ru-RU');}
 function fireCount(){
   var conf=getConf(),arr=getSignups();var by={};
@@ -2550,11 +2551,12 @@ function renderActivity(mode,mth,boxId){
     var hrs=document.createElement('span');hrs.className='rk-hours';hrs.textContent=u.h+' ч';
     var ava=document.createElement('span');ava.className='rk-ava';ava.style.background=['#ff6b6b','#4a9d8f','#e0a63f','#7ec8e8','#b087d6','#7ee0a6'][i%6];ava.textContent=displayNm(nm).charAt(0);top.appendChild(ava);top.appendChild(nb);top.appendChild(hrs);
     var sub=document.createElement('div');sub.className='rk-sub';
-    var parts=[];if(u.d)parts.push('волонтёрские: '+u.d+' ч');if(u.sc)parts.push('школьные: '+u.sc+' ч');
+    var parts=[];if(u.sc)parts.push('школьные: '+u.sc+' ч');
     if(mode==='month'&&u.ed)for(var ek in u.ed)parts.push(ek+': '+u.ed[ek]+' ч');
-    if(mode!=='month'&&si.next)parts.push('до следующего статуса '+(si.next-u.h)+' ч');
     sub.textContent=parts.join(' · ');
     row.appendChild(top);row.appendChild(sub);
+    if(mode!=='month'){var bb=document.createElement('div');bb.className='rk-bar';var bf=document.createElement('div');bf.className='rk-fill';bf.style.width=Math.min(100,Math.max(4,Math.round(si.pct)))+'%';bb.appendChild(bf);row.appendChild(bb);
+      var bl=document.createElement('div');bl.className='rk-barlbl';bl.textContent=si.next?('до следующего ранга — '+(si.next-u.h)+' ч'):'высший ранг достигнут — 🥇 Наставник';row.appendChild(bl);}
     if(isAdmin()){
       var del=document.createElement('button');del.className='btn btn-ghost';del.style.cssText='margin-top:8px;padding:5px 12px;font-size:13px';
       del.textContent='🗑 Удалить человека';
