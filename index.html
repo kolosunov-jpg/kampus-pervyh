@@ -1731,7 +1731,7 @@ function admFixRender(box){
   box.appendChild(card);
 }
 /* ============ версия сборки ============ */
-var APP_VER='4.16';var APP_BUILD='22.12.2026 11:38';
+var APP_VER='4.16';var APP_BUILD='22.12.2026 11:46';
 function renderVer(){var e=document.getElementById('verline');if(!e)return;e.innerHTML='🔖 Версия хаба: <b>'+APP_VER+'</b> · сборка '+APP_BUILD+' · сегодня '+new Date().toLocaleDateString('ru-RU');}
 function fireCount(){
   var conf=getConf(),arr=getSignups();var by={};
@@ -2269,7 +2269,6 @@ function renderAdm(){
   var bk=document.getElementById('bkBtn'),bl=document.getElementById('bkLbl');
   if(bk)bk.hidden=!isAdmin();if(bl)bl.hidden=!isAdmin();
   var list=document.getElementById('admevlist');
-  renderRankEditor();renderTaskForm();dedupeLocalEvents();renderRecsAdmin();
   if(!box)return;box.innerHTML='';if(list)list.innerHTML='';
   if(!isAdmin()){
     if(btn)btn.hidden=true;
@@ -2315,6 +2314,10 @@ row.appendChild(ex);var rv=document.createElement('button');rv.className='btn bt
       });
     }
   }
+  try{renderRankEditor()}catch(e){}
+  try{renderTaskForm()}catch(e){}
+  try{dedupeLocalEvents()}catch(e){}
+  try{renderRecsAdmin()}catch(e){}
 }
 var evEditIdx=null;
 function openEvForm(){
