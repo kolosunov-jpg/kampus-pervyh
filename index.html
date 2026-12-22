@@ -1731,7 +1731,7 @@ function admFixRender(box){
   box.appendChild(card);
 }
 /* ============ версия сборки ============ */
-var APP_VER='4.16';var APP_BUILD='22.12.2026 10:40';
+var APP_VER='4.16';var APP_BUILD='22.12.2026 11:38';
 function renderVer(){var e=document.getElementById('verline');if(!e)return;e.innerHTML='🔖 Версия хаба: <b>'+APP_VER+'</b> · сборка '+APP_BUILD+' · сегодня '+new Date().toLocaleDateString('ru-RU');}
 function fireCount(){
   var conf=getConf(),arr=getSignups();var by={};
@@ -2983,8 +2983,9 @@ function admKeyClick(){
   if(t){t.hidden=false;t.click()}
   try{toast('Введи код в поле на этой вкладке')}catch(e){}
 }
-/* если админ уже известен — вкладка видна сразу */
-try{if(isAdmin()){var t=document.querySelector('.adm-tab');if(t)t.hidden=false;}}catch(e){}
+/* если админ уже известен — вкладка видна сразу; прямая ссылка ?adm открывает форму входа */
+try{if(isAdmin()||/[?&#]adm/.test(location.href)){var t=document.querySelector('.adm-tab');if(t)t.hidden=false;}}catch(e){}
+try{if(/[?&#]adm/.test(location.href)&&!isAdmin()){var t2=document.querySelector('.adm-tab');if(t2){t2.hidden=false;t2.click()}}}catch(e){}
 
 /* ================= дни рождения ================= */
 var BIRTHDAYS=[];
