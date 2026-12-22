@@ -308,6 +308,21 @@ h2.sec::before{content:'';width:10px;height:26px;border-radius:6px;flex-shrink:0
 .cal-week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px}
 .cal-week span{text-align:center;font-size:12px;font-weight:700;color:#a09584;padding:4px 0}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-cell{min-height:78px;overflow:hidden}
+.cev{margin-top:3px;font-size:9.5px;line-height:1.2;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:6px;padding:2px 5px;max-width:100%}
+.cev.mv{background:rgba(240,80,60,.12);color:#b3402e}
+.cev.sc{background:rgba(76,140,90,.14);color:#2f6b3f}
+.cev.more{background:rgba(0,0,0,.05);color:#8a8071;text-align:center}
+.cal-cell.wknd{background:#f7f2e9}
+.cal-legend{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:12.5px;color:#6b6357;font-weight:700}
+.cal-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.cal-legend .l-mv i{background:var(--red)}
+.cal-legend .l-sc i{background:var(--green)}
+.cal-legend .l-rf i{background:#c9b9a2}
+.cal-count{margin-left:auto;color:#9a8f7f}
+.de-meta{font-size:12.5px;color:#6b6357;margin-top:3px;line-height:1.4}
+.de-roles{font-size:12px;color:#8a8071;margin-top:2px}
+.de-cnt{font-size:12px;font-weight:800;color:#2f6b3f;margin-top:2px}
 .cal-cell{background:#fff;border-radius:12px;min-height:62px;padding:6px 8px;font-size:14px;font-weight:600;color:#5d564b;
   box-shadow:0 1px 4px rgba(70,40,20,.06);position:relative}
 .cal-cell.off{opacity:.3;pointer-events:none}
@@ -765,6 +780,7 @@ input,textarea{user-select:text;-webkit-user-select:text}
     </div>
     <div class="cal-week"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
     <div class="cal-grid" id="calGrid"></div>
+    <div class="cal-legend"><span class="l-mv"><i></i>Проекты Первых</span><span class="l-sc"><i></i>Школьные дела</span><span class="l-rf"><i></i>Будни без записей</span><span class="cal-count" id="calCount"></span></div>
     <div class="day-events" id="dayevents" hidden></div>
   </div>
 
@@ -1625,7 +1641,7 @@ function admFixRender(box){
   box.appendChild(card);
 }
 /* ============ версия сборки ============ */
-var APP_VER='4.16';var APP_BUILD='21.12.2026 21:33 (патчи 17:52 и 18:07 — «Найти своё дело», памятка и футер на место)';
+var APP_VER='4.17';var APP_BUILD='22.12.2026 18:45 — детальный календарь (памятка и футер на месте с 18:07)';
 function renderVer(){var e=document.getElementById('verline');if(!e)return;e.innerHTML='🔖 Версия хаба: <b>'+APP_VER+'</b> · сборка '+APP_BUILD+' · сегодня '+new Date().toLocaleDateString('ru-RU');}
 function fireCount(){
   var conf=getConf(),arr=getSignups();var by={};
@@ -2493,9 +2509,12 @@ function calKey(y,m,d){return y+'-'+calPad(m+1)+'-'+calPad(d)}
 var byDay={};
 function rebuildByDay(){byDay={};CAL_EVENTS.concat(getRegDates(),getAdminDates()).forEach(function(e){(byDay[e.d]=byDay[e.d]||[]).push(e)});}
 rebuildByDay();
+function findCalEv(nm){var all=REG_EVENTS.concat(getAdminEvents());for(var i=0;i<all.length;i++)if(all[i].name===nm)return all[i];return null}
 
 function renderCal(){
+  var mcnt=0;Object.keys(byDay).forEach(function(k){if(k.indexOf(calY+'-'+calPad(calM+1))===0)mcnt+=byDay[k].length});
   document.getElementById('calTitle').textContent=MON[calM]+' '+calY;
+  var cc=document.getElementById('calCount');if(cc)cc.textContent=mcnt?('дел в месяце: '+mcnt):'';
   var grid=document.getElementById('calGrid');grid.innerHTML='';
   var first=new Date(calY,calM,1),shift=(first.getDay()+6)%7,dim=new Date(calY,calM+1,0).getDate();
   var now=new Date(),tk=calKey(now.getFullYear(),now.getMonth(),now.getDate());
@@ -2505,12 +2524,16 @@ function renderCal(){
     var c=document.createElement('div');
     c.dataset.key=k2;
     var list=byDay[k2];
-    c.className='cal-cell'+(list?' has':'')+(k2===tk?' today':'');
+    var dow=(shift+d-1)%7;
+    c.className='cal-cell'+(list?' has':'')+(k2===tk?' today':'')+(dow>=5?' wknd':'');
     c.textContent=d;
     if(list){
-      var dots=document.createElement('div');dots.className='dots';
-      list.forEach(function(e){var dt=document.createElement('span');dt.className='dotc '+(e.cat==='school'?'sc':'mv');dots.appendChild(dt);});
-      c.appendChild(dots);
+      list.slice(0,2).forEach(function(e){
+        var s=document.createElement('div');s.className='cev '+(e.cat==='school'?'sc':'mv');
+        var src=findCalEv(e.ev);s.textContent=(src&&src.emoji?src.emoji+' ':'')+e.ev;
+        c.appendChild(s);
+      });
+      if(list.length>2){var m2=document.createElement('div');m2.className='cev more';m2.textContent='+'+(list.length-2)+' ещё';c.appendChild(m2);}
       (function(kk){c.addEventListener('click',function(){selectDay(kk)})})(k2);
     }
     grid.appendChild(c);
@@ -2539,9 +2562,23 @@ function selectDay(k2){
       var it=document.createElement('div');
       it.className='de-item'+(e.cat==='school'?' sc':'');
       var l=document.createElement('div');
-      var nm=document.createElement('div');nm.className='nm';nm.textContent=e.name;
-      var nt=document.createElement('div');nt.className='nt';nt.textContent=e.note;
-      l.appendChild(nm);l.appendChild(nt);
+      var src=findCalEv(e.ev);
+      var nm=document.createElement('div');nm.className='nm';nm.textContent=(src&&src.emoji?src.emoji+' ':'')+e.ev;
+      l.appendChild(nm);
+      if(e.note){var nt=document.createElement('div');nt.className='nt';nt.textContent=e.note;l.appendChild(nt);}
+      if(src){
+        var meta=[];
+        if(src.time)meta.push('🕒 '+src.time);
+        if(src.place&&src.place!=='Уточняется')meta.push('📍 '+src.place);
+        if(src.who&&src.who!=='Все желающие')meta.push('👤 '+src.who);
+        if(meta.length){var mt=document.createElement('div');mt.className='de-meta';mt.innerHTML=meta.map(esc).join(' &nbsp;·&nbsp; ');l.appendChild(mt);}
+        if(src.take&&src.take!=='—'){var tk2=document.createElement('div');tk2.className='de-meta';tk2.textContent='🎒 Что взять: '+src.take;l.appendChild(tk2);}
+        var rl=(src.roleOpts&&src.roleOpts.length?src.roleOpts:(src.roles&&src.roles.length?src.roles:null));
+        if(rl){var rr=document.createElement('div');rr.className='de-roles';var rr2=(src.roleOpts&&src.roleOpts.length)?rl.map(function(r){return r.label}):rl.map(function(r){return ROLE_LABEL[r]||r});rr.textContent='🎯 Нужны: '+rr2.join(', ');l.appendChild(rr);}
+        if(src.hcount){var hc=document.createElement('div');hc.className='de-meta';hc.textContent='⏱ Часов за участие: '+src.hcount;l.appendChild(hc);}
+      }
+      var rc=embedRecs(e.ev);
+      if(rc.length){var cn=document.createElement('div');cn.className='de-cnt';cn.textContent='👥 Записались: '+rc.length;l.appendChild(cn);}
       var go=document.createElement('div');go.className='go';go.textContent='Записаться ➤';
       it.appendChild(l);it.appendChild(go);
       it.addEventListener('click',function(){openSignup(e.ev)});
