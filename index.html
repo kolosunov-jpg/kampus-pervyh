@@ -528,6 +528,40 @@ input,textarea{user-select:text;-webkit-user-select:text}
 .rankdet{margin:0 4px 8px}
 .rankdet summary{cursor:pointer;font-size:13px;color:#a05a2c;font-weight:600;padding:2px 0}
 .rankdet p{font-size:13.5px;color:#6b5f52;line-height:1.45;margin:4px 0 0;padding-left:12px}
+/* ===== ТАБЕЛЬ О РАНГАХ — императорскій стиль ===== */
+.rk-sheet{position:relative;background:linear-gradient(160deg,#fdf6e7,#f5ebd5 55%,#fdf6e7);border:2px solid #b8933f;border-radius:6px;
+  padding:22px 20px 16px;margin-top:10px;
+  box-shadow:0 10px 30px rgba(90,45,20,.13), inset 0 0 0 5px #fdf6e7, inset 0 0 0 6px #c9a227}
+.rk-sheet::before{content:'';position:absolute;inset:6px;border:1px solid rgba(138,91,0,.45);border-radius:4px;pointer-events:none}
+.rk-corner{position:absolute;font-size:20px;color:#b8933f;line-height:1;z-index:1;opacity:.9}
+.rk-corner.tl{top:11px;left:13px}.rk-corner.tr{top:11px;right:13px;transform:scaleX(-1)}
+.rk-corner.bl{bottom:11px;left:13px;transform:scaleY(-1)}.rk-corner.br{bottom:11px;right:13px;transform:scale(-1)}
+.rk-seal{position:absolute;top:16px;right:20px;width:54px;height:54px;border-radius:50%;z-index:2;
+  background:radial-gradient(circle at 35% 32%,#b53d3d,#8f2424 70%);color:#f7e7d3;
+  display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:800;font-size:14px;
+  box-shadow:0 3px 7px rgba(120,30,30,.4), inset 0 0 0 3px rgba(247,231,211,.35), inset 0 0 0 5px rgba(120,25,25,.5);
+  transform:rotate(-8deg)}
+.rk-cap{font-size:10.5px;letter-spacing:2.5px;font-weight:700;color:#a37c2c;text-align:center;text-transform:uppercase}
+.rk-title{font-family:Georgia,'Times New Roman',serif;font-weight:800;font-size:27px;color:#6d4a08;text-align:center;letter-spacing:1px;margin-top:2px;text-shadow:0 1px 0 rgba(255,248,225,.9)}
+.rk-orn{font-size:12px;color:#b8933f;text-align:center;letter-spacing:2px;margin-top:3px}
+.tb-sub{font-family:Georgia,serif;font-style:italic;font-size:12.5px;color:#8a6b32;text-align:center;margin-top:4px;padding:0 30px}
+.rk-card{background:rgba(255,255,255,.68);border:1px solid rgba(184,147,63,.55);border-radius:6px;padding:14px 16px;margin-top:14px;
+  box-shadow:inset 0 0 0 3px rgba(255,252,245,.9), inset 0 0 0 4px rgba(184,147,63,.35), 0 2px 8px rgba(120,80,0,.06)}
+.rk-class{display:flex;align-items:center;gap:12px;padding-bottom:10px;border-bottom:2px solid rgba(184,147,63,.5)}
+.rk-medal{width:44px;height:44px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  font-family:Georgia,serif;font-weight:800;font-size:17px;color:#6d4a08;
+  background:radial-gradient(circle at 32% 30%,#ffe9ad,#e9c25c 60%,#c9992e);
+  box-shadow:0 2px 5px rgba(120,80,0,.35), inset 0 0 0 2px rgba(255,248,225,.85), inset 0 0 0 4px rgba(138,91,0,.4)}
+.rk-cname{font-family:Georgia,serif;font-weight:800;font-size:17px;color:#6d4a08;flex:1}
+.rk-divider{text-align:center;color:#b8933f;font-size:12px;letter-spacing:2px;margin-top:12px}
+.rk-card .rankrow{border-top:1px solid rgba(184,147,63,.32)}
+.rk-card .dirchip{border-radius:3px;border:1px solid currentColor;letter-spacing:.4px;font-weight:700;background:rgba(255,255,255,.55)!important}
+.rk-card .rankdet summary{font-size:12.5px;color:#8a5b00;font-family:Georgia,serif}
+.rk-card .rankdet p{font-family:Georgia,serif;font-style:italic;color:#6b5f52}
+.rk-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:12px;
+  border-top:2px solid rgba(184,147,63,.5);font-family:Georgia,serif;font-style:italic;font-size:12.5px;color:#8a6b32}
+.rk-sig{font-weight:700;font-style:normal;letter-spacing:.5px}
+@media(max-width:560px){.rk-sheet{padding:16px 10px 12px}.rk-seal{width:44px;height:44px;font-size:11.5px;top:12px;right:12px}.rk-title{font-size:21px}.tb-sub{padding:0 6px}.rk-medal{width:38px;height:38px;font-size:15px}.rk-cname{font-size:15px}.rk-card{padding:11px 10px}}
 .dirfilters{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .dirfilters .fchip{font-size:12px}
 
@@ -1039,11 +1073,18 @@ input,textarea{user-select:text;-webkit-user-select:text}
 
 <!-- ============ ССЫЛКИ ============ -->
 <div class="page" id="page-ranks">
-  <h2 class="sec">🏛 Табель о рангах</h2>
-  <p class="secdesc">У нас как при Петре I: три ступени роста. Начинаешь в отделе — вырастаешь в направление — становишься частью администрации. Клик по карточке — открывает задачи.</p>
+  <h2 class="sec">🏛 Табель о рангахъ</h2>
+  <p class="secdesc">Как при Петре I: три ступени роста. Начинаешь в отделе — вырастаешь в направление — становишься частью администрации. Клик по строке «что делает» раскрывает обязанности чина.</p>
   <div id="ranks-static">
-  <div class="listcard">
-    <div class="lc-head"><b>👑 Ранг 1 · Администрация</b><span class="dirchip" style="background:rgba(255,194,62,.2);color:#8a5b00">совет · наставники</span></div>
+  <div class="rk-sheet">
+  <span class="rk-corner tl">❦</span><span class="rk-corner tr">❦</span><span class="rk-corner bl">❦</span><span class="rk-corner br">❦</span>
+  <div class="rk-seal"><span>П·9</span></div>
+  <div class="rk-cap">БЫВШЕЙ ВЫСОЧАЙШЕ УТВЕРЖДЁННЫЙ</div>
+  <div class="rk-title">Табель о рангахъ</div>
+  <div class="rk-orn">✦ ─── ❖ ─── ✦</div>
+  <div class="tb-sub">Именной указъ Первичного Отделенія «Первыхъ» · СОШ № 9 им. Д. К. Курыжова · лѣта 2026</div>
+  <div class="rk-card">
+    <div class="rk-class"><span class="rk-medal">I</span><div class="rk-cname">👑 Администрація</div><span class="dirchip" style="background:rgba(255,194,62,.2);color:#8a5b00">совет · наставники</span></div>
     <div class="rankrow"><div class="ranknm">🗝 Секретарь — Златина Э.</div><span class="dirchip" style="background:rgba(255,194,62,.2);color:#8a5b00">Наставник</span></div>
     <details class="rankdet"><summary>Что делает</summary><p class="ranktasks">Ведёт расписание встреч и мероприятий, документооборот, координирует связь куратора, наставников и участников, готовит повестки и протоколы собраний, следит за сроками поручений.</p></details>
     <div class="rankrow"><div class="ranknm">🎓 Советники — Солнцева Н., Бражкина В., Черкашина П.</div><span class="dirchip" style="background:rgba(144,103,220,.18);color:#5e3f9e">Выпускники</span></div>
@@ -1052,8 +1093,9 @@ input,textarea{user-select:text;-webkit-user-select:text}
     <details class="rankdet"><summary>Что делает</summary><p class="ranktasks">Помогает секретарю: рассылки, сбор данных, списки и посещаемость, напоминания о дедлайнах, материалы к собраниям.</p></details>
     <div class="rankrow"><div class="ranknm">🌟 Наставники — Теньсина С., Хмарин П., Пушкарева М., Златина Э.</div><span class="dirchip" style="background:rgba(255,194,62,.2);color:#8a5b00">Наставник</span></div>
   </div>
-  <div class="listcard">
-    <div class="lc-head"><b>🎖 Ранг 2 · Направления</b><span class="dirchip" style="background:rgba(90,140,230,.15);color:#2f5fa8">наставники · активисты</span></div>
+  <div class="rk-divider">✦ ─── ❖ ─── ✦</div>
+  <div class="rk-card">
+    <div class="rk-class"><span class="rk-medal">II</span><div class="rk-cname">🎖 Направленія</div><span class="dirchip" style="background:rgba(90,140,230,.15);color:#2f5fa8">наставники · активисты</span></div>
     <div class="rankrow"><div class="ranknm">🎖 Патриотизм</div><span class="dirchip" style="background:rgba(240,80,60,.12);color:#b33a28">Наставник · Активист</span></div>
     <details class="rankdet"><summary>Что делает</summary><p class="ranktasks">Встречи и акции патриотической тематики, выставки, работа с музеями и партнёрами, сценарии, отчёты и фотоматериалы.</p></details>
     <div class="rankrow"><div class="ranknm">📹 Медиа</div><span class="dirchip" style="background:rgba(240,80,60,.12);color:#b33a28">Наставник · Активист</span></div>
@@ -1067,8 +1109,9 @@ input,textarea{user-select:text;-webkit-user-select:text}
     <div class="rankrow"><div class="ranknm">🧭 Путешествие</div><span class="dirchip" style="background:rgba(240,80,60,.12);color:#b33a28">Наставник · Активист</span></div>
     <details class="rankdet"><summary>Что делает</summary><p class="ranktasks">Городские и выездные маршруты, согласование поездок и безопасности, фотоотчёты и отзывы о маршрутах.</p></details>
   </div>
-  <div class="listcard">
-    <div class="lc-head"><b>🛠 Ранг 3 · Отделы</b><span class="dirchip" style="background:rgba(58,167,109,.15);color:#2e7d54">старт для каждого</span></div>
+  <div class="rk-divider">✦ ─── ❖ ─── ✦</div>
+  <div class="rk-card">
+    <div class="rk-class"><span class="rk-medal">III</span><div class="rk-cname">🛠 Отдѣлы</div><span class="dirchip" style="background:rgba(58,167,109,.15);color:#2e7d54">старт для каждого</span></div>
     <div class="rankrow"><div class="ranknm">📱 СММ — Ершова К., Акберова С.</div><span class="dirchip" style="background:rgba(58,167,109,.15);color:#2e7d54">Наставник · Активист · Участник</span></div>
     <details class="rankdet"><summary>Что делает</summary><p class="ranktasks">Посты, сторис и клипы, монтаж коротких видео, ответы на комментарии, анализ статистики.</p></details>
     <div class="rankrow"><div class="ranknm">🛠 Технический — Джумагалиев Д.</div><span class="dirchip" style="background:rgba(58,167,109,.15);color:#2e7d54">Наставник · Активист · Участник</span></div>
@@ -1079,6 +1122,7 @@ input,textarea{user-select:text;-webkit-user-select:text}
     <details class="rankdet"><summary>Что делает</summary><p class="ranktasks">Собирает участников под задачи, ведёт учёт состава, помогает с ролями и ответственными, рассказывает о новых возможностях.</p></details>
   </div>
   </div>
+  <div class="rk-foot"><span>Дано въ Домодедовѣ, при Отделеніи «Первыхъ» — лѣта 2026, мѣсяца декабря</span><span class="rk-sig">Кураторъ Отделенія ✍</span></div>
   <div id="rankbox" style="margin-top:12px"></div>
   <p class="secdesc" style="margin-top:6px">Хочешь в отдел или направление — запишись на задачу в «Мероприятиях» или предложи свою идею, и наставник тебя возьмёт под крыло.</p>
 </div>
@@ -1642,7 +1686,7 @@ function admFixRender(box){
   box.appendChild(card);
 }
 /* ============ версия сборки ============ */
-var APP_VER='4.16';var APP_BUILD='22.12.2026 08:20';
+var APP_VER='4.16';var APP_BUILD='22.12.2026 08:50';
 function renderVer(){var e=document.getElementById('verline');if(!e)return;e.innerHTML='🔖 Версия хаба: <b>'+APP_VER+'</b> · сборка '+APP_BUILD+' · сегодня '+new Date().toLocaleDateString('ru-RU');}
 function fireCount(){
   var conf=getConf(),arr=getSignups();var by={};
