@@ -1686,7 +1686,7 @@ function admFixRender(box){
   box.appendChild(card);
 }
 /* ============ версия сборки ============ */
-var APP_VER='4.16';var APP_BUILD='22.12.2026 14:06 (откат v2)';
+var APP_VER='4.16';var APP_BUILD='22.12.2026 14:20 диагн';
 function renderVer(){var e=document.getElementById('verline');if(!e)return;e.innerHTML='🔖 Версия хаба: <b>'+APP_VER+'</b> · сборка '+APP_BUILD+' · сегодня '+new Date().toLocaleDateString('ru-RU');}
 function fireCount(){
   var conf=getConf(),arr=getSignups();var by={};
@@ -3293,7 +3293,20 @@ function wheelSpin(){
     spin.disabled=false;
   },3350);
 }
-try{[renderEvents,renderCal,renderActivity,renderBd,renderNotif,renderGoal].forEach(function(f){try{f()}catch(e){}})}catch(e){}
+var DIAGFN={renderEvents:'page-events',renderCal:'page-events',renderActivity:'page-activity',renderBd:'page-bd',renderNotif:null,renderGoal:null};
+Object.keys(DIAGFN).forEach(function(fn){
+  try{window[fn]()}catch(err){
+    try{console.error('DIAG '+fn+':',err&&err.message, err&&err.stack?err.stack.split('\n')[1]:'');
+      var pid=DIAGFN[fn];
+      if(pid){var pg=document.getElementById(pid);
+        if(pg){var b=document.createElement('div');
+          b.style.cssText='margin:14px;padding:14px;border-radius:14px;background:#fff2f2;border:2px solid #e05252;color:#8f1f1f;font-size:14px;line-height:1.5';
+          b.innerHTML='<b>⚠ Сбой отрисовки '+fn+'</b><br>Текст: '+(err&&err.message?err.message:String(err))+'<br><small>Отправь Алисе текст этой плашки.</small>';
+          pg.insertBefore(b,pg.firstChild);}}
+      toast('Сбой отрисовки: '+fn);
+    }catch(e2){}
+  }
+});
 </script>
 
 </body>
