@@ -719,28 +719,31 @@ input,textarea{user-select:text;-webkit-user-select:text}
 .sparkchip b{font-size:13px}
 .sparkchip.big b{font-size:15px}
 
-/* ===== ШКАЛА АКТИВНОСТИ — стиль «КОСТЁР» (вкладка «Баллы») ===== */
-#actwrap{background:linear-gradient(180deg,rgba(34,25,20,.94),rgba(22,17,14,.95));border:1px solid rgba(211,58,30,.42);border-radius:14px;padding:14px;box-shadow:0 10px 26px rgba(40,18,4,.28), inset 0 0 40px rgba(255,45,20,.09)}
-#actwrap h2.sec{color:#ffce6b}
-#actwrap .secdesc{color:#c9b5a2}
-#actwrap .segwrap .seg{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.22);color:#f6e7d3}
-#actwrap .segwrap .seg.on{background:linear-gradient(120deg,#ff6a3d,#d33a1e);color:#fff;border-color:transparent;box-shadow:0 3px 12px rgba(255,106,45,.35)}
-#actwrap .segwrap .amonth{background:#2b2320;color:#f6e7d3;border-color:rgba(255,255,255,.25)}
-#actbox .rank-row{background:linear-gradient(160deg,#2e2620,#221b16 60%,#2b2320);border:1px solid rgba(255,90,45,.35);border-left:3px solid #8a3a24;border-radius:8px;
-  box-shadow:inset 0 0 0 2px rgba(255,255,255,.04), 0 2px 10px rgba(0,0,0,.35)}
-#actbox .rank-row.r-on{background:linear-gradient(160deg,#38241a,#2a1a12 60%,#33201a);border-left-color:#ff5a2d;box-shadow:inset 0 0 0 2px rgba(255,120,80,.12), 0 3px 14px rgba(255,58,30,.32), inset 0 0 26px rgba(255,58,30,.12)}
-#actbox .rank-row.r-act{background:linear-gradient(160deg,#332620,#241c16 60%,#302319);border-left-color:#e0331c;box-shadow:inset 0 0 0 2px rgba(255,120,80,.09), 0 2px 10px rgba(255,58,30,.16)}
-#actbox .rank-row.r-uch{background:linear-gradient(160deg,#2e2722,#221b16 60%,#2b2420);border-left-color:#e0a63f;box-shadow:0 2px 8px rgba(0,0,0,.3)}
-#actbox .rank-row.r-none{opacity:.72;border-left-color:#5a4a3e}
-#actbox .rk-ava{box-shadow:inset 0 0 0 2px rgba(0,0,0,.35), 0 0 0 2px rgba(255,180,90,.35), 0 2px 6px rgba(0,0,0,.45)}
-#actbox .rk-chip{border-radius:3px;border:1px solid rgba(255,190,110,.55);font-weight:700;letter-spacing:.4px;background:rgba(0,0,0,.28)!important;color:#ffce6b!important}
-#actbox .rk-top b{font-family:Georgia,serif;color:#f6e7d3}
-#actbox .rk-hours{font-family:Georgia,serif;color:#ffce6b}
-#actbox .rk-bar{background:#3a2420}
-#actbox .rk-fill{background:linear-gradient(90deg,#ffb347,#ff5a2d 55%,#d32212);box-shadow:0 0 9px rgba(255,58,30,.5)}
-#actbox .rk-barlbl{font-size:12.5px;color:#ffce6b;font-family:Georgia,serif;font-style:italic;margin-top:3px}
-#actbox .rk-sub{font-family:Georgia,serif;font-style:italic;color:#c9b5a2}
-#actbox .empty-note{color:#c9b5a2}
+/* ===== ШКАЛА АКТИВНОСТИ — светлая красно-белая (в стиле сайта) ===== */
+#actwrap{background:linear-gradient(165deg,rgba(255,253,248,.97),rgba(253,243,229,.97));border:1px solid rgba(226,110,90,.20);border-radius:22px;padding:16px 14px;position:relative;overflow:hidden;
+  box-shadow:0 14px 34px rgba(140,50,25,.10), inset 0 1px 0 rgba(255,255,255,.9)}
+#actwrap::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(620px 160px at 16% 0%,rgba(240,120,105,.08),transparent 60%),radial-gradient(540px 140px at 86% 6%,rgba(255,196,120,.10),transparent 58%),radial-gradient(460px 120px at 50% 102%,rgba(255,130,140,.06),transparent 62%)}
+#actwrap h2.sec{color:var(--dark)}
+#actwrap .secdesc{color:#7a6f5e}
+#actwrap .segwrap .seg{background:#fff;border-color:#ecdcc9;color:#6b5a48;box-shadow:0 2px 6px rgba(150,90,50,.07)}
+#actwrap .segwrap .seg.on{background:linear-gradient(120deg,#ef6a5a,#d84a4a);color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(220,85,70,.28)}
+#actwrap .segwrap .amonth{background:#fff;color:#5a4638;border-color:#ecdcc9}
+#actbox .rank-row{background:linear-gradient(150deg,#ffffff,#fdf7ee);border:1px solid #eee2d2;border-left:4px solid #d9cec0;border-radius:14px;position:relative;z-index:1;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), inset 0 -5px 10px rgba(180,140,100,.07), 0 3px 8px rgba(150,90,50,.08);transition:transform .18s,box-shadow .18s,border-color .18s}
+#actbox .rank-row:hover{transform:translateY(-2px);border-color:#f0b9a8;box-shadow:0 8px 18px rgba(220,90,70,.14), inset 0 1px 0 rgba(255,255,255,1)}
+#actbox .rank-row.r-on{border-left-color:#d84a4a;box-shadow:0 0 0 2px rgba(216,74,74,.18), 0 4px 12px rgba(216,74,74,.14), inset 0 1px 0 rgba(255,255,255,1)}
+#actbox .rank-row.r-act{border-left-color:#ef6a5a}
+#actbox .rank-row.r-uch{border-left-color:#e8a63f}
+#actbox .rank-row.r-none{opacity:.78;border-left-color:#d9cec0}
+#actbox .rk-ava{box-shadow:0 0 0 2px rgba(242,193,78,.45), 0 2px 6px rgba(120,80,20,.2)}
+#actbox .rk-chip{border-radius:10px;border:1px solid rgba(216,74,74,.4);font-weight:800;letter-spacing:.4px;background:#fff3ec!important;color:#a3271f!important}
+#actbox .rk-top b{color:#5a2a20}
+#actbox .rk-hours{color:#a3271f}
+#actbox .rk-bar{background:#f0e4d4}
+#actbox .rk-fill{background:linear-gradient(90deg,#ef6a5a,#d84a4a 60%,#b81f2e);box-shadow:0 2px 8px rgba(216,74,74,.35)}
+#actbox .rk-barlbl{font-size:12.5px;color:#a3271f;font-family:Georgia,serif;font-style:italic;margin-top:3px}
+#actbox .rk-sub{font-family:Georgia,serif;font-style:italic;color:#8a8071}
+#actbox .empty-note{color:#8a8071}
 @media(max-width:560px){#actbox .rank-row{padding:11px 10px}#actwrap{padding:10px}}
 
 /* ===== КАЛЕНДАРЬ — лёгкий, воздушный, в стиле сайта ===== */
@@ -787,12 +790,38 @@ input,textarea{user-select:text;-webkit-user-select:text}
 #dayevents .de-empty{color:#8a8071}
 .h-school{font-size:12.5px;font-weight:700;letter-spacing:.5px;opacity:.96;margin:10px 0 0;position:relative;z-index:2}
 .h-school::before,.h-school::after{content:'✦';margin:0 9px;opacity:.7;color:#ffd98f}
+
+/* ===== Плашка-паспорт дела + мобильная календарная крупность ===== */
+.ei-head{display:flex;gap:14px;align-items:flex-start}
+.ei-em{font-size:40px;line-height:1}
+.ei-head h3{margin:6px 0 0;font-size:20px;color:var(--dark)}
+.ei-rows{margin-top:12px;display:grid;gap:6px}
+.ei-row{font-size:14.5px;color:#5a4638;line-height:1.45}
+.ei-row b{color:var(--dark)}
+.ei-desc{margin-top:10px;font-size:14.5px;line-height:1.55;color:#4c3f33;background:#fdf6ec;border:1px solid #eee2d2;border-radius:12px;padding:10px 12px}
+.ei-cnt{margin-top:10px;font-size:13px;color:#2f6b3f;font-weight:700}
+#calwrap .cev{display:flex;align-items:center;justify-content:center;gap:3px}
+#admKey{display:none!important}
+@media(max-width:640px){
+  #calwrap{padding:12px 8px}
+  #calwrap .cal-cell{min-height:68px;font-size:14px;border-radius:12px}
+  #calwrap .cev{font-size:14px;padding:3px 5px}
+  #calwrap .cevname{display:none}
+  #calwrap .cev.more{font-size:11px}
+  #calwrap .cal-week span{font-size:10px}
+  .de-item{padding:12px}
+  .de-item .nm{font-size:15.5px}
+  .de-desc{font-size:13.5px}
+  .modal{padding:18px 16px}
+  .ei-em{font-size:34px}
+  .ei-head h3{font-size:18px}
+  .ei-row,.ei-desc{font-size:14px}
+}
 .h-title-big{font-family:Georgia,'Times New Roman',serif;font-size:clamp(28px,4.5vw,44px);font-weight:700;letter-spacing:2px;line-height:1.12;margin-top:10px;
   text-shadow:0 1px 0 rgba(255,255,255,.25), 0 3px 0 rgba(110,8,16,.42), 0 7px 16px rgba(60,4,8,.4)}
 .h-title-big .grad{background:linear-gradient(180deg,#fff6cf 0%,#f9d67a 40%,#c9922f 76%,#f2c95e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 2px 2px rgba(60,4,8,.45)) drop-shadow(0 0 16px rgba(255,205,110,.4))}
-.h-logowrap{position:absolute;top:24px;right:28px;z-index:2}
-.h-logo{width:112px;height:112px}
+@media(min-width:901px){.h-logowrap{position:absolute;top:24px;right:28px;z-index:2}.h-logo{width:112px;height:112px}}
 </style>
 
 
@@ -1350,6 +1379,24 @@ input,textarea{user-select:text;-webkit-user-select:text}
   </div>
 </div>
 
+<div class="overlay" id="admgate">
+  <div class="modal" style="max-width:340px">
+    <button class="close" onclick="document.getElementById('admgate').classList.remove('on')">✕</button>
+    <h3>🔐 Код доступа</h3>
+    <p class="msub">Введите код администратора</p>
+    <input type="password" id="agpin" inputmode="numeric" autocomplete="off" style="width:100%;border:2px solid #e8dfd3;border-radius:12px;padding:11px 14px;font-size:18px;letter-spacing:4px;text-align:center">
+    <div class="acts" style="margin-top:12px"><button class="btn btn-main" id="aggo">Войти</button></div>
+    <div id="agerr" style="margin-top:8px;font-size:13px;color:#b3402e;display:none"></div>
+  </div>
+</div>
+
+<div class="overlay" id="evinfo">
+  <div class="modal" style="max-width:620px;max-height:92vh;overflow:auto">
+    <button class="close" onclick="closeEvInfo()">✕</button>
+    <div id="evinfoBody"></div>
+  </div>
+</div>
+
 <div class="overlay" id="evoverlay">
   <div class="modal" style="max-width:540px;max-height:90vh;overflow:auto">
     <button class="close" onclick="document.getElementById('evoverlay').classList.remove('on')">✕</button>
@@ -1462,6 +1509,37 @@ function openSignup(ev){
   document.getElementById('overlay').classList.add('on');
 }
 function closeModal(){document.getElementById('overlay').classList.remove('on');}
+function showEvInfo(nm){
+  try{
+    var e=allEvents().filter(function(x){return x.name===nm})[0];
+    if(!e)return;
+    var b=document.getElementById('evinfoBody');
+    var expd=evIsArchive(e);
+    var h='<div class="ei-head"><span class="ei-em">'+(e.emoji||'📌')+'</span><div><span class="tag'+(e.cat==='school'?' g':'')+'">'+esc(e.tag||'')+'</span>'+(e.dir&&DIR_MAP[e.dir]?' <span class="dirchip">'+DIR_MAP[e.dir]+'</span>':'')+'<h3>'+esc(e.name)+'</h3></div></div>';
+    h+='<div class="ei-rows">';
+    [['📅 Даты',e.dates],['🕒 Время',e.time],['📍 Место',e.place],['👥 Кто',e.who],['🎽 Что взять',e.take],['🧑‍🏫 Отвечает',e.resp]].forEach(function(m){
+      if(m[1]&&m[1]!=='Уточняется'&&m[1]!=='—')h+='<div class="ei-row"><b>'+m[0]+':</b> '+esc(m[1])+'</div>';
+    });
+    if(e.hours)h+='<div class="ei-row"><b>⏱ Часы:</b> '+(e.hours==='dobro'?'добровольческие':(e.hours==='both'?'добровольческие + школьные':'школьные'))+'</div>';
+    if(e.deadlines&&e.deadlines.length)h+='<div class="ei-row"><b>⌛ Дедлайны:</b> '+e.deadlines.map(esc).join(', ')+'</div>';
+    var rl=(e.roleOpts&&e.roleOpts.length)?e.roleOpts.map(function(r){return r.label}):(e.roles&&e.roles.length?e.roles.map(function(r){return ROLE_LABEL[r]||r}):[]);
+    if(rl.length)h+='<div class="ei-row"><b>🎯 Роли:</b> '+rl.map(esc).join(', ')+'</div>';
+    h+='</div>';
+    if(e.desc)h+='<div class="ei-desc">'+esc(e.desc)+'</div>';
+    var cnt=embedNames(e.name).length;
+    if(cnt)h+='<div class="ei-cnt">👥 Записались: '+cnt+'</div>';
+    h+='<div class="acts" style="margin-top:12px">'+(expd?'':'<button class="btn btn-main" id="ei-signup">Записаться</button> ');
+    var links=(e.links&&e.links.length)?e.links.slice():[{u:'https://max.ru/join/i8NLBtvK74qNtL1evdkrI4b0XjbufFArnIiNakgKato',t:'Записаться в MAX-чате'}];
+    links.forEach(function(l){h+='<a class="btn btn-ghost" href="'+l.u+'" target="_blank">'+esc(l.t)+' ↗</a> '});
+    h+='</div>';
+    b.innerHTML=h;
+    var bs=document.getElementById('ei-signup');
+    if(bs)bs.addEventListener('click',function(){closeEvInfo();openSignup(e.name)});
+    document.getElementById('evinfo').classList.add('on');sndOpen();
+  }catch(er){}
+}
+function closeEvInfo(){document.getElementById('evinfo').classList.remove('on');}
+document.getElementById('evinfo').addEventListener('click',function(e){if(e.target===this)closeEvInfo();});
 document.getElementById('overlay').addEventListener('click',function(e){if(e.target===this)closeModal();});
 
 function displayNm(n){
@@ -1763,7 +1841,7 @@ function admFixRender(box){
   box.appendChild(card);
 }
 /* ============ версия сборки ============ */
-var APP_VER='4.17';var APP_BUILD='22.12.2026 21:50 — герб справа + полное название школы + люкс-заголовок';
+var APP_VER='4.17';var APP_BUILD='22.12.2026 22:10 — «Баллы» светлая красно-белая в стиле сайта';
 function renderVer(){var e=document.getElementById('verline');if(!e)return;e.innerHTML='🔖 Версия хаба: <b>'+APP_VER+'</b> · сборка '+APP_BUILD+' · сегодня '+new Date().toLocaleDateString('ru-RU');}
 function fireCount(){
   var conf=getConf(),arr=getSignups();var by={};
@@ -2033,18 +2111,20 @@ function renderEvents(){
     var acts=document.createElement('div');acts.className='acts';
     if(!expd){
       var btn=document.createElement('button');btn.className='btn btn-main';btn.textContent='Записаться';
-      btn.addEventListener('click',function(){openSignup(e.name)});
+      btn.addEventListener('click',function(ev3){ev3.stopPropagation();openSignup(e.name)});
       acts.appendChild(btn);
     }
     var ls=(e.links&&e.links.length)?e.links.slice():[{u:'https://max.ru/join/i8NLBtvK74qNtL1evdkrI4b0XjbufFArnIiNakgKato',t:'Записаться в MAX-чате'}];
     if(!expd)ls.forEach(function(l){
       var a=document.createElement('a');a.className='btn btn-ghost';a.href=l.u;a.target='_blank';a.textContent=l.t+' ↗';
+      a.addEventListener('click',function(ev3){ev3.stopPropagation()});
       acts.appendChild(a);
     });
-    if(e.mine&&isAdmin()){var del=document.createElement('button');del.className='btn btn-ghost';del.style.cssText='padding:6px 14px;font-size:16px';del.textContent='🗑 Удалить';del.addEventListener('click',function(){delAdminEvent(e.name)});acts.appendChild(del);}
+    if(e.mine&&isAdmin()){var del=document.createElement('button');del.className='btn btn-ghost';del.style.cssText='padding:6px 14px;font-size:16px';del.textContent='🗑 Удалить';del.addEventListener('click',function(ev3){ev3.stopPropagation();delAdminEvent(e.name)});acts.appendChild(del);}
     body.appendChild(acts);
     var stamp=document.createElement('div');stamp.className='done-stamp';stamp.dataset.ev=e.name;stamp.textContent='✔ Заявка сохранена';
     body.appendChild(stamp);
+    d.addEventListener('click',function(){if(!evIsArchive(e))showEvInfo(e.name)});
     d.appendChild(em);d.appendChild(body);
     box.appendChild(d);
   });
@@ -2653,7 +2733,7 @@ function renderCal(){
     if(list&&list.length){
       list.slice(0,2).forEach(function(e){
         var s=document.createElement('div');s.className='cev '+(e.cat==='school'?'sc':'mv');
-        var src=findCalEv(e.ev);s.textContent=(src&&src.emoji?src.emoji+' ':'')+e.ev;
+        var src=findCalEv(e.ev);s.innerHTML=(src&&src.emoji?src.emoji+' ':'')+'<span class="cevname">'+esc(e.ev)+'</span>';
         c.appendChild(s);
       });
       if(list.length>2){var m2=document.createElement('div');m2.className='cev more';m2.textContent='+'+(list.length-2)+' ещё';c.appendChild(m2);}
@@ -2704,9 +2784,9 @@ function selectDay(k2){
       }
       var rc=embedRecs(e.ev);
       if(rc.length){var cn=document.createElement('div');cn.className='de-cnt';cn.textContent='👥 Записались: '+rc.length;l.appendChild(cn);}
-      var go=document.createElement('div');go.className='go';go.textContent='Записаться ➤';
+      var go=document.createElement('div');go.className='go';go.textContent='Подробнее ➤';
       it.appendChild(l);it.appendChild(go);
-      it.addEventListener('click',function(){openSignup(e.ev)});
+      it.addEventListener('click',function(){showEvInfo(e.ev)});
       box.appendChild(it);
     });
   }
@@ -3002,6 +3082,54 @@ function admKeyClick(){
 }
 /* если админ уже известен — вкладка видна сразу */
 try{if(isAdmin()){var t=document.querySelector('.adm-tab');if(t)t.hidden=false;}}catch(e){}
+
+/* ===== СКРЫТЫЙ вход: 5 тапов по строке «Версия хаба» в футере ===== */
+function openAdmGate(){
+  try{
+    if(isAdmin()){var t=document.querySelector('.adm-tab');if(t){t.hidden=false;t.click();toast('Служебная открыта')}return}
+    var lock=JSON.parse(localStorage.getItem('pervye_lock')||'{"n":0,"until":0}');
+    if(Date.now()<(lock.until||0)){toast('Слишком много попыток — подожди '+Math.ceil(((lock.until||0)-Date.now())/60000)+' мин');return}
+    document.getElementById('admgate').classList.add('on');try{sndOpen()}catch(e){}
+    var inp=document.getElementById('agpin');inp.value='';document.getElementById('agerr').style.display='none';
+    setTimeout(function(){try{inp.focus()}catch(e){}},150);
+  }catch(e){}
+}
+function admGateGo(){
+  try{
+    var v=document.getElementById('agpin').value.trim();
+    var lock=JSON.parse(localStorage.getItem('pervye_lock')||'{"n":0,"until":0}');
+    if(Date.now()<(lock.until||0)){document.getElementById('admgate').classList.remove('on');toast('Подожди немного');return}
+    if(adminPinOk(v)){
+      lock.n=0;localStorage.setItem('pervye_lock',JSON.stringify(lock));
+      localStorage.setItem('pervye_admin','1');
+      document.getElementById('admgate').classList.remove('on');
+      var t=document.querySelector('.adm-tab');if(t){t.hidden=false;t.click()}
+      try{sndOk();toast('Доступ открыт')}catch(e){}
+    }else{
+      lock.n=(lock.n||0)+1;
+      if(lock.n>=3){lock.until=Date.now()+600000;lock.n=0;localStorage.setItem('pervye_lock',JSON.stringify(lock));document.getElementById('admgate').classList.remove('on');try{sndErr();toast('Слишком много попыток — вход закрыт на 10 минут')}catch(e){}return;}
+      localStorage.setItem('pervye_lock',JSON.stringify(lock));
+      var er=document.getElementById('agerr');er.textContent='Неверный код (попытка '+lock.n+' из 3)';er.style.display='block';
+      document.getElementById('agpin').value='';try{sndErr()}catch(e){}
+    }
+  }catch(e){}
+}
+(function(){
+  var n=0,timer=null;
+  document.addEventListener('click',function(e){
+    var vl=e.target.closest?e.target.closest('.verline'):null;
+    if(!vl)return;
+    if(isAdmin()){openAdmGate();return}
+    n++;clearTimeout(timer);timer=setTimeout(function(){n=0},1800);
+    if(n>=5){n=0;openAdmGate()}
+  });
+  var ag=document.getElementById('agpin');
+  if(ag)ag.addEventListener('keydown',function(e){if(e.key==='Enter')admGateGo()});
+  var bg=document.getElementById('aggo');
+  if(bg)bg.addEventListener('click',admGateGo);
+  var ov=document.getElementById('admgate');
+  if(ov)ov.addEventListener('click',function(e){if(e.target===this)ov.classList.remove('on')});
+})();
 
 /* ================= дни рождения ================= */
 var BIRTHDAYS=[];
