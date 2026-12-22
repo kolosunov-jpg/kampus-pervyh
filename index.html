@@ -1731,7 +1731,7 @@ function admFixRender(box){
   box.appendChild(card);
 }
 /* ============ версия сборки ============ */
-var APP_VER='4.16';var APP_BUILD='22.12.2026 10:26';
+var APP_VER='4.16';var APP_BUILD='22.12.2026 10:40';
 function renderVer(){var e=document.getElementById('verline');if(!e)return;e.innerHTML='🔖 Версия хаба: <b>'+APP_VER+'</b> · сборка '+APP_BUILD+' · сегодня '+new Date().toLocaleDateString('ru-RU');}
 function fireCount(){
   var conf=getConf(),arr=getSignups();var by={};
@@ -2975,20 +2975,13 @@ try{
 /* ===== вход по ключу в шапке: тап по 🗝 → код ===== */
 function admKeyClick(){
   try{sndClick()}catch(e){}
+  var t=document.querySelector('.adm-tab');
   if(isAdmin()){
-    var t=document.querySelector('.adm-tab');if(t){t.hidden=false;t.click();toast('Служебная открыта')}
+    if(t){t.hidden=false;t.click();toast('Служебная открыта')}
     return;
   }
-  var v=prompt('Введите код доступа','');
-  if(v===null)return;
-  if(adminPinOk(v)){
-    try{localStorage.setItem('pervye_admin','1')}catch(e){}
-    var t=document.querySelector('.adm-tab');
-    if(t){t.hidden=false;t.click()}
-    try{sndOk();toast('Доступ открыт')}catch(e){}
-  }else{
-    try{sndErr();toast('Неверный код')}catch(e){}
-  }
+  if(t){t.hidden=false;t.click()}
+  try{toast('Введи код в поле на этой вкладке')}catch(e){}
 }
 /* если админ уже известен — вкладка видна сразу */
 try{if(isAdmin()){var t=document.querySelector('.adm-tab');if(t)t.hidden=false;}}catch(e){}
