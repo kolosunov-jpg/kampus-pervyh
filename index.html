@@ -896,7 +896,6 @@ input,textarea{user-select:text;-webkit-user-select:text}
       <p style="margin-top:8px"><b>Не нашёл событие на вкладке «Мероприятия»?</b> Загляни в группу ВК отделения или канал в MAX — там публикуют самые свежие анонсы.</p>
     </div></div>
   </div>
-</div>
 
 <div class="acc">
     <button class="acc-head">🎽 Как выглядеть на мероприятии <span class="arr">▼</span></button>
@@ -936,6 +935,7 @@ input,textarea{user-select:text;-webkit-user-select:text}
       <div class="tip"><b>💡 Важно:</b> галстук, футболка и значок «Движения Первых» надеваются по случаю мероприятия.</div>
     </div></div>
   </div>
+</div>
 
 <!-- ============ ЧАТ ============ -->
 <div class="page" id="page-chat">
@@ -1089,10 +1089,6 @@ input,textarea{user-select:text;-webkit-user-select:text}
   </div>
 </div>
 
-<footer>
-  Кампус Первых — дружелюбный справочник для участников Движения.<br>
-  Мероприятия собраны по открытым официальным источникам. Даты и условия уточняй на официальных страницах.
-<div class="verline" id="verline"></div>
 <div class="page" id="page-contacts">
   <h2 class="sec">Контакты</h2>
   <p class="secdesc">Кому писать и звонить по вопросам движения — нажми, и телефон наберётся сам.</p>
@@ -1178,7 +1174,6 @@ input,textarea{user-select:text;-webkit-user-select:text}
   </div>
 <div id="admpinarea" style="margin-top:14px"></div>
   <div id="admevlist"></div>
-  </div>
   <div class="admtab" data-t="tasks">
   <button class="btn btn-main" onclick="evCopyAll()" style="font-size:14px;margin-bottom:10px">📋 Скопировать задачи для Алисы</button>
   <div id="taskform" style="margin-top:14px"></div>
@@ -1190,9 +1185,6 @@ input,textarea{user-select:text;-webkit-user-select:text}
   <a class="btn btn-main" href="https://docs.google.com/spreadsheets/d/1VfTREXBv2Z_ZDD31kwOYfui1e5iAjwA_sv5neH4bZiE/edit?gid=0#gid=0" target="_blank" rel="noopener" style="text-decoration:none;font-size:14px">📋 Таблица записей</a>
   <div id="admrecs" style="margin-top:14px"></div>
   </div>
-</div>
-
-</footer>
 </div>
 
 <!-- modal -->
@@ -1252,6 +1244,12 @@ input,textarea{user-select:text;-webkit-user-select:text}
 </div>
 
 <div class="toast" id="toast"></div>
+
+<footer>
+  Кампус Первых — дружелюбный справочник для участников Движения.<br>
+  Мероприятия собраны по открытым официальным источникам. Даты и условия уточняй на официальных страницах.
+<div class="verline" id="verline"></div>
+</footer>
 
 <script>
 /* ================= звуки ================= */
@@ -1627,7 +1625,7 @@ function admFixRender(box){
   box.appendChild(card);
 }
 /* ============ версия сборки ============ */
-var APP_VER='4.16';var APP_BUILD='21.12.2026 21:33 (патч 17:52 — фикс «Найти своё дело»)';
+var APP_VER='4.16';var APP_BUILD='21.12.2026 21:33 (патчи 17:52 и 18:07 — «Найти своё дело», памятка и футер на место)';
 function renderVer(){var e=document.getElementById('verline');if(!e)return;e.innerHTML='🔖 Версия хаба: <b>'+APP_VER+'</b> · сборка '+APP_BUILD+' · сегодня '+new Date().toLocaleDateString('ru-RU');}
 function fireCount(){
   var conf=getConf(),arr=getSignups();var by={};
