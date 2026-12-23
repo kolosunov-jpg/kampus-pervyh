@@ -614,7 +614,7 @@ input,textarea{user-select:text;-webkit-user-select:text}
 #taskform .listcard::after{display:none}
 #admrecs .listcard::after{display:none}
 #evoverlay{display:none!important}
-.verline{font-size:12px;color:#9a8f80;margin-top:6px;text-align:center}
+.verline{position:absolute;top:8px;right:14px;font-size:10.5px;color:#9a8f80;margin:0;text-align:right;z-index:20;cursor:pointer;opacity:.85}
 .verline b{color:#6d5c48}
 .ev.expired{opacity:.78}
 .ev.expired .tag{background:#e9e2d6;color:#8a8071}
@@ -1857,7 +1857,7 @@ function admFixRender(box){
   box.appendChild(card);
 }
 /* ============ версия сборки ============ */
-var APP_VER='4.17';var APP_BUILD='23.12.2026 11:40 — в шапке только номер версии';;
+var APP_VER='4.17';var APP_BUILD='23.12.2026 11:50 — строка версии спрятана в верхний уголок';;
 function renderVer(){var e=document.getElementById('verline');if(!e)return;e.innerHTML='🔖 Версия хаба: <b>'+APP_VER+'</b>';}
 function fireCount(){
   var conf=fullConf(),arr=getSignups();var by={};
@@ -2600,7 +2600,11 @@ function canonName(nm){
   }
   return nm;
 }
-function fullConf(){try{var ec=EMBED_CONFIRMED||{};var out={};for(var k in ec)out[k]=ec[k];var lc=getConf();for(var k2 in lc)out[k2]=lc[k2];var un=JSON.parse(localStorage.getItem('pervye_unembed')||'[]');un.forEach(function(k3){delete out[k3]});return out}catch(e){return {}}}
+function fullConf(){try{var ec=EMBED_CONFIRMED||{};var out={};for(var k in ec)out[k]=ec[k];var lc=getConf();
+  for(var k2 in lc){var a=k2.split('|');var cn=canonName(a[1]||'');
+    for(var ek in out){var b=ek.split('|');if(a[0]===b[0]&&canonName(b[1]||'')===cn){delete out[ek];break}}
+    out[k2]=lc[k2];}
+  var un=JSON.parse(localStorage.getItem('pervye_unembed')||'[]');un.forEach(function(k3){delete out[k3]});return out}catch(e){return {}}}
 function embedUnconf(k){try{var a=JSON.parse(localStorage.getItem('pervye_unembed')||'[]');if(a.indexOf(k)<0){a.push(k);localStorage.setItem('pervye_unembed',JSON.stringify(a))}}catch(e){}}
 function unembedReset(){try{localStorage.removeItem('pervye_unembed');toast('Отмены вшитых часов сброшены')}catch(e){}}
 function getConf(){try{return JSON.parse(localStorage.getItem('pervye_confirmed')||'{}')}catch(e){return{}}}
