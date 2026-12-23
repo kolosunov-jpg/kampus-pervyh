@@ -1857,7 +1857,7 @@ function admFixRender(box){
   box.appendChild(card);
 }
 /* ============ версия сборки ============ */
-var APP_VER='4.17';var APP_BUILD='23.12.2026 11:50 — строка версии спрятана в верхний уголок';;
+var APP_VER='4.18';var APP_BUILD='23.12.2026 12:05 — версия хаба теперь меняется с каждой сборкой (сейчас 4.18)';;
 function renderVer(){var e=document.getElementById('verline');if(!e)return;e.innerHTML='🔖 Версия хаба: <b>'+APP_VER+'</b>';}
 function fireCount(){
   var conf=fullConf(),arr=getSignups();var by={};
@@ -2159,7 +2159,7 @@ function updateStamps(){
 /* ================= signup lists ================= */
 /* ============ вшитые списки записавшихся + живой сервер-список (Google Apps Script) ============ */
 var EMBED_SIGNUPS=[]; /* {ev,name,cls,role} */
-var EMBED_CONFIRMED={"Российский детский Дед Мороз|Мира Пушкарева":{hours:2,kind:'school',when:'23.12.2026'},"Российский детский Дед Мороз|Зель Василиса":{hours:2,kind:'school',when:'23.12.2026'},"Российский детский Дед Мороз|Джумагалиев Данияр":{hours:2,kind:'school',when:'23.12.2026'},"Российский детский Дед Мороз|Златина Элина":{hours:2,kind:'school',when:'23.12.2026'},"Российский детский Дед Мороз|Асланова Амина":{hours:2,kind:'school',when:'23.12.2026'},"Российский детский Дед Мороз|Купчик Алиса":{hours:2,kind:'school',when:'23.12.2026'},"Российский детский Дед Мороз|Коневская Флорентина":{hours:2,kind:'school',when:'23.12.2026'},"Российский детский Дед Мороз|Котляр Валерия":{hours:2,kind:'school',when:'23.12.2026'},"Российский детский Дед Мороз|Жукова Екатерина":{hours:2,kind:'school',when:'23.12.2026'},"Российский детский Дед Мороз|Ершова Кира":{hours:2,kind:'school',when:'23.12.2026'}}; /* «событие|имя»: {hours,kind,when} — вшивается Алисой */
+var EMBED_CONFIRMED={"Российский детский Дед Мороз|Мира Пушкарева":{hours:2,kind:'school',when:'23.12.2026'},"Российский детский Дед Мороз|Зель Василиса":{hours:2,kind:'school',when:'23.12.2026'},"Российский детский Дед Мороз|Джумагалиев Данияр":{hours:2,kind:'school',when:'23.12.2026'},"Российский детский Дед Мороз|Златина Элина":{hours:2,kind:'school',when:'23.12.2026'},"Российский детский Дед Мороз|Асланова Амина":{hours:2,kind:'school',when:'23.12.2026'},"Российский детский Дед Мороз|Купчик Алиса":{hours:2,kind:'school',when:'23.12.2026'},"Российский детский Дед Мороз|Коневская Флорентина":{hours:2,kind:'school',when:'23.12.2026'},"Российский детский Дед Мороз|Котляр Валерия":{hours:2,kind:'school',when:'23.12.2026'},"Российский детский Дед Мороз|Жукова Екатерина":{hours:2,kind:'school',when:'23.12.2026'},"Российский детский Дед Мороз|Ершова Кира":{hours:2,kind:'school',when:'23.12.2026'},"Российский детский Дед Мороз|Данилов":{hours:2,kind:'school',when:'23.12.2026'},"Российский детский Дед Мороз|Внуков":{hours:2,kind:'school',when:'23.12.2026'}}; /* «событие|имя»: {hours,kind,when} — вшивается Алисой */
 var GS_URL='https://script.google.com/macros/s/AKfycbzP49hgRcvzrN-XP3Qboo70d0qfhJOnLbaZQHngiu6d5Q0Ij8hTdLePnXMiPWCfnW0/exec';
 var SERVER_SIGNUPS=[];
 function fetchSignups(){
