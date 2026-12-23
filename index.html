@@ -1857,7 +1857,7 @@ function admFixRender(box){
   box.appendChild(card);
 }
 /* ============ версия сборки ============ */
-var APP_VER='4.17';var APP_BUILD='23.12.2026 09:20 — красный бейдж «+N ч сегодня» в шкале активности';
+var APP_VER='4.17';var APP_BUILD='23.12.2026 09:25 — в шкале: «декабрь: N ч» в общем зачёте и «всего: N ч» в месячном';
 function renderVer(){var e=document.getElementById('verline');if(!e)return;e.innerHTML='🔖 Версия хаба: <b>'+APP_VER+'</b> · сборка '+APP_BUILD+' · сегодня '+new Date().toLocaleDateString('ru-RU');}
 function fireCount(){
   var conf=getConf(),arr=getSignups();var by={};
@@ -2679,6 +2679,10 @@ function renderActivity(mode,mth,boxId){
   });
   var fresh={};var _td=new Date().toLocaleDateString('ru-RU');
   Object.keys(conf).forEach(function(k){var c=conf[k];if(!c)return;if(c.when===_td){var _n=k.split('|')[1]||'';if(_n)fresh[_n]=(fresh[_n]||0)+c.hours;}});
+  var allSum={},decSum={};
+  arr.forEach(function(s){var c=conf[confKey(s.ev,s.name)];if(!c)return;allSum[s.name]=(allSum[s.name]||0)+c.hours;var wd=(c.when||'').split('.');if(parseInt(wd[1],10)===12)decSum[s.name]=(decSum[s.name]||0)+c.hours;});
+  REG_RANKS.filter(function(r){return rm.indexOf(r.name)<0}).forEach(function(r){allSum[r.name]=(allSum[r.name]||0)+r.h;if(r.m&&r.m[12])decSum[r.name]=(decSum[r.name]||0)+r.m[12];});
+  getManual().forEach(function(m){if(getRemoved().indexOf(m.name)>=0)return;allSum[m.name]=(allSum[m.name]||0)+m.hours;if(m.mm===12)decSum[m.name]=(decSum[m.name]||0)+m.hours;});
   var names=Object.keys(by).sort(function(a,b){return by[b].h-by[a].h});
   var total=0;names.forEach(function(n){total+=by[n].h});
   var confCount=0;arr.forEach(function(s){var c2=conf[confKey(s.ev,s.name)];if(!c2)return;if(mode==='month'){var wd=(c2.when||'').split('.');if(parseInt(wd[1],10)!==mth)return;}confCount++});
@@ -2714,6 +2718,8 @@ function renderActivity(mode,mth,boxId){
     var sub=document.createElement('div');sub.className='rk-sub';
     var parts=[];if(u.sc)parts.push('школьные: '+u.sc+' ч');
     if(mode==='month'&&u.ed)for(var ek in u.ed)parts.push(ek+': '+u.ed[ek]+' ч');
+    if(mode==='all'&&decSum[nm])parts.push('декабрь: '+decSum[nm]+' ч');
+    if(mode==='month')parts.push('всего: '+(allSum[nm]||0)+' ч');
     sub.textContent=parts.join(' · ');
     row.appendChild(top);row.appendChild(sub);
     if(mode!=='month'){var bb=document.createElement('div');bb.className='rk-bar';var bf=document.createElement('div');bf.className='rk-fill';bf.style.width=Math.min(100,Math.max(4,Math.round(si.pct)))+'%';bb.appendChild(bf);row.appendChild(bb);
