@@ -1857,8 +1857,8 @@ function admFixRender(box){
   box.appendChild(card);
 }
 /* ============ версия сборки ============ */
-var APP_VER='4.17';var APP_BUILD='23.12.2026 11:30 — вшито 10 × 2 ч «Российский детский Дед Мороз» (20 ч)';;
-function renderVer(){var e=document.getElementById('verline');if(!e)return;e.innerHTML='🔖 Версия хаба: <b>'+APP_VER+'</b> · сборка '+APP_BUILD+' · сегодня '+new Date().toLocaleDateString('ru-RU');}
+var APP_VER='4.17';var APP_BUILD='23.12.2026 11:40 — в шапке только номер версии';;
+function renderVer(){var e=document.getElementById('verline');if(!e)return;e.innerHTML='🔖 Версия хаба: <b>'+APP_VER+'</b>';}
 function fireCount(){
   var conf=fullConf(),arr=getSignups();var by={};
   Object.keys(conf).forEach(function(k){var c=conf[k];if(!c)return;var _nm=canonName(k.split('|')[1]||'');if(!_nm)return;by[_nm]=(by[_nm]||0)+c.hours;});
