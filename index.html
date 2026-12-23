@@ -1775,7 +1775,7 @@ function tfClear(){if(!confirm('Очистить черновик формы? З
 function tfCopy(){
  var a=tfCollect().filter(function(o){return o.name});
  if(!a.length){toast('Заполните хотя бы одну задачу');return}
- var s='Задачи для вшивки в хаб:\n'+a.map(function(o){var dt=o.date?o.date.split('-').reverse().join('.'):'';return '- '+o.name+' | тип: '+(o.cat||'school')+' | дата: '+(dt||'—')+(o.time?' '+o.time:'')+' | место: '+(o.place||'—')+' | кто: '+(o.who||'—')+(o.hours?' | часы: '+o.hours:'')+' | направление: '+(o.dir||'-')+(o.roles?' | роли: '+o.roles:'')+(o.doc?' | документ: '+o.doc:'')+(o.desc?' | описание: '+o.desc:'')}).join('\n');
+ var s='Задачи:\n'+a.map(function(o){var dt=o.date?o.date.split('-').reverse().join('.'):'';return '- '+o.name+' | тип: '+(o.cat||'school')+' | дата: '+(dt||'—')+(o.time?' '+o.time:'')+' | место: '+(o.place||'—')+' | кто: '+(o.who||'—')+(o.hours?' | часы: '+o.hours:'')+' | направление: '+(o.dir||'-')+(o.roles?' | роли: '+o.roles:'')+(o.doc?' | документ: '+o.doc:'')+(o.desc?' | описание: '+o.desc:'')}).join('\n');
  function ok(){sndOk();toast('Скопировано — отправьте Алисе в чат')}
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(ok,function(){tfFallback(s,ok)});else tfFallback(s,ok);
 }
@@ -1857,11 +1857,11 @@ function admFixRender(box){
   box.appendChild(card);
 }
 /* ============ версия сборки ============ */
-var APP_VER='4.17';var APP_BUILD='23.12.2026 11:00 — записи в админке сгруппированы по делам + «📋 это дело» для копирования';
+var APP_VER='4.17';var APP_BUILD='23.12.2026 11:30 — вшито 10 × 2 ч «Российский детский Дед Мороз» (20 ч)';;
 function renderVer(){var e=document.getElementById('verline');if(!e)return;e.innerHTML='🔖 Версия хаба: <b>'+APP_VER+'</b> · сборка '+APP_BUILD+' · сегодня '+new Date().toLocaleDateString('ru-RU');}
 function fireCount(){
   var conf=fullConf(),arr=getSignups();var by={};
-  Object.keys(conf).forEach(function(k){var c=conf[k];if(!c)return;var _nm=k.split('|')[1]||'';if(!_nm)return;by[_nm]=(by[_nm]||0)+c.hours;});
+  Object.keys(conf).forEach(function(k){var c=conf[k];if(!c)return;var _nm=canonName(k.split('|')[1]||'');if(!_nm)return;by[_nm]=(by[_nm]||0)+c.hours;});
   var rm=getRemoved();REG_RANKS.forEach(function(r){if(rm.indexOf(r.name)>=0)return;by[r.name]=(by[r.name]||0)+(r.h||0);});
   var man=getManual()||[];man.forEach(function(x){if(x&&x.name)by[x.name]=(by[x.name]||0)+x.hours;});
   return by;
@@ -2159,7 +2159,7 @@ function updateStamps(){
 /* ================= signup lists ================= */
 /* ============ вшитые списки записавшихся + живой сервер-список (Google Apps Script) ============ */
 var EMBED_SIGNUPS=[]; /* {ev,name,cls,role} */
-var EMBED_CONFIRMED={}; /* «событие|имя»: {hours,kind,when} — вшивается Алисой */
+var EMBED_CONFIRMED={"Российский детский Дед Мороз|Мира Пушкарева":{hours:2,kind:'school',when:'23.12.2026'},"Российский детский Дед Мороз|Зель Василиса":{hours:2,kind:'school',when:'23.12.2026'},"Российский детский Дед Мороз|Джумагалиев Данияр":{hours:2,kind:'school',when:'23.12.2026'},"Российский детский Дед Мороз|Златина Элина":{hours:2,kind:'school',when:'23.12.2026'},"Российский детский Дед Мороз|Асланова Амина":{hours:2,kind:'school',when:'23.12.2026'},"Российский детский Дед Мороз|Купчик Алиса":{hours:2,kind:'school',when:'23.12.2026'},"Российский детский Дед Мороз|Коневская Флорентина":{hours:2,kind:'school',when:'23.12.2026'},"Российский детский Дед Мороз|Котляр Валерия":{hours:2,kind:'school',when:'23.12.2026'},"Российский детский Дед Мороз|Жукова Екатерина":{hours:2,kind:'school',when:'23.12.2026'},"Российский детский Дед Мороз|Ершова Кира":{hours:2,kind:'school',when:'23.12.2026'}}; /* «событие|имя»: {hours,kind,when} — вшивается Алисой */
 var GS_URL='https://script.google.com/macros/s/AKfycbzP49hgRcvzrN-XP3Qboo70d0qfhJOnLbaZQHngiu6d5Q0Ij8hTdLePnXMiPWCfnW0/exec';
 var SERVER_SIGNUPS=[];
 function fetchSignups(){
@@ -2364,7 +2364,7 @@ function renderRecsAdmin(){
   var box=document.getElementById('admrecs');if(!box)return;box.innerHTML='';
   if(!isAdmin()||!SERVER_SIGNUPS.length)return;
   var c=document.createElement('div');c.className='listcard';
-  c.innerHTML='<h3 style="color:var(--green);font-size:16px;margin-bottom:6px">🗑 Записи (таблица)</h3><div style="font-size:13px;color:#8a8071;margin-bottom:8px">Нажми ✕ — строка удалится из таблицы, и через минуту запись исчезнет у всех. Перед первым использованием обнови код скрипта (см. сообщение Алисы).</div>';
+  c.innerHTML='<h3 style="color:var(--green);font-size:16px;margin-bottom:6px">🗑 Записи (таблица)</h3><div style="font-size:13px;color:#8a8071;margin-bottom:8px">✕ удаляет строку из таблицы — безвозвратно.</div>';
   var rb=document.createElement('button');rb.className='btn btn-ghost';rb.textContent='↻ Обновить список';rb.style.cssText='margin-bottom:8px';rb.addEventListener('click',function(){fetchSignups();toast('Обновляю…')});c.appendChild(rb);
   var cb2=document.createElement('button');cb2.className='btn btn-ghost';cb2.textContent='📋 Скопировать подтверждения для Алисы';cb2.style.cssText='margin-bottom:8px;margin-left:6px';
   cb2.addEventListener('click',confCopyAll);c.appendChild(cb2);
@@ -2411,8 +2411,8 @@ function confCopyAll(ev){
     if(!keys.length){try{toast('По этому делу подтверждений пока нет')}catch(e){}return}}
   if(!keys.length){try{toast('Подтверждений пока нет')}catch(e){}return}
   var l=keys.map(function(k){var c=conf[k];var p=k.split('|');return p[1]+' — «'+p[0]+'» — '+c.hours+' ч — '+(c.kind==='dobro'?'добровольческие':c.kind==='both'?'добровольческие + школьные':'школьные')+' — '+(c.when||'-')});
-  var s='Подтверждения часов для вшивки в хаб:\n'+l.join('\n');
-  function done(){try{sndOk();toast('Скопировано — отправь Алисе в чат')}catch(e){}}
+  var s=l.join('\n');
+  function done(){try{sndOk();toast('Скопировано — отправь в чат Алисе')}catch(e){}}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(done,function(){prompt('Скопируй:',s);done()})}
   else{prompt('Скопируй:',s);done()}
 }
@@ -2587,6 +2587,19 @@ function buildManualUI(host){
   }
   host.appendChild(wrap);
 }
+var REG_NAMES=null;
+function canonName(nm){
+  if(!nm)return nm;
+  if(!REG_NAMES)REG_NAMES=REG_RANKS.map(function(r){return r.name});
+  var n=nm.toLowerCase();
+  var ns=n.split(/\s+/).filter(Boolean).sort().join(' ');
+  for(var i=0;i<REG_NAMES.length;i++){var rn=REG_NAMES[i].toLowerCase();
+    if(rn===n)return REG_NAMES[i];
+    var rs=rn.split(/\s+/).filter(Boolean).sort().join(' ');
+    if(rs===ns||rn.indexOf(n)===0||n.indexOf(rn)===0)return REG_NAMES[i];
+  }
+  return nm;
+}
 function fullConf(){try{var ec=EMBED_CONFIRMED||{};var out={};for(var k in ec)out[k]=ec[k];var lc=getConf();for(var k2 in lc)out[k2]=lc[k2];var un=JSON.parse(localStorage.getItem('pervye_unembed')||'[]');un.forEach(function(k3){delete out[k3]});return out}catch(e){return {}}}
 function embedUnconf(k){try{var a=JSON.parse(localStorage.getItem('pervye_unembed')||'[]');if(a.indexOf(k)<0){a.push(k);localStorage.setItem('pervye_unembed',JSON.stringify(a))}}catch(e){}}
 function unembedReset(){try{localStorage.removeItem('pervye_unembed');toast('Отмены вшитых часов сброшены')}catch(e){}}
@@ -2697,7 +2710,7 @@ function renderActivity(mode,mth,boxId){
   var conf=fullConf(),arr=getSignups().concat(SERVER_SIGNUPS||[]).filter(function(s,i,all){return all.findIndex(function(x){return x.ev===s.ev&&x.name===s.name})===i});
   var by={};
   Object.keys(conf).forEach(function(k){var c=conf[k];if(!c)return;
-    var _nm=k.split('|')[1]||'';if(!_nm)return;
+    var _nm=canonName(k.split('|')[1]||'');if(!_nm)return;
     if(mode==='month'){var wd=(c.when||'').split('.');if(parseInt(wd[1],10)!==mth)return;}
     var u=by[_nm]||{h:0,d:0,sc:0};u.h+=c.hours;if(c.kind==='dobro')u.d+=c.hours;else if(c.kind==='school')u.sc+=c.hours;else{u.d+=c.hours;u.sc+=c.hours;}by[_nm]=u;});
   var rm=getRemoved();REG_RANKS.filter(function(r){return rm.indexOf(r.name)<0}).forEach(function(r){
@@ -2714,9 +2727,9 @@ function renderActivity(mode,mth,boxId){
     by[m.name]=u3;
   });
   var fresh={};var _td=new Date().toLocaleDateString('ru-RU');
-  Object.keys(conf).forEach(function(k){var c=conf[k];if(!c)return;if(c.when===_td){var _n=k.split('|')[1]||'';if(_n)fresh[_n]=(fresh[_n]||0)+c.hours;}});
+  Object.keys(conf).forEach(function(k){var c=conf[k];if(!c)return;if(c.when===_td){var _n=canonName(k.split('|')[1]||'');if(_n)fresh[_n]=(fresh[_n]||0)+c.hours;}});
   var allSum={},decSum={};
-  Object.keys(conf).forEach(function(k){var c=conf[k];if(!c)return;var _nm=k.split('|')[1]||'';if(!_nm)return;allSum[_nm]=(allSum[_nm]||0)+c.hours;var wd=(c.when||'').split('.');if(parseInt(wd[1],10)===12)decSum[_nm]=(decSum[_nm]||0)+c.hours;});
+  Object.keys(conf).forEach(function(k){var c=conf[k];if(!c)return;var _nm=canonName(k.split('|')[1]||'');if(!_nm)return;allSum[_nm]=(allSum[_nm]||0)+c.hours;var wd=(c.when||'').split('.');if(parseInt(wd[1],10)===12)decSum[_nm]=(decSum[_nm]||0)+c.hours;});
   REG_RANKS.filter(function(r){return rm.indexOf(r.name)<0}).forEach(function(r){allSum[r.name]=(allSum[r.name]||0)+r.h;if(r.m&&r.m[12])decSum[r.name]=(decSum[r.name]||0)+r.m[12];});
   getManual().forEach(function(m){if(getRemoved().indexOf(m.name)>=0)return;allSum[m.name]=(allSum[m.name]||0)+m.hours;if(m.mm===12)decSum[m.name]=(decSum[m.name]||0)+m.hours;});
   var names=Object.keys(by).sort(function(a,b){return by[b].h-by[a].h});
@@ -3240,7 +3253,7 @@ function bdDel(i){var arr=getBdLocal();arr.splice(i,1);saveBdLocal(arr);try{sndC
 function bdCopyAll(){
   var l=getBdLocal().map(function(x){return x.n+' — '+x.d.split('-').reverse().join('.')});
   if(!l.length){try{toast('Список пуст')}catch(e){}return}
-  var s='Дни рождения для вшивки в хаб:\n'+l.join('\n');
+  var s='Дни рождения:\n'+l.join('\n');
   function done(){try{sndOk();toast('Скопировано — отправь Алисе в чат')}catch(e){}}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(done,function(){prompt('Скопируй:',s);done()})}
   else{prompt('Скопируй:',s);done()}
@@ -3248,7 +3261,7 @@ function bdCopyAll(){
 function evCopyAll(){
   var a=getAdminEvents();
   if(!a.length){try{toast('Своих задач на устройстве нет')}catch(e){}return}
-  var s='Задачи для вшивки в хаб:\n'+a.map(function(e){
+  var s='Задачи:\n'+a.map(function(e){
     return '- '+(e.name||'?')+' | тип: '+(e.cat||'-')+' | дата: '+(e.iso?e.iso.split('-').reverse().join('.'):'-')+(e.time?' '+e.time:'')+' | класс: '+(e.cls||'-')+(e.dir?' | направление: '+e.dir:'')+(e.doc?' | документ: '+e.doc:'')+(e.desc?' | описание: '+e.desc:'')
   }).join('\n');
   function done(){try{sndOk();toast('Скопировано — отправь Алисе в чат')}catch(e){}}
