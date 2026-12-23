@@ -421,6 +421,9 @@ h2.sec::before{content:'';width:10px;height:26px;border-radius:6px;flex-shrink:0
 .rk-sub{font-size:14px;color:#7a6f5e;margin-top:5px}
 .conf-chip{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;background:#f0eadf;color:#8a8071}
 .conf-chip.on{background:rgba(46,125,79,.14);color:#2e7d4f}
+.freshbadge{font-size:12.5px;font-weight:800;color:#fff;background:linear-gradient(120deg,#ef6a5a,#d84a4a);border-radius:999px;padding:4px 12px;box-shadow:0 3px 10px rgba(216,74,74,.35);animation:freshpulse 1.8s ease-in-out infinite}
+@keyframes freshpulse{0%,100%{transform:scale(1);box-shadow:0 3px 10px rgba(216,74,74,.35)}50%{transform:scale(1.08);box-shadow:0 5px 16px rgba(216,74,74,.5)}}
+@media(prefers-reduced-motion:reduce){.freshbadge{animation:none}}
 
 /* ===== АКТИВНОСТЬ v2.9 ===== */
 .h-logowrap{display:flex;justify-content:center;margin-bottom:8px;position:relative;z-index:2}
@@ -1854,7 +1857,7 @@ function admFixRender(box){
   box.appendChild(card);
 }
 /* ============ версия сборки ============ */
-var APP_VER='4.17';var APP_BUILD='22.12.2026 22:15 — «Баллы» без аватарок + Табель: объём и красные оттенки';
+var APP_VER='4.17';var APP_BUILD='23.12.2026 09:20 — красный бейдж «+N ч сегодня» в шкале активности';
 function renderVer(){var e=document.getElementById('verline');if(!e)return;e.innerHTML='🔖 Версия хаба: <b>'+APP_VER+'</b> · сборка '+APP_BUILD+' · сегодня '+new Date().toLocaleDateString('ru-RU');}
 function fireCount(){
   var conf=getConf(),arr=getSignups();var by={};
@@ -2367,6 +2370,15 @@ function renderRecsAdmin(){
     var nm=document.createElement('div');nm.style.cssText='flex:1';
     nm.innerHTML='<b>'+esc(s.name||'?')+'</b>'+(s.role&&ROLE_LABEL[s.role]?' · '+ROLE_LABEL[s.role]:'')+(s.cls?' · '+esc(s.cls):'')+'<br><span style="color:#8a8071;font-size:12px">'+esc(s.ev||'')+' · '+esc(s.date||'')+'</span>';
     ln.appendChild(nm);
+    var isC=getConf()[confKey(s.ev,s.name)];
+    var st=document.createElement('span');st.className=isC?'conf-chip on':'conf-chip';
+    st.textContent=isC?('✔ +'+isC.hours+' ч · '+(isC.kind==='dobro'?'добр.':isC.kind==='both'?'добр.+шк.':'шк.')):('✳ не подтверждено');
+    st.style.cssText='font-size:11.5px;flex-shrink:0';
+    ln.appendChild(st);
+    var cb=document.createElement('button');cb.className='btn btn-ghost';cb.style.cssText='padding:4px 10px;font-size:12px;flex-shrink:0;color:#1d7a3f';
+    cb.textContent=isC?'✕ Снять':'+ ✔ Подтвердить часы';
+    cb.addEventListener('click',function(){isC?admUnconfirm(s.ev,s.name):admConfirm(s.ev,s.name);renderRecsAdmin();});
+    ln.appendChild(cb);
     var xb=document.createElement('button');xb.className='btn btn-ghost';xb.textContent='✕';xb.style.cssText='padding:4px 10px;color:#c0392b';
     if(!s.row){xb.title='Нужен обновлённый код скрипта';xb.addEventListener('click',function(){toast('Сначала обнови код скрипта — см. сообщение Алисы');});}
     else{xb.addEventListener('click',function(){if(!confirm('Удалить запись: '+(s.name||'')+' — '+(s.ev||'')+'?'))return;serverDelete(s.row,function(okv){if(okv){SERVER_SIGNUPS.splice(i,1);renderRecsAdmin();renderEvents();renderLists();sndOk();toast('Запись удалена — счётчик обновится у всех через минуту');}else{sndErr();toast('Не удалось удалить. Открой таблицу и удали строку руками');}});});}
@@ -2647,7 +2659,7 @@ function renderActivity(mode,mth,boxId){
     seg.appendChild(sel);
   }
   box.appendChild(seg);
-  var conf=getConf(),arr=getSignups();
+  var conf=getConf(),arr=getSignups().concat(SERVER_SIGNUPS||[]).filter(function(s,i,all){return all.findIndex(function(x){return x.ev===s.ev&&x.name===s.name})===i});
   var by={};
   arr.forEach(function(s){var c=conf[confKey(s.ev,s.name)];if(!c)return;
     if(mode==='month'){var wd=(c.when||'').split('.');if(parseInt(wd[1],10)!==mth)return;}
@@ -2665,6 +2677,8 @@ function renderActivity(mode,mth,boxId){
     if(m.kind==='dobro')u3.d+=m.hours;else if(m.kind==='school')u3.sc+=m.hours;else{u3.d+=m.hours;u3.sc+=m.hours;}
     by[m.name]=u3;
   });
+  var fresh={};var _td=new Date().toLocaleDateString('ru-RU');
+  Object.keys(conf).forEach(function(k){var c=conf[k];if(!c)return;if(c.when===_td){var _n=k.split('|')[1]||'';if(_n)fresh[_n]=(fresh[_n]||0)+c.hours;}});
   var names=Object.keys(by).sort(function(a,b){return by[b].h-by[a].h});
   var total=0;names.forEach(function(n){total+=by[n].h});
   var confCount=0;arr.forEach(function(s){var c2=conf[confKey(s.ev,s.name)];if(!c2)return;if(mode==='month'){var wd=(c2.when||'').split('.');if(parseInt(wd[1],10)!==mth)return;}confCount++});
@@ -2696,6 +2710,7 @@ function renderActivity(mode,mth,boxId){
     top.appendChild(ch);}
     var hrs=document.createElement('span');hrs.className='rk-hours';hrs.textContent=u.h+' ч';
     var ava=document.createElement('span');ava.className='rk-ava';ava.style.background=['#ff6b6b','#4a9d8f','#e0a63f','#7ec8e8','#b087d6','#7ee0a6'][i%6];ava.textContent=displayNm(nm).charAt(0);top.appendChild(ava);top.appendChild(nb);top.appendChild(hrs);
+    if(fresh[nm]){var fb=document.createElement('span');fb.className='freshbadge';fb.textContent='+'+(fresh[nm]===Math.round(fresh[nm])?fresh[nm]:fresh[nm].toFixed(1).replace('.',','))+' ч сегодня';top.appendChild(fb);}
     var sub=document.createElement('div');sub.className='rk-sub';
     var parts=[];if(u.sc)parts.push('школьные: '+u.sc+' ч');
     if(mode==='month'&&u.ed)for(var ek in u.ed)parts.push(ek+': '+u.ed[ek]+' ч');
