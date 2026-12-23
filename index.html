@@ -614,7 +614,7 @@ input,textarea{user-select:text;-webkit-user-select:text}
 #taskform .listcard::after{display:none}
 #admrecs .listcard::after{display:none}
 #evoverlay{display:none!important}
-.verline{font-size:12px;color:#9a8f80;margin-top:14px;text-align:center}
+.verline{font-size:12px;color:#9a8f80;margin-top:6px;text-align:center}
 .verline b{color:#6d5c48}
 .ev.expired{opacity:.78}
 .ev.expired .tag{background:#e9e2d6;color:#8a8071}
@@ -868,6 +868,7 @@ input,textarea{user-select:text;-webkit-user-select:text}
   <div class="h-school">МАОУ «Домодедовская средняя общеобразовательная школа № 9 им. Героя Советского Союза Д. К. Курыжова»</div>
   <div class="h-title-big">КАМПУС <span class="grad">ПЕРВЫХ</span></div>
   <div class="sub">мероприятия · инструкции · запись · чат</div>
+<div class="verline" id="verline"></div>
 <div class="lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 <div class="snow" aria-hidden="true"><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i></div>
 <div class="ngcount" id="ngcount"></div>
@@ -1448,7 +1449,6 @@ input,textarea{user-select:text;-webkit-user-select:text}
 <footer>
   Кампус Первых — дружелюбный справочник для участников Движения.<br>
   Мероприятия собраны по открытым официальным источникам. Даты и условия уточняй на официальных страницах.
-<div class="verline" id="verline"></div>
 </footer>
 
 <script>
@@ -1857,10 +1857,10 @@ function admFixRender(box){
   box.appendChild(card);
 }
 /* ============ версия сборки ============ */
-var APP_VER='4.17';var APP_BUILD='23.12.2026 10:05 — часы считаются по подтверждениям напрямую (даже если запись удалена из таблицы)';
+var APP_VER='4.17';var APP_BUILD='23.12.2026 11:00 — записи в админке сгруппированы по делам + «📋 это дело» для копирования';
 function renderVer(){var e=document.getElementById('verline');if(!e)return;e.innerHTML='🔖 Версия хаба: <b>'+APP_VER+'</b> · сборка '+APP_BUILD+' · сегодня '+new Date().toLocaleDateString('ru-RU');}
 function fireCount(){
-  var conf=getConf(),arr=getSignups();var by={};
+  var conf=fullConf(),arr=getSignups();var by={};
   Object.keys(conf).forEach(function(k){var c=conf[k];if(!c)return;var _nm=k.split('|')[1]||'';if(!_nm)return;by[_nm]=(by[_nm]||0)+c.hours;});
   var rm=getRemoved();REG_RANKS.forEach(function(r){if(rm.indexOf(r.name)>=0)return;by[r.name]=(by[r.name]||0)+(r.h||0);});
   var man=getManual()||[];man.forEach(function(x){if(x&&x.name)by[x.name]=(by[x.name]||0)+x.hours;});
@@ -2159,6 +2159,7 @@ function updateStamps(){
 /* ================= signup lists ================= */
 /* ============ вшитые списки записавшихся + живой сервер-список (Google Apps Script) ============ */
 var EMBED_SIGNUPS=[]; /* {ev,name,cls,role} */
+var EMBED_CONFIRMED={}; /* «событие|имя»: {hours,kind,when} — вшивается Алисой */
 var GS_URL='https://script.google.com/macros/s/AKfycbzP49hgRcvzrN-XP3Qboo70d0qfhJOnLbaZQHngiu6d5Q0Ij8hTdLePnXMiPWCfnW0/exec';
 var SERVER_SIGNUPS=[];
 function fetchSignups(){
@@ -2230,7 +2231,7 @@ function renderLists(){
     var cls={};
     list.forEach(function(s){cls[s.cls]=(cls[s.cls]||0)+1});
     var clsStr=Object.keys(cls).map(function(k){return k+' — '+cls[k]}).join(' · ');
-    var confN=list.filter(function(s){return getConf()[confKey(s.ev,s.name)]}).length;
+    var confN=list.filter(function(s){return fullConf()[confKey(s.ev,s.name)]}).length;
     var card=document.createElement('div');card.className='listcard';
     var head=document.createElement('div');head.className='lc-head';
     var nm=document.createElement('b');nm.textContent=ev;
@@ -2247,7 +2248,7 @@ function renderLists(){
       var c=document.createElement('span');c.textContent=s.cls;
       var d=document.createElement('span');d.className='lc-date';d.textContent=s.date;
       r.appendChild(n);r.appendChild(c);r.appendChild(d);
-      var isC=getConf()[confKey(s.ev,s.name)];
+      var isC=fullConf()[confKey(s.ev,s.name)];
       var st=document.createElement('span');st.className=isC?'conf-chip on':'conf-chip';
       st.textContent=isC?'✔ +'+isC.hours+' ч':'не подтверждено';
       r.appendChild(st);
@@ -2365,12 +2366,29 @@ function renderRecsAdmin(){
   var c=document.createElement('div');c.className='listcard';
   c.innerHTML='<h3 style="color:var(--green);font-size:16px;margin-bottom:6px">🗑 Записи (таблица)</h3><div style="font-size:13px;color:#8a8071;margin-bottom:8px">Нажми ✕ — строка удалится из таблицы, и через минуту запись исчезнет у всех. Перед первым использованием обнови код скрипта (см. сообщение Алисы).</div>';
   var rb=document.createElement('button');rb.className='btn btn-ghost';rb.textContent='↻ Обновить список';rb.style.cssText='margin-bottom:8px';rb.addEventListener('click',function(){fetchSignups();toast('Обновляю…')});c.appendChild(rb);
-  SERVER_SIGNUPS.forEach(function(s,i){
+  var cb2=document.createElement('button');cb2.className='btn btn-ghost';cb2.textContent='📋 Скопировать подтверждения для Алисы';cb2.style.cssText='margin-bottom:8px;margin-left:6px';
+  cb2.addEventListener('click',confCopyAll);c.appendChild(cb2);
+  var rb2=document.createElement('button');rb2.className='btn btn-ghost';rb2.textContent='🔄 Сбросить отмены вшитых';rb2.style.cssText='margin-bottom:8px;margin-left:6px';
+  rb2.addEventListener('click',function(){if(confirm('Сбросить отмены? Вшитые часы вернутся на всех устройствах.'))unembedReset()});c.appendChild(rb2);
+  var groups={},gorder=[];
+  SERVER_SIGNUPS.forEach(function(s){var ev=s.ev||'Без названия';if(!groups[ev]){groups[ev]=[];gorder.push(ev)}groups[ev].push(s)});
+  gorder.forEach(function(ev){
+    var gi=groups[ev];
+    var hd=document.createElement('div');hd.className='recgrp';hd.style.cssText='margin-top:12px;padding:7px 12px;background:linear-gradient(120deg,rgba(29,122,63,.13),rgba(29,122,63,.05));border-radius:10px;font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap';
+    hd.innerHTML='<span>'+esc(ev)+'</span>';
+    var meta=document.createElement('span');meta.style.cssText='font-weight:400;font-size:11.5px;color:#8a8071';meta.textContent=gi.length+' зап. · '+gi.filter(function(s){return fullConf()[confKey(s.ev,s.name)]}).length+' подтв.';
+    hd.appendChild(meta);
+    var eb=document.createElement('button');eb.className='btn btn-ghost';eb.textContent='📋 это дело';eb.style.cssText='margin-left:auto;padding:3px 10px;font-size:11.5px;flex-shrink:0';
+    eb.addEventListener('click',function(){confCopyAll(ev)});
+    hd.appendChild(eb);
+    c.appendChild(hd);
+    gi.forEach(function(s){
+      var i=SERVER_SIGNUPS.indexOf(s);
     var ln=document.createElement('div');ln.style.cssText='display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #eee6da;font-size:13px';
     var nm=document.createElement('div');nm.style.cssText='flex:1';
     nm.innerHTML='<b>'+esc(s.name||'?')+'</b>'+(s.role&&ROLE_LABEL[s.role]?' · '+ROLE_LABEL[s.role]:'')+(s.cls?' · '+esc(s.cls):'')+'<br><span style="color:#8a8071;font-size:12px">'+esc(s.ev||'')+' · '+esc(s.date||'')+'</span>';
     ln.appendChild(nm);
-    var isC=getConf()[confKey(s.ev,s.name)];
+    var isC=getConf()[confKey(s.ev,s.name)]||(EMBED_CONFIRMED||{})[confKey(s.ev,s.name)];
     var st=document.createElement('span');st.className=isC?'conf-chip on':'conf-chip';
     st.textContent=isC?('✔ +'+isC.hours+' ч · '+(isC.kind==='dobro'?'добр.':isC.kind==='both'?'добр.+шк.':'шк.')):('✳ не подтверждено');
     st.style.cssText='font-size:11.5px;flex-shrink:0';
@@ -2381,10 +2399,22 @@ function renderRecsAdmin(){
     ln.appendChild(cb);
     var xb=document.createElement('button');xb.className='btn btn-ghost';xb.textContent='✕';xb.style.cssText='padding:4px 10px;color:#c0392b';
     if(!s.row){xb.title='Нужен обновлённый код скрипта';xb.addEventListener('click',function(){toast('Сначала обнови код скрипта — см. сообщение Алисы');});}
-    else{xb.addEventListener('click',function(){if(!confirm('Удалить запись: '+(s.name||'')+' — '+(s.ev||'')+'?'))return;serverDelete(s.row,function(okv){if(okv){SERVER_SIGNUPS.splice(i,1);renderRecsAdmin();renderEvents();renderLists();sndOk();toast('Запись удалена — счётчик обновится у всех через минуту');}else{sndErr();toast('Не удалось удалить. Открой таблицу и удали строку руками');}});});}
+    else{xb.addEventListener('click',function(){if(!confirm('Удалить запись: '+(s.name||'')+' — '+(s.ev||'')+'?'))return;serverDelete(s.row,function(okv){if(okv){SERVER_SIGNUPS.splice(SERVER_SIGNUPS.indexOf(s),1);renderRecsAdmin();renderEvents();renderLists();sndOk();toast('Запись удалена — счётчик обновится у всех через минуту');}else{sndErr();toast('Не удалось удалить. Открой таблицу и удали строку руками');}});});}
     ln.appendChild(xb);c.appendChild(ln);
+    });
   });
   box.appendChild(c);
+}
+function confCopyAll(ev){
+  var conf=fullConf();var keys=Object.keys(conf);
+  if(ev){var pre=ev+'|';keys=keys.filter(function(k){return k.indexOf(pre)===0});
+    if(!keys.length){try{toast('По этому делу подтверждений пока нет')}catch(e){}return}}
+  if(!keys.length){try{toast('Подтверждений пока нет')}catch(e){}return}
+  var l=keys.map(function(k){var c=conf[k];var p=k.split('|');return p[1]+' — «'+p[0]+'» — '+c.hours+' ч — '+(c.kind==='dobro'?'добровольческие':c.kind==='both'?'добровольческие + школьные':'школьные')+' — '+(c.when||'-')});
+  var s='Подтверждения часов для вшивки в хаб:\n'+l.join('\n');
+  function done(){try{sndOk();toast('Скопировано — отправь Алисе в чат')}catch(e){}}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(done,function(){prompt('Скопируй:',s);done()})}
+  else{prompt('Скопируй:',s);done()}
 }
 function admPin(){
   var v=document.getElementById('pin1').value.trim();
@@ -2432,7 +2462,7 @@ row.appendChild(ex);var rv=document.createElement('button');rv.className='btn bt
     mhcard.innerHTML='<h3 style="color:var(--dark);font-size:15px;margin-bottom:4px">⏱ Часы без задачи</h3><div style="font-size:13px;color:#8a8071;margin-bottom:10px">Начисли часы вручную — за активность, которой не было на мероприятиях. Они сразу появятся в шкале и «Месяце». Убрать — крестиком рядом.</div>';
     buildManualUI(mhcard);box.appendChild(mhcard);
     var stEl=document.createElement('div');stEl.style.cssText='font-size:13px;color:#8a8071;margin-top:10px';
-    var allr=getSignups();var cN=allr.filter(function(s){return getConf()[confKey(s.ev,s.name)]}).length;
+    var allr=getSignups().concat(SERVER_SIGNUPS||[]).filter(function(s,i,all){return all.findIndex(function(x){return x.ev===s.ev&&x.name===s.name})===i});var cN=allr.filter(function(s){return fullConf()[confKey(s.ev,s.name)]}).length;
     stEl.textContent=allr.length?('Записей: '+allr.length+' · подтверждено: '+cN+' · ждут подтверждения: '+(allr.length-cN)+' — кнопки «✔ Подтвердить» на вкладке «Списки»'):'Записей пока нет — они появятся, когда ребята запишутся.';
     box.appendChild(stEl);
     var evs=[];
@@ -2557,6 +2587,9 @@ function buildManualUI(host){
   }
   host.appendChild(wrap);
 }
+function fullConf(){try{var ec=EMBED_CONFIRMED||{};var out={};for(var k in ec)out[k]=ec[k];var lc=getConf();for(var k2 in lc)out[k2]=lc[k2];var un=JSON.parse(localStorage.getItem('pervye_unembed')||'[]');un.forEach(function(k3){delete out[k3]});return out}catch(e){return {}}}
+function embedUnconf(k){try{var a=JSON.parse(localStorage.getItem('pervye_unembed')||'[]');if(a.indexOf(k)<0){a.push(k);localStorage.setItem('pervye_unembed',JSON.stringify(a))}}catch(e){}}
+function unembedReset(){try{localStorage.removeItem('pervye_unembed');toast('Отмены вшитых часов сброшены')}catch(e){}}
 function getConf(){try{return JSON.parse(localStorage.getItem('pervye_confirmed')||'{}')}catch(e){return{}}}
 function saveConf(c){try{localStorage.setItem('pervye_confirmed',JSON.stringify(c))}catch(e){}}
 function getRemoved(){try{return JSON.parse(localStorage.getItem('pervye_removed')||'[]')}catch(e){return[]}}
@@ -2623,7 +2656,9 @@ function admRemoveSignup(ev,nm){
   sndOk();toast('Запись удалена');
 }
 function admUnconfirm(ev,nm){
-  var c=getConf();delete c[confKey(ev,nm)];saveConf(c);
+  var c=getConf();var key=confKey(ev,nm);var wasEmbed=(EMBED_CONFIRMED||{})[key];
+  delete c[key];saveConf(c);
+  if(wasEmbed)embedUnconf(key);
   renderLists();refreshActs();if(document.getElementById('page-adm').classList.contains('on'))renderAdm();
   sndClick();toast('Подтверждение снято');
 }
@@ -2659,7 +2694,7 @@ function renderActivity(mode,mth,boxId){
     seg.appendChild(sel);
   }
   box.appendChild(seg);
-  var conf=getConf(),arr=getSignups().concat(SERVER_SIGNUPS||[]).filter(function(s,i,all){return all.findIndex(function(x){return x.ev===s.ev&&x.name===s.name})===i});
+  var conf=fullConf(),arr=getSignups().concat(SERVER_SIGNUPS||[]).filter(function(s,i,all){return all.findIndex(function(x){return x.ev===s.ev&&x.name===s.name})===i});
   var by={};
   Object.keys(conf).forEach(function(k){var c=conf[k];if(!c)return;
     var _nm=k.split('|')[1]||'';if(!_nm)return;
@@ -2686,7 +2721,7 @@ function renderActivity(mode,mth,boxId){
   getManual().forEach(function(m){if(getRemoved().indexOf(m.name)>=0)return;allSum[m.name]=(allSum[m.name]||0)+m.hours;if(m.mm===12)decSum[m.name]=(decSum[m.name]||0)+m.hours;});
   var names=Object.keys(by).sort(function(a,b){return by[b].h-by[a].h});
   var total=0;names.forEach(function(n){total+=by[n].h});
-  var confCount=Object.keys(conf).length;if(mode==='month'){confCount=0;Object.keys(conf).forEach(function(k){var c2=conf[k];if(!c2)return;var wd=(c2.when||'').split('.');if(parseInt(wd[1],10)===mth)confCount++;});}
+    var kAll=Object.keys(conf);var confCount=kAll.length;if(mode==='month'){confCount=0;kAll.forEach(function(k){var c2=conf[k];if(!c2)return;var wd=(c2.when||'').split('.');if(parseInt(wd[1],10)===mth)confCount++;});}
   var sm=document.createElement('div');sm.className='act-stats';
   [['⏱',total,'всего часов'],['👥',names.length,'в шкале'],['✔',confCount,'подтверждено']].forEach(function(m){
     var c=document.createElement('div');c.className='act-stat';
